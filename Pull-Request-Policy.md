@@ -1,5 +1,5 @@
-Push Policy
-===========
+Pull Request Policy
+====================
 
 Contributions of patches to Contiki should be made through the [Pull Request](https://help.github.com/articles/using-pull-requests) mechanism via Github. This page roughly explains the steps that a pull request will go through. Note, however, that this is primarily just an organizational structure and not a rigid set of rules. 
 
