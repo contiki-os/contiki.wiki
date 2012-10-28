@@ -1,7 +1,9 @@
 Pull Request Policy
 ====================
 
-Contributions of patches to Contiki should be made through the [Pull Request](https://help.github.com/articles/using-pull-requests) mechanism via Github. This page roughly explains the steps that a pull request will go through. Note, however, that this is primarily just an organizational structure and not a rigid set of rules. 
+Contributions of patches to Contiki should be made through the [Pull Request](https://help.github.com/articles/using-pull-requests) mechanism via Github. This page roughly explains the steps that a pull request will go through. Note, however, that this is primarily just an organizational structure and not a rigid set of rules.
+
+Before submitting a pull request - make sure that the code follows the [[Code Contributions]] guidelines.
 
 Submission
 ----------
@@ -18,8 +20,6 @@ The current members of the merge team are (in an order :) ):
 * Mariano Alvira
 
 The Pull Request is then reviewed and feedback may be provided. Github provides some great tools for this. 
-
-Code should be formatted according to [contiki/doc/code-style.c](https://github.com/contiki-os/contiki/blob/master/doc/code-style.c) and can be automatically formatted with [indent](http://www.gnu.org/software/indent/) configured with [indent.pro](https://github.com/contiki-os/contiki/blob/master/tools/indent.pro).
 
 Pull requests require a certain number of "acks" before they can be merged by someone on the merge team. Also certain members are responsible for executing merges regarding particular topics. Executing a merge counts as an ack. Pulls may also be "nak'd" these are roughly treated as a veto --- a nak should be accompanied with specific feedback as to why the pull would be bad to accept.
 
