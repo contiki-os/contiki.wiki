@@ -32,14 +32,14 @@ Acks: >= 2
 
 Merging members:
 * Adam
-* Fredrick
-* Nicolas T.
+* Fredrik
+* Nicolas
 
 Dirs:
 * contiki/core
    + Adam
-   + Fredrick
-   + Nicolas T.
+   + Fredrik
+   + Nicolas
    + Oliver
 
 ### Build system
@@ -54,7 +54,7 @@ Merging members:
 Acks: >= 2
 
 Merging members:
-* Fredrick
+* Fredrik
 * Adam
 
 ### Examples
@@ -70,7 +70,7 @@ Merging members:
 * various
 
 ### Apps
-Acks: >- 2
+Acks: >= 2
 
 Merging members:
 * various
