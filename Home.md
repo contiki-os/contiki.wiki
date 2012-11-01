@@ -33,3 +33,4 @@ Platforms Guides
 =================
 
 * [[Econotags]]
+* [[8051-Based-Platforms]] (TI cc2530 DK and Sensinode/cc2430)

@@ -1,0 +1,88 @@
+The official contiki git repository contains all the platform, cpu and example files needed by the 8051-based ports. Unfortunately, due to the issues described  in the [[8051-Memory-Spaces | Understanding 8051 Memory Spaces]] guide, the vanilla contiki code will not work very well on devices. It will suffer by frequent stack overflow / reset cycles.
+
+In order to get devices to behave, we need a set of patches to the contiki core. Those patches all aim at reducing stack depth during execution. Those changes are not major but they are not very suitable for other contiki platforms. Therefore, they are hosted externally.
+
+= Contiki git Repositories =
+All the contiki core patching is maintained as a separate git branch. This branch is currently called <code>cc-ports</code> but in the future it may get renamed to <code>cc243x-cc253x</code> or something similar.
+
+Thus, we have two branches:
+* '''<code>master</code>''': Contains the contiki code, platform, cpu and example files
+* '''<code>cc-ports</code>''': Contains core patches
+
+Branch <code>master</code> is hosted on the official contiki repo. Its git URL is: <code>git://github.com/contiki-os/contiki.git</code>
+
+Branch <code>cc-ports</code> is hosted externally, on a separate github repo (contiki-sensinode). Its URL is: <code>git://github.com/g-oikonomou/contiki-sensinode.git</code>. This repository also mirrors <code>master</code> but on occasion it may fall behind a bit. Changes in <code>master</code> get merged into <code>cc-ports</code> every few weeks.
+
+= Download =
+You have two options:
+* Get master from the official repo, add contiki-sensinode as a second remote and get cc-ports from there.
+<pre>
+git clone git://github.com/contiki-os/contiki.git
+git remote add contiki-sensinode git://github.com/g-oikonomou/contiki-sensinode.git
+git fetch contiki-sensinode
+git checkout cc-ports
+</pre>
+
+* Get everything from contiki-sensinode
+<pre>
+git clone git://github.com/g-oikonomou/contiki-sensinode.git
+</pre>
+
+This should put you directly on branch <code>cc-ports</code> but if it doesn't:
+<code>git checkout cc-ports</code>
+
+= Compile =
+That's it. If you have followed the instructions in the [[8051-Requirements | Prepare your System - Requirements]] guide, you may now cd into the examples directories and start using contiki.
+
+<pre>
+cd examples/cc2530dk
+make hello-world
+</pre>
+
+== cc2531 USB Sticks ==
+To build for USB sticks, add this to your project's Makefile:
+
+<pre>
+DEFINES+=MODEL_CC2531=1
+</pre>
+
+You will need to make a full build (read as: you will have to make clean if you previously built for the cc2530).
+
+= Connect your Node to your PC =
+* A word of warning for N740 NanoSensors.
+
+ If you are going to program them with nano-usb-programmer,
+ you will be trying to do this over the device's miniUSB port. 
+ In order for this to work, you
+ '''must short pins 3 & 5 on the device's 9-pin connector'''.
+ The easiest way to do this is to get/make a 9-pin dongle which
+ shorts those pins and stick it on the connector.
+
+* For N601 USB NanoRouters you don't have to do anything special.
+* For TI's SmartRF Eval. Boards, read the manual
+
+= Program the Node =
+Once the contiki build process finishes, you will find a bunch of files in your project's directory (say it's called <code>proj</code>)
+
+* For all devices:
+** If you are using Elprotronic Flash/GangPro-CC use the file called <code>proj.hex</code>. You may have to tick the <code>32KB Bank Placement Code</code> checkbox.
+* For Sensinode devices:
+** If you are using Sensinode's nano-usb-programmer, use <code>proj-<model>.ihx</code> (e.g. <code>proj-n601.ihx</code>). You should only use NanoUSB on windows or Cygwin! On Linux, NanoUSB does not support fast mode and it will take ages to upload the image.
+** If you are using something else, make experiments and let me know about the outcome!
+* To program a cc2531 USB stick or a SmartRF Eval. Board with a cc2530 EM, use <code>proj.hex</code> with TI's flash programmer
+
+= Get Serial Output =
+Open a serial line terminal (PuTTY, CoolTerm etc) and get it to talk to the serial line where your device is connected. On Windows this will be COMx. On Linux it will be <code>/dev/ttyUSBx</code> and on OS X it will be <code>/dev/tty.usbserial</code> or <code>/dev/tty.usbserial-XYZABCD</code>.
+
+Select the following serial line settings, for all devices except the cc2531 USB dongle:
+
+* Baud Rate: 115200
+* Data Bits: 8
+* Parity: none
+* Stop Bits: 1
+* Flow Control: None
+
+For the cc2531 USB dongle, those settings are irrelevant.
+
+On PuTTY, you may also want to select the <code>Implicit CR every LF</code> option in the <code>Terminal</code> panel.
+
