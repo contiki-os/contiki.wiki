@@ -4,7 +4,7 @@ Compared to other CPUs running Contiki, the 8051 has a couple of unique characte
 
 This guide only applies to contiki's 8051-based platforms. If you are using some other micro, such as AVR or MSP430, information in this page is totally irrelevant.
 
-This introductory page aims to describe the basics and only focuses on SoCs supported by Contiki. It is not intended as a replacement for the SDCC manual nor the SoC datasheets. Please see the [[8051-Memory-Spaces#More Reading|reference list]].
+This introductory page aims to describe the basics and only focuses on SoCs supported by Contiki. It is not intended as a replacement for the SDCC manual nor the SoC datasheets. Please see the [[8051-Memory-Spaces#wiki-More_Reading|reference list]].
 
 =SoC Physical Memory and Memory Spaces=
 First, we need to understand our hardware's physical memory and memory addressing scheme.
