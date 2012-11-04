@@ -73,7 +73,13 @@ SDCC supports various device types. You can compile it with support for all of t
 * Now you need to hack sdcc's build system a bit, in order to get correct library versions.
 ** Edit <code>device/lib/incl.mk</code>. We need model-huge and model-large libraries. To instruct the build system to build model-huge libraries, find this line:<br /><code>MODELS = small medium large</code><br />Add <code>huge</code>. You may remove <code>small</code> and <code>medium</code> if you only use SDCC for contiki, but make sure you keep <code>large</code>. So your new line may end up looking like this<br /><code>MODELS = small large huge</code>
 ** Edit <code>device/lib/Makefile.in</code>. Find this line:<br /><code>TARGETS        += models small-mcs51-stack-auto</code><br />Replace it with this<br /><code>TARGETS        += models model-mcs51-stack-auto</code>
-* Run <code>./configure --disable-gbz80-port --disable-z80-port --disable-ds390-port --disable-ds400-port --disable-pic14-port --disable-pic16-port --disable-hc08-port --disable-r2k-port --disable-z180-port --disable-sdcdb --disable-ucsim</code>
+* Run this:
+<pre>
+./configure --disable-gbz80-port --disable-z80-port --disable-ds390-port \
+  --disable-ds400-port --disable-pic14-port --disable-pic16-port \
+  --disable-hc08-port --disable-r2k-port --disable-z180-port \
+  --disable-sdcdb --disable-ucsim
+</pre>
 ** If you don't have root access you will probably want to change the installation directory. You can do that with the <code>--prefix=dir</code> option of the <code>./configure</code> stage.
 ** If you get any errors about missing packages, fix them.
 * <code>make</code>
