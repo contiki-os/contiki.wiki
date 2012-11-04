@@ -107,6 +107,7 @@ This table lists the various hardware features for the devices supported by Cont
 # [[8051-Install-and-Use | How to Install and Use Contiki for 8051 Platforms]]
 # [[8051-Memory-Spaces | Understanding 8051 Memory Spaces]] (and how I learnt to avoid stack overflows)
 # [[8051-Code-Banking | Understanding Code Banking]] (and how I learnt to spot banking errors before programming my node with firmware that crashes left right and centre)
+# [[8051-Even-More-Stack | How to increase maximum available stack]]
 
 =How you can Help=
 
