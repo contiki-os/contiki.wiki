@@ -82,7 +82,7 @@ Select the following serial line settings, for all devices except the cc2531 USB
 * Stop Bits: 1
 * Flow Control: None
 
-For the cc2531 USB dongle, those settings are irrelevant.
+For the cc2531 USB dongle, those settings are irrelevant. If you use cc2531 USB sticks on OS X, you may encounter a situation where opening the serial port succeeds but you're getting no communication with the dongle (e.g, with <code>tunslip6</code> or with CoolTerm). Closing and re-opening the port a couple of times fixes this.
 
 On PuTTY, you may also want to select the <code>Implicit CR every LF</code> option in the <code>Terminal</code> panel.
 
