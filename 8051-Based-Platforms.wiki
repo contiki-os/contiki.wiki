@@ -24,76 +24,8 @@ There is no support for the [http://www.ti.com/product/cc1110f32 cc1110]. Howeve
 This table lists the various hardware features for the devices supported by Contiki. Unless explicitly mentioned otherwise, the features listed here have been implemented.
 
 {| class="wikitable" style="border-style: solid; border-style: double none double none; text-align: center;"
-|+ List of Hardware Features
 |-
-! !! colspan="2"|Texas Instruments cc2530 DK !! colspan="2"| Sensinode
-|- style="white-space:nowrap;"
-! !! SmartRF05EB+cc2530 EMs!!cc2531 USB Dongle!!N740 NanoSensor!!N601 USB NanoRouter
-|-
-! SoC
-| cc2530F256 || cc2531F256 || colspan="2" | RC230x (cc243xF128)
-|-
-! colspan="5" style="text-align: left" | SoC Features
-|-
-!MCU
-|colspan="4" | Enhanced Intel 8051 core, using the standard 8051 instruction set.
-|-
-!RAM
-|colspan="2" | 8 KB with data retention in all power modes
-|colspan="2" | 8 KB (4 KB with data retention in all power modes)
-|-
-!Flash
-|colspan="2" | 256 KB || colspan="2" | 128 KB
-|-
-! RF
-|colspan="2" | 2.4 GHz IEEE 802.15.4 compliant RF transceiver
-|colspan="2" | 2.4 GHz IEEE 802.15.4 compliant RF transceiver,<br />based on the cc2420 radio core
-|-
-! Sensors
-| colspan="4" | VDD, On-Chip Temperature
-|-
-! rowspan="3" | Other
-| || || colspan="2" | cc2431 Location Engine<sup>1</sup>
-|-
-| colspan="4" | Hardware AES Encryption/Decryption (AES Co-Processor)<sup>4</sup>
-|-
-| colspan="4" | Hardware Random Number Generator
-|-
-! colspan="5" style="text-align: left" | Peripherals
-|-
-!LEDs
-|4<sup>2</sup>|| 2 || 2 || 2
-|-
-!Buttons
-|1<sup>2, 3</sup>||2||2||2
-|-
-!I/O Connectors
-| align="left" |
-* RS232 (UART0)
-* USB (to program)
-| align="left" |
-* USB
-* Debug Connector
-| align="left" |
-* MiniUSB (to UART1 over FTDI or to program)
-* 9-pin (to program)
-| align="left" |
-* USB  (to UART1 over FTDI or to program)
-* Debug Connector
-|-
-!Serial Flash
-| 256 KB OnBoard SPI Flash<sup>4</sup>|| ||Numonyx Fort&eacute; M25P16 (16 Mbit)||
-|-
-!USB-UART
-| No || No || colspan="2" | FTDI FT232R USB UART
-|-
-!Other
-|LCD<sup>4</sup>, Joystick<sup>4</sup>||Hardware USB Support
-| align="left" |
-* Freescale Semiconductor ±3g, ±11g Three Axis Accelerometer
-* Vishay Semiconductors Ambient Light Sensor
-* Battery Voltage Sensor
-|
+| Table removed temporarily (and won't re-appear before colspan='n' starts rendering properly)
 |}
 
 # Only on devices with the RC2301 (cc2431F128)
