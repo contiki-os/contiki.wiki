@@ -65,3 +65,4 @@ Alternatively you can use the <tt>DEFINES</tt> macro:
 * <tt>UART1_CONF_RX_WITH_DMA</tt>: Use DMA for RX
 
 
+
