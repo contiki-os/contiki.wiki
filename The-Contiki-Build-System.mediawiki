@@ -1,0 +1,67 @@
+== Make Targets ==
+
+
+=== All Platforms / General ===
+
+==== Defines ====
+* <tt>TARGET</tt>: The target plattform (e.g. sky) - see <tt>savetarget</tt>
+* <tt>DEFINES</tt>:  allows to set arbitrary variables for the C preprocessor in form of a comma-separated list. <tt>DEFINES=MYTRACE,MYVALUE=4711</tt> - see <tt>savedefines</tt>
+* <tt>CONTIKI_SOURCEFILES</tt>: Files to add to the Contiki library
+* <tt>PROJECT_SOURCEFILES</tt>: Project files. These will be added to the final binary
+* <tt>CONTIKIDIRS</tt>: Folders to search source files
+* <tt>APPS</tt>: Applications to include
+* <tt>CFLAGS</tt>: The classic make <tt>CFLAGS</tt>
+
+
+
+==== Targets ====
+* <tt>targets</tt>: List possible target platforms.
+* <tt>savetarget</tt>: Saves the current <tt>TARGET</tt> to <tt>Makefile.target</tt>
+* <tt>savedefines</tt>: Saves the current <tt>DEFINES</tt> to <tt>Makefile.defines</tt>
+* <tt>%.ramprof</tt>
+* <tt>%.flashprof</tt>
+* <tt>serialview</tt>
+* <tt>serialdump</tt>
+* <tt>linslip</tt>
+* <tt>winslip</tt>
+* <tt>sizeplot</tt>
+
+=== Sky ===
+==== Defines ====
+* <tt>MOTE</tt>: Index of <tt>sky-motes</tt> to apply the action. E.g. <tt>make f.upload MOTE=1</tt>
+* <tt>MOTES</tt>: When also setting <tt>MOTELIST</tt> this can be used to pass tty-devices on which to apply the action. (This should probably be cleaned up.)
+
+==== Targets ====
+* <tt>%.upload</tt>
+* <tt>motelist</tt>: List Motes
+* <tt>sky-motes</tt>: List <tt>/dev/tyy*</tt> that will be used - See <tt>MOTES</tt>
+* <tt>login</tt>: Open Console to Mote <tt>make login MOTES=/dev/ttyUSB0</tt>
+* <tt>serialview</tt>: Like login, but adds a timestamp
+* <tt>serialdump</tt>: Like serialview, but also writes output to a serialdump-<TIMESTAMP> file.
+* <tt>sky-reset</tt>: Reset Motes
+
+==== Other stuff ====
+* [http://i4git.cs.fau.de/contiki.git/blob/patches:/contiki_sky_moteids  Patch] Passing the '''Reference''' displayed by <tt>motelist</tt> to '''MOTEIDS''' will automatically limit actions to those motes (E.g. only reflash the sink).
+* [http://i4git.informatik.uni-erlangen.de/contiki.git/blob/patches:/contiki_sky_ihex Patch] allowing to <tt>upload</tt> different files in the same directory at the same time. Only makes sense with the previous patch.
+
+
+== Configuration ==
+This is uncompleted list of (pre-)compiler flags. To use them you must add
+<pre>CFLAGS += -D<pre-processor></pre> flag to your Makefile
+e.g.
+<pre>CFLAGS+=-DROUTE_CONF_ENTRIES=20 -DROUTE_CONF_DEFAULT_LIFETIME=240</pre>
+
+Alternatively you can use the <tt>DEFINES</tt> macro:
+<pre>DEFINES=ROUTE_CONF_ENTRIES=20,ROUTE_CONF_DEFAULT_LIFETIME=240</pre>
+=== Network ===
+==== Routing (e.g. Mesh) ====
+* <tt>ROUTE_CONF_ENTRIES</tt>: If you are using bi-directional communication, this should be higher then the number of nodes in your network.
+* <tt>ROUTE_CONF_DEFAULT_LIFETIME</tt>: Should be higher, than the average time between packets normally sent between nodes.
+* <tt>ROUTE_CONF_DECAY_THRESHOLD</tt>:
+
+=== Hardware ===
+==== UART ====
+* <tt>UART1_CONF_TX_WITH_INTERRUPT</tt>: Use Interrupts to transmit data instead of blocking. This may significantly influence performance when using the UART.(Currently applies to msp430/sky and stm32w108.)
+* <tt>UART1_CONF_RX_WITH_DMA</tt>: Use DMA for RX
+
+
