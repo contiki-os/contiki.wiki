@@ -31,8 +31,8 @@ This table shows the mapping between physical addresses (on flash), the address 
 |BANK2 || 0x010000 - 0x017FFF || 0x028000 - 0x02FFFF || 0x02 || 0x8000 - 0xFFFF
 |- style="font-family: monospace;"
 |BANK3 || 0x018000 - 0x01FFFF || 0x038000 - 0x03FFFF || 0x03 || 0x8000 - 0xFFFF
-|-
-| colspan="5" | ...
+|- 
+|...
 |- style="font-family: monospace;"
 |BANK7 || 0x038000 - 0x03FFFF || 0x078000 - 0x07FFFF || 0x07 || 0x8000 - 0xFFFF
 |}
