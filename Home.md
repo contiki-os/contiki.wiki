@@ -34,3 +34,7 @@ Platforms Guides
 
 * [[Econotags]]
 * [[8051-Based-Platforms]] (TI cc2530 DK and Sensinode/cc2430)
+
+Pages moved from old wikis
+==========================
+* [[Change MAC or Radio Duty Cycling Protocols]]
