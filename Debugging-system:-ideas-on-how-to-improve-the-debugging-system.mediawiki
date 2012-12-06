@@ -42,7 +42,6 @@ Opinions:
 
 == Global debug.h and debug_arch.h ==
 
-
 This method extends the current implementation used in contiki 2.6 . The idea behind it is to move the definition of the used debug output function into a global debug.h file. Also other switches are defined in the debug.h file, allowing one to switch on or off different modules for debugging. 
 The main drawback : All modules that include debug.h have to recompiled if a change is performed in debug.h.
 
@@ -51,7 +50,7 @@ This file includes all definitions for debug handling:
 *The debug output function (DBG_FUNC), which has to be a varargs function. This function has to use the printf signature ... this allows one to write an output function for any output device (uart,spi,i2c,tcp/ip ...). 
 *The on/off switches for the modules 
 
-```
+```C
  #ifndef DEBUG_H
  #define DEBUG_H
  
@@ -86,12 +85,12 @@ This file includes all definitions for debug handling:
 ```
 
 === module.c ===
+
 The module can be enabled for debugging in debug.h.
 
 If the module is disabled for debugging, the DBG - function is defined as empty, and thus not compiled into the module.
 
-
-```
+```C
  #include <stdlib.h>
  #include "debug.h"
  
