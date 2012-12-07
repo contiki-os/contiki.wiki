@@ -69,7 +69,7 @@ If this sounds confusing, the table below lists a bunch of variable declaration 
 {| class="wikitable" style="border-top: double; border-bottom: double; text-align: center;"
 |+ SDCC Memory Models and Variable Allocation
 |-
-| Table removed temporarily (and won't re-appear before colspan='n' starts rendering properly)
+| Table removed temporarily
 |}
 
 Due to Contiki's size, it will not compile without <code>--stack-auto</code>. For the same reason, the small and medium memory models are unsuitable. Therefore, for all 8051-based ports, we use either the large or huge memory model. Thus, when building contiki, our variables will be allocated according to the rules in the green column of the table.
