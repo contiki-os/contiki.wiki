@@ -1,10 +1,11 @@
-Contiki AVR ports with IEEE 802.15.4 radio
+===
+Contiki AVR platforms with IEEE 802.15.4 radio
 ==========================================
 * [Arduino](avr-arduino)
 * [Iris](avr-iris) - MEMSIC, atmega1281 + at86rf230
 * [Jackdaw](avr-at90usb1287) - Atmel RZRAVEN kit USB stick, at90usb1287 + at86rf230
 * [MicaZ](avr-micaz) - Crossbow technology, atmega128 + CC2420
-* [Mulle](avr-mulle) - Eistec AB, ? + at86RF230)
+* [Mulle](avr-mulle) - Eistec AB, ? + at86RF230
 * [Raven](avr raven) - Atmel RZRAVEN kit, atmega1284p + atmega3290p + at86rf230
 * [RCB](avr-rcb) - Atmel RZ200 kit, atmega1281v + at86rf230
 * [RFA1](avr-atmega128rfa1) - Atmel atmega128rfa1 system-on-chip
