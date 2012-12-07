@@ -31,8 +31,10 @@ Have code that you'd like to contribute to Contiki? Great! See [[Code Contributi
 
 Platforms Guides
 =================
-
+* [AVR](AVR Platforms)
 * [[Econotags]]
+* [Host Subprocesses](Native, Minimal-net)
+* [Java](Cooja motes)
 * [[8051-Based-Platforms]] (TI cc2530 DK and Sensinode/cc2430)
 
 Pages moved from old wikis
