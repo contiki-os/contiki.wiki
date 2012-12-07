@@ -33,7 +33,7 @@ Platforms Guides
 =================
 * [AVR](AVR Platforms)
 * [[Econotags]]
-* [Host Subprocesses](Native, Minimal-net)
+* [Host Subprocesses](Native,-minimal-net)
 * [Java](Cooja motes)
 * [[8051-Based-Platforms]] (TI cc2530 DK and Sensinode/cc2430)
 
