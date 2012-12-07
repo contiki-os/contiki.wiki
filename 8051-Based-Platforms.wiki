@@ -25,7 +25,7 @@ This table lists the various hardware features for the devices supported by Cont
 
 {| class="wikitable" style="border-style: solid; border-style: double none double none; text-align: center;"
 |-
-| Table removed temporarily (and won't re-appear before colspan='n' starts rendering properly)
+| Table removed temporarily
 |}
 
 # Only on devices with the RC2301 (cc2431F128)
