@@ -17,7 +17,7 @@ which is defined as follows.
    struct mtarch_thread thread;
  };
 
-[[File:files/mt-statechart.png|300px|thumb|The state chart of an mt thread. Only valid transitions are shown.]]
+[[files/mt-statechart.png]]
 
 The figure to the right shows the state chart of 
 threads. A thread can have three different states throughout its 
