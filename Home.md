@@ -47,3 +47,4 @@ Pages moved from old wikis
 * [[Multithreading]]
 * [[Memory allocation]]
 * [[Callback timer]]
+* [[Timers]]
