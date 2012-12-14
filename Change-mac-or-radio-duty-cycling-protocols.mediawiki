@@ -29,7 +29,7 @@ A Contiki project can have an optional per-project configuration file, called ''
 
 The full Makefile may now look something like this:
 
- CONTIKI = /home/user/contiki-2.x
+ CONTIKI = /home/user/contiki
  CFLAGS += -DPROJECT_CONF_H=\"project-conf.h\"
  include $(CONTIKI)/Makefile.include
 
