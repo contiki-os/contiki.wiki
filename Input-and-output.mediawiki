@@ -1,0 +1,139 @@
+<!-- Input and Output -->
+The type of I/O devices available to the programmer is highly dependent 
+on the platform in use. Contiki provides two basic interfaces that 
+most platforms share: serial I/O and LEDs. Serial output is supported 
+with the standard C library API for printing, whereas serial 
+input depends on a Contiki-specific mechanism. The LEDs API, on the 
+other hand, is an abstraction for using LEDs portably. Platforms may 
+implement this API as a stub if no LEDs are available.
+
+== Serial Communication ==
+
+''The serial I/O API''
+; int printf(const char *format, ...) : Print a string according to a format. 
+; int putchar(int c) : Print a single character. 
+
+=== Printing ===
+
+<tt>printf()</tt> is typically supported by linking in the function from the 
+standard C library provided by the used compiler suite. We refer the 
+reader to the ISO C standard for a complete description of 
+how this function can be used.
+
+Note that some embedded C libraries implement printf without floating 
+point support. <tt>printf()</tt> simply calls <tt>putchar()</tt> after formatting an 
+output string. <tt>putchar()</tt> has a hardware-dependent implementation that 
+directs one byte at a time to the serial port.
+
+=== Receiving ===
+
+Contiki has a generic interface for line-based serial communication, 
+specified in <tt>core/dev/serial-line.h</tt>. 
+
+[[files/serial-line.png]]
+
+An interrupt is generated when an character is ready to be read from the serial port. The interrupt handler calls serial_line_input_byte, which buffers data until a new-line symbol is received. If we have a complete line, we broadcast an event to all processes.
+
+<tt>serial_line_input_byte()</tt> is a callback function that receives 
+input bytes from the serial drivers in several Contiki platforms. The 
+function fills a local buffer until a line break is received, after 
+which it polls the <tt>serial_line_process</tt>. The local buffer size 
+for serial lines is configurable through the parameter 
+SERIAL_LINE_CONF_BUFSIZE, and defaults to 80 bytes. If longer lines 
+are received, only (SERIAL_LINE_CONF_BUFSIZE - 1) bytes and a nil 
+byte will be passed on to <tt>serial_line_process</tt>.
+The <tt>serial_line_process</tt> broadcasts a
+<tt>serial_line_event_message()</tt> to all processes in the system, along 
+with the received string pointed to by the event data.
+
+The serial line driver has two macros defined to control the input. 
+IGNORE_CHAR(c) provides a simple filter that returns true if character 
+<tt>c</tt> should not be put into the local serial buffer. It is currently 
+defined to filter out carriage return (ASCII code 0x0D) symbols. END 
+specifies the symbol that should cause the <tt>serial_line_process</tt> 
+to be polled, and is currently set to line break (ASCII code 0x0A) 
+symbol.
+
+In platforms that have processors capable of going into low-power mode, 
+<tt>serial_line_input_byte()</tt> can indicate whether the CPU should stay 
+awake for further processing or not. Since the function is typically 
+called from an interrupt handler in a serial driver, it might have been 
+called from low-power mode. Thus, if further processing is 
+necessary, the hardware-dependent part of Contiki must ensure that the 
+CPU moves into active mode, in order to be able to schedule the 
+execution for other processes that might be interested in a serial 
+line. For this purpose, all single-byte serial input functions in 
+Contiki, including <tt>serial_line_input_byte()</tt>, must indicate whether 
+the system should continue sleeping or not. A non-zero return value 
+specifies that the CPU should move into active mode, whereas a zero 
+return value tells the driver that the system can continue sleeping in 
+low-power mode.
+
+We show how to receive serial lines below.
+
+''Serial line events are broadcasted to all processes when the underlying device driver has received a line break. The event data contains a string with the line of data.''
+ 
+ #include "contiki.h"
+ #include "dev/serial-line.h"
+ #include <stdio.h>
+ 
+ PROCESS(test_serial, "Serial line test process");
+ AUTOSTART_PROCESSES(&test_serial);
+ 
+ PROCESS_THREAD(test_serial, ev, data)
+ {
+   PROCESS_BEGIN();
+ 
+   for(;;) {
+     PROCESS_YIELD();
+     if(ev == serial_line_event_message) {
+       printf("received line: %s\n", (char *)data);
+     }
+   }
+   PROCESS_END();
+ }
+
+== LEDs ==
+
+LEDs are a simple but important tool to communicate with users or to debug 
+programs. The LEDs API is shown below.
+The platform startup code initializes the LEDs library by calling
+<tt>leds_init()</tt> initializes the API. Any of the following functions can 
+thereafter be used by either the system or applications.
+
+''The LEDs API''
+; void leds_init(void) : Initialize the LEDs driver. 
+; unsigned char leds_get(void) : Get the status of a LED. 
+; void leds_on(unsigned char ledv) : Turn on a set of LEDs. 
+; void leds_off(unsigned char ledv) : Turn off a set of LEDs. 
+; void leds_toggle(unsigned char ledv) : Toggle a set of LEDs. 
+; void leds_invert(unsigned char ledv) : Toggle a set of LEDs. 
+
+The set of LEDs that are on can be retrieved by calling <tt>leds_get()</tt>. 
+This function returns a LEDs vector of type <tt>unsigned char</tt>, in which 
+one bit represent one LED. The mapping between LEDs and the bits in a 
+LED vector is platform-independent because of the set of macros 
+specified below. If a platform has a 
+superset of the defined colors, the LEDs vector must include a portion 
+which is platform-defined.
+
+''LED identifiers for use in LED vectors.''
+ #define LEDS_GREEN                    1
+ #define LEDS_YELLOW                   2
+ #define LEDS_RED                      4
+ #define LEDS_ALL                      7
+
+<tt>leds_on()</tt> takes a LEDs vector argument, <tt>ledv</tt>, and switches on 
+the LEDs set in the vector. The <tt>leds_off()</tt> function switches off the 
+LEDs marked in the argument <tt>ledv</tt>. <tt>leds_invert()</tt> inverts the 
+current status of the LEDs set in the argument <tt>ledv</tt>. The function 
+<tt>leds_toggle()</tt> is an alias for <tt>leds_invert()</tt>, and is only kept for 
+backward compatibility.
+
+== Conclusions ==
+
+Contiki provides two generic programming interfaces for input and 
+output. The serial communication uses standard C functions for output, 
+and Contiki-specific functions for input. The LEDs library is entirely 
+Contiki-specific, and is supported on most platforms either as an 
+implementation using real hardware or as a set of stub functions.
