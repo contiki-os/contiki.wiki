@@ -1,5 +1,6 @@
-
 (Reserved for kick-ass looking image)
+
+=Brief=
 
 The Z1 mote is equipped with a second generation MSP430F2617 low power microcontroller, which features a powerful 16-bit RISC CPU @16MHz clock speed, built-in clock factory calibration, 8KB RAM and a 92KB Flash memory. Also includes the well known CC2420 transceiver, IEEE 802.15.4 compliant, which operates at 2.4GHz with an effective data rate of 250Kbps. 
 
@@ -11,7 +12,7 @@ The Z1 mote does not require additional HW to program, just an USB cable, also y
 
 You can power the Z1 mote with batteries (3.3V) or using 5V from the u-USB port.
 
-**General links of interest:**
+==General links of interest:==
 
 * [Z1 Official wiki page](http://zolertia.sourceforge.net)
 * [Z1 Official online store](http://webshop.zolertia.com)
@@ -20,7 +21,7 @@ You can power the Z1 mote with batteries (3.3V) or using 5V from the u-USB port.
 * [Request specific Z1 support](http://zolertia.com/support)
 
 
-**Contiki examples and guides:**
+==**Contiki examples and guides:==
 
 * [Contiki main page on Zolertia Wiki](http://zolertia.sourceforge.net/wiki/index.php/Mainpage:Contiki)
 * [Very Brief and basic Contiki walkthrough](http://zolertia.sourceforge.net/wiki/index.php/Mainpage:Contiki#Contiki_Walktrough:_learn_Contiki_with_your_Z1_mote)
