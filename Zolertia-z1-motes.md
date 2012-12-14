@@ -1,4 +1,4 @@
-(Reserved for kick-ass looking image)
+![Zolertia Z1 mote](http://zolertia.sourceforge.net/wiki/images/4/4f/Z1-B-medium.png)
 
 # Brief
 
