@@ -54,3 +54,4 @@ Pages moved from old wikis
 * [[Libraries]]
 * [[Processes]]
 * [[Radio duty cycling]]
+* [[Coffee filesystem guide]]
