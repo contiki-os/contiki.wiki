@@ -48,3 +48,4 @@ Pages moved from old wikis
 * [[Memory allocation]]
 * [[Callback timer]]
 * [[Timers]]
+* [[The dynamic loader]]
