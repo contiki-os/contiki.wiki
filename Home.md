@@ -50,3 +50,4 @@ Pages moved from old wikis
 * [[Timers]]
 * [[The dynamic loader]]
 * [[File systems]]
+* [[Input and output]]
