@@ -36,6 +36,7 @@ Platforms Guides
 * [Host Subprocesses](Native,-minimal-net)
 * [Java](Cooja motes)
 * [[8051-Based-Platforms]] (TI cc2530 DK and Sensinode/cc2430)
+* [[Zolertia-z1-motes]]
 
 Pages moved from old wikis
 ==========================
