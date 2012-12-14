@@ -55,3 +55,4 @@ Pages moved from old wikis
 * [[Processes]]
 * [[Radio duty cycling]]
 * [[Coffee filesystem guide]]
+* [[Instant Contiki install scripts]]
