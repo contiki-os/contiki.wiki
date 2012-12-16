@@ -1,3 +1,6 @@
+[http://en.wikipedia.org/wiki/Ajax_%28programming%29 AJAX] is a group of methods for TCP communication between server and client, whereby the browser client can be updated over time as new data is sent from the server. The TCP connection remains open because the server never sends a FIN to indicate that the page is complete. Coupled with javascript processing this can give live displays and logging of sensor data over a long period of time.
+
+
 The AJAX page in webserver-nano was copied from the sky-websense example, with the addition of a text box that accumulates the data in a standard comma-separated format for importing into spreadsheets. The box continues to be updated when the browser is minimized, thus it functions as a background data collection routine.
 
 The data is sent by a never-ending cgi script, which has conditional compilations for the various platforms and their sensor data. The script output consists of a TCP segment every few seconds containing javascript function calls with the sensor values as arguments, e.g. b(3042);ener(42,5,10);adc(30,32,31,32,40); sends battery voltage in millivolts, ENERGEST on percentages (x100) for cpu,tx, and rx, and five adc channels.
