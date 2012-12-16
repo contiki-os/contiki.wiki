@@ -5,4 +5,4 @@ Both platforms use the same /cpu/native/makefile to build the host .exe or .bin 
 Tutorials
 =========
 * [[A RPL network on the minimal-net platform]]
-* [[Set up Wireshark on a network interface]]
+* [[Setting up Wireshark on a loopback interface]]
