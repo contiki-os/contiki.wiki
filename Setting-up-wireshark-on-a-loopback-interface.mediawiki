@@ -6,7 +6,7 @@ You don't need to install the loopback on Windows if you pass an address to an a
 
 Here is a screen dump of ip4 and ip6 webservers running side by side on the minimal-net platform:
 
-[[files/Minimal-net_ip4_and_ip6_webservers+wireshark+W7.gif|600px]].
+[[files/Minimal-net_ip4_and_ip6_webservers+wireshark+W7.gif]].
 
 ==Linux==
 ==='''ip4'''===
