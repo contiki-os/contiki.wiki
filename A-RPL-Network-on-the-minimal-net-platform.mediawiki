@@ -1,3 +1,4 @@
+This tutorial describes how to create a RPL network on the minimal-net platform. Using this platform makes for easier debugging since you can add printfs without worrying about fitting everything into flash. Also the turnaround time is just a few seconds. And RPL traffic can be monitored via Wireshark without needing a sniffer that captures 6LoWPAN traffic.
 
 Currently this only works with cygwin builds on Windows, where another wpcap tap could easily be added for the RPL fallback interface. *nix builds use a tap0 to connect to the host network, so adding the fallback interface would be more difficult (needing either an additional tap1 or by using pcap as in Windows).
 
