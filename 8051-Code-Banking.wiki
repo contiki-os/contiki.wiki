@@ -178,7 +178,24 @@ The line starting with <code>Preallocations</code> lists the number of bytes tha
 
 The lines following <code>Segment - max - alloc</code> are of high importance. The last column will list how many bytes should be in each segment after the build is finished. The values listed here MUST be identical to the values reported under <code>Decimal</code> at the end of the build output. Compare the target allocation listed above with the final segment sizes at the start of this section and see how the respective values are exact matches.
 
-If you spot any differences, try a <code>make clean; make</code> cycle. If the differences persist, you may be looking at a bug in the allocator. Please contact me with details.
+If you spot any differences, try a <code>make clean; make</code> cycle. If the differences persist, you may be looking at a bug in the allocator. Make sure you have not fallen victim to the limitation discussed below. If everything else fails, please post in contiki-developers with details of your problem. Please include your <code>project.map</code>, <code>project.banks</code> and <code>obj_xyz/*.seg</code> files.
+
+=Allocator Limitations=
+When SDCC links a firmware, it generates a map file with information about linked objects. The allocator relies on this file to figure out the list of objects that may be shuffled around banks. The map file contains lines such as this:
+
+<pre>contiki-sensinode.lib                     [ obj_sensinode/neighbor-info.rel ]</pre>
+
+Unfortunately, when the object filename is too long, it will get truncated. For example, if you have a code file called <code>a-code-file-with-a-very-long-filename.c</code>, the .map file may look like this:
+
+<pre>contiki-sensinode.lib                     [ obj_sensinode/a-code-file-with-a ]</pre>
+
+In order for things to work properly, the object filename must be visible in the map file up to and including the last period before <code>rel</code>. Thus, this one below is fine:
+
+<pre>contiki-sensinode.lib                     [ obj_sensinode/sensinode-sensors. ]</pre>
+
+The only way around this limitation would be to patch the toolchain itself and make sure filenames never get truncated. I believe that this change has been implemented in newer SDCC versions so as soon as we can start using them again, this problem will go away.
+
+For the time being, if you start seeing strange behaviour with the allocator, please check your map file and make sure that no object filenames have been truncated.
 
 =More Reading=
 
