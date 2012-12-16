@@ -31,10 +31,10 @@ Have code that you'd like to contribute to Contiki? Great! See [[Code Contributi
 
 Platforms Guides
 =================
-* [AVR](AVR Platforms)
+* [AVR](Avr Platforms)
 * [[Econotags]]
-* [Host Subprocesses](Native,-minimal-net)
-* [Java](Cooja motes)
+* [Host Subprocesses](Native,-minimal-net) (native, minimal-net)
+* [Java](Cooja motes) (Cooja motes)
 * [[8051-Based-Platforms]] (TI cc2530 DK and Sensinode/cc2430)
 * [[Zolertia-z1-motes]] (MSP430x2 + CC2420 based)
 
