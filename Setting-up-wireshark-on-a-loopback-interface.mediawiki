@@ -6,7 +6,7 @@ You don't need to install the loopback on Windows if you pass an address to an a
 
 Here is a screen dump of ip4 and ip6 webservers running side by side on the minimal-net platform:
 
-[[File:Minimal-net_ip4_and_ip6_webservers+wireshark+W7.gif|600px]].
+[[files/Minimal-net_ip4_and_ip6_webservers+wireshark+W7.gif]].
 
 ==Linux==
 ==='''ip4'''===
@@ -14,17 +14,17 @@ Here is a screen dump of ip4 and ip6 webservers running side by side on the mini
 
 2. If your local network already has [http://www.tech-faq.com/192.168.1.1.shtml 10/8] assignments you need to look at the addresses in /platform/minimal-net/contiki-main.c:
 
- uip_ipaddr(&addr, 10,1,1,1);
- printf("IP Address:  %d.%d.%d.%d\n", uip_ipaddr_to_quad(&addr));
- uip_sethostaddr(&addr);
+  uip_ipaddr(&amp;addr, 10,1,1,1);
+  printf("IP Address:  %d.%d.%d.%d\n", uip_ipaddr_to_quad(&amp;addr));
+  uip_sethostaddr(&amp;addr);
   
-  uip_ipaddr(&addr, 255,0,0,0);
-  printf("Subnet Mask: %d.%d.%d.%d\n", uip_ipaddr_to_quad(&addr));
-  uip_setnetmask(&addr);
+  uip_ipaddr(&amp;addr, 255,0,0,0);
+  printf("Subnet Mask: %d.%d.%d.%d\n", uip_ipaddr_to_quad(&amp;addr));
+  uip_setnetmask(&amp;addr);
   
-  uip_ipaddr(&addr, 10,1,1,100);
-  printf("Def. Router: %d.%d.%d.%d\n", uip_ipaddr_to_quad(&addr));
-  uip_setdraddr(&addr)
+  uip_ipaddr(&amp;addr, 10,1,1,100);
+  printf("Def. Router: %d.%d.%d.%d\n", uip_ipaddr_to_quad(&amp;addr));
+  uip_setdraddr(&amp;addr)
 
 If necessary change to an unused or more restricted subnet, e.g. address=10.10.10.1, mask=255.255.255.0, router=10.10.10.100.
 
@@ -33,9 +33,9 @@ If necessary change to an unused or more restricted subnet, e.g. address=10.10.1
   cd ./examples/webserver
   make TARGET=minimal-net
 
-and run with administrator privileges. If you modified the addresses in step 2, start it in the background by appending & to the command:
+and run with administrator privileges. If you modified the addresses in step 2, start it in the background by appending &amp; to the command:
 
-  sudo ./webserver.minimal-net &
+  sudo ./webserver.minimal-net &amp;
 
 It will output:
 
@@ -65,16 +65,16 @@ The steps for ipv4 above apply but the address autoconfigures. Build webserver6 
 
 and run with administrator privileges
 
-  sudo ./webserver6.minimal-net &
+  sudo ./webserver6.minimal-net &amp;
 
 It will create a tap0 with an ipv6 address that you can see with ifconfig. Launch Wireshark as root, capture from this interface, and direct a browser to
-<nowiki>http://[fe80::0206:98ff:fe00:0232%tap0]</nowiki> (who thinks up these addresses :-) ?)
+&lt;nowiki>http://[fe80::0206:98ff:fe00:0232%tap0]&lt;/nowiki> (who thinks up these addresses :-) ?)
 Additional webserver6 instances can be reached by using %tap1, %tap2, etc. Use brctl to combine them onto a single bridge interface %br0. The startup autoconfigure currently does not seem to handle address conflicts, so at present each needs a unique uip_lladdr in /core/net/uip6.c
 
-Webserver6 configures itself with an aaaa::/64 prefix, but it doesn't tell the tap0 interface about it. Autoconfiguration isn't THAT smart. So if you want to get the page using <nowiki>http://[aaaa::206:98ff:fe00:232]</nowiki> you have to add the prefix to the tap0 interface and the routing information to radvd.conf:
+Webserver6 configures itself with an aaaa::/64 prefix, but it doesn't tell the tap0 interface about it. Autoconfiguration isn't THAT smart. So if you want to get the page using &lt;nowiki>http://[aaaa::206:98ff:fe00:232]&lt;/nowiki> you have to add the prefix to the tap0 interface and the routing information to radvd.conf:
 
   $sudo ip -6 address add aaaa::1/64 dev tap0
-  $sudo gedit /etc/radvd.conf &
+  $sudo gedit /etc/radvd.conf &amp;
   
   (add the following)
   interface tap0
@@ -98,7 +98,7 @@ Webserver6 configures itself with an aaaa::/64 prefix, but it doesn't tell the t
   
   $sudo /etc/init.d/radvd restart
 
-The problem with doing this is that radvd won't start if the tap0 interface is not there, it will fill the system log with warnings when it goes away (when you quit webserver6), and you have to manually add the aaaa prefix each time you start webserver6. So it is simpler to use <nowiki>http://[fe80::0206:98ff:fe00:0232%tap0]</nowiki> for testing.
+The problem with doing this is that radvd won't start if the tap0 interface is not there, it will fill the system log with warnings when it goes away (when you quit webserver6), and you have to manually add the aaaa prefix each time you start webserver6. So it is simpler to use &lt;nowiki>http://[fe80::0206:98ff:fe00:0232%tap0]&lt;/nowiki> for testing.
 
 If you try to restart radvd and get a message like "IPv6 forwarding seems to be disabled.", try
 
@@ -175,17 +175,17 @@ It will search through the interfaces until the loopback is found, then configur
 
 8. If you used a more restrictive mask in step 3 you will need to change the source in /platform/minimal-net/contiki-main.c and recompile:
 
-  uip_ipaddr(&addr, 10,1,1,1);
-  printf("IP Address:  %d.%d.%d.%d\n", uip_ipaddr_to_quad(&addr));
-  uip_sethostaddr(&addr);
+  uip_ipaddr(&amp;addr, 10,1,1,1);
+  printf("IP Address:  %d.%d.%d.%d\n", uip_ipaddr_to_quad(&amp;addr));
+  uip_sethostaddr(&amp;addr);
   
-  uip_ipaddr(&addr, 255,0,0,0);
-  printf("Subnet Mask: %d.%d.%d.%d\n", uip_ipaddr_to_quad(&addr));
-  uip_setnetmask(&addr);
+  uip_ipaddr(&amp;addr, 255,0,0,0);
+  printf("Subnet Mask: %d.%d.%d.%d\n", uip_ipaddr_to_quad(&amp;addr));
+  uip_setnetmask(&amp;addr);
   
-  uip_ipaddr(&addr, 10,1,1,100);
-  printf("Def. Router: %d.%d.%d.%d\n", uip_ipaddr_to_quad(&addr));
-  uip_setdraddr(&addr);
+  uip_ipaddr(&amp;addr, 10,1,1,100);
+  printf("Def. Router: %d.%d.%d.%d\n", uip_ipaddr_to_quad(&amp;addr));
+  uip_setdraddr(&amp;addr);
 
 The masked address has to be within the loopback subnet, e.g. you could set the address to 10.10.7.42 and the mask to 255.255.0.0. The default router is not used in the webserver application. (Q:Where is it used?)
 
@@ -198,7 +198,7 @@ Same as Vista/W7 except for the lack of a GUI to set the ip6 prefix. Obtain the 
   ipv6 adu 4/aaaa::1
   ipv6 rtu aaaa::/64 4 publish
 
-Direct a browser to <nowiki>http://[fe80::0206:98ff:fe00:0232%4]</nowiki> or <nowiki>http://[aaaa::0206:98ff:fe00:0232]</nowiki>
+Direct a browser to &lt;nowiki>http://[fe80::0206:98ff:fe00:0232%4]&lt;/nowiki> or &lt;nowiki>http://[aaaa::0206:98ff:fe00:0232]&lt;/nowiki>
 
 ==Windows Vista/7==
 See /cpu/native/net/README-WPCAP for a summary.
@@ -254,7 +254,7 @@ Installing the loopback interface is described with pictures [http://www.windows
    make TARGET=minimal-net
    ./webserver.minimal-net 10.10.10.10
 
-5. Direct a browser to <nowiki>http://[aaaa::206:98ff:fe00:232] or http://[fe80::0206:98ff:fe00:0232%nn]</nowiki> where nn is the interface number. Firefox has an irritating habit of converting %nn to some other character (e.g. %21 becomes !) which will work on embedded links but not on a page reload. Internet explorer converts %21 to %2521 which somehow works with both embedded links and page reloads.
+5. Direct a browser to &lt;nowiki>http://[aaaa::206:98ff:fe00:232] or http://[fe80::0206:98ff:fe00:0232%nn]&lt;/nowiki> where nn is the interface number. Firefox has an irritating habit of converting %nn to some other character (e.g. %21 becomes !) which will work on embedded links but not on a page reload. Internet explorer converts %21 to %2521 which somehow works with both embedded links and page reloads.
 
 Any number of instances can be running. At present autoconfigure does not seem to resolve address conflicts, so each must be given a different uip_lladdr in /core/net/uip6.c or prefix in /platform/minimal-net/contiki-main.c
 
