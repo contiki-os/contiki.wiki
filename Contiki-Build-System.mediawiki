@@ -2,6 +2,7 @@
 
 
 === All Platforms / General ===
+Also see ./README-BUILDING in source distribution.
 
 ==== Defines ====
 * <tt>TARGET</tt>: The target plattform (e.g. sky) - see <tt>savetarget</tt>
@@ -17,7 +18,7 @@
 ==== Targets ====
 * <tt>targets</tt>: List possible target platforms.
 * <tt>savetarget</tt>: Saves the current <tt>TARGET</tt> to <tt>Makefile.target</tt>
-* <tt>savedefines</tt>: Saves the current <tt>DEFINES</tt> to <tt>Makefile.defines</tt>
+* <tt>savedefines</tt>: Saves the current <tt>DEFINES</tt> to <tt>Makefile.$(TARGET).defines</tt>
 * <tt>%.ramprof</tt>
 * <tt>%.flashprof</tt>
 * <tt>serialview</tt>
