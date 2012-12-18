@@ -1,17 +1,19 @@
 TODO: This file needs many more additions. Feel free to add and edit.
-
-== Optimised Makefile ==
+== Size optimizations in gcc ==
+=== Optimised Makefile ===
 Usually gcc -Os is specified as a compiler switch on each module; this tells it to do size optimization, such as discarding unused functions, putting subroutines inline if they are called once, reusing common code such as exit routines, etc. Because of this mixing of routines, the linker is forced to include the entire module if any part of it is called.
 
-This behaviour can be altered by using the -ffunction-sections switch to tell the compiler not to mix functions that could be referenced externally, along with the --gc-sections switch telling the linker that is is all right to discard unreferenced routines (gc stands for garbage collection). This can save considerable space in modules containing necessary routines that are not used the the current build (eg clock_delay) but may also result in worse compiler size optimization. Note the compiler can always optimize functions with the static attribute; when using --ffunction-sections make sure it is added wherever possible.
+This behaviour can be altered by using the -ffunction-sections switch to tell the compiler not to mix functions that could be referenced externally, along with the --gc-sections switch telling the linker that is is all right to discard unreferenced routines (gc stands for garbage collection). This can save considerable space in modules containing routines that are not used the the current build (eg clock_delay) but may also result in worse compiler size optimization. Note the compiler can always optimize functions with the static attribute; when using --ffunction-sections make sure it is added wherever possible.
 
 Add the following to your Makefile:
 
  CFLAGS += -ffunction-sections
  LDFLAGS += -Wl,--gc-sections,--undefined=_reset_vector__,--undefined=InterruptVectors,--undefined=_copy_data_init__,--undefined=_clear_bss_init__,--undefined=_end_of_init__
 
+=== Optimised variable allocation ===
+During startup gcc initializes variables located in RAM. Variables that are not declared with initial values (int foo;) are gathered into a section called <a href=http://en.wikipedia.org/wiki/.bss>.bss</a> which is filled with zeros using a short loop. Initialized variables (int foo=1;) are stored in a .data section for copying to RAM; typically that storage reduces the amount of program flash memory available for code. Transferring variables to .bss and doing your own initialization can reduce the size, e.g. filling arrays with a constant value.
 
-The objdump tool will show the size of the initialized RAM in the .data section, and the zeroed RAM variables in the .bss section. Toolchains may have their own tool, e.g. avr-objdump.
+The objdump tool will show the size of the initialized RAM in the .data section, and the zeroed RAM variables in the .bss section. Toolchains may have their own tool, e.g. avr-objdump.  Do these variables need 24 bytes of initialization? The MEMB macro is convenient but if you absolutely need those bytes the static pointers could be used directly (also saving 24 bytes of RAM)
  $ objdump -t --section=.data udp-client.micaz
  00800100 l    d  .data  00000000 .data
  008001d0 l     O .data  00000008 packet_memb
@@ -19,7 +21,9 @@ The objdump tool will show the size of the initialized RAM in the .data section,
  008001c8 l     O .data  00000008 neighbor_memb
  ...
 
-The variable s below takes 34 bytes, does it really need to be static? Examine the map file to see where it is used; note searching for s will be very time consuming. Next time you might want to give it a longer name!
+The variable s below takes 34 bytes, does it really need to be static? Examine the map file to see where it is used. 
+Note searching for variable names like i and s will be very frustrating. It is wise to give static variables longer names!
+
  $ avr-objdump -t --section=.bss udp-client.micaz
  ...
  008002ce l     O .bss   00000002 outputfunc
