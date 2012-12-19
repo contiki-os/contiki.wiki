@@ -18,7 +18,7 @@ cooperatively scheduled code can run. Preemptive code may stop the
 cooperative code at any time. When preemptive code stops the
 cooperative code, the cooperative code will not be resumed until the
 preemptive code has completed. The concept of Contiki's two scheduling
-contexts is illustrated to the right.
+contexts is illustrated above.
 
 Processes always run in the cooperative context. The preemptive
 context is used by interrupt handlers in device drivers and by
