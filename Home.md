@@ -55,6 +55,7 @@ Pages moved from old wikis
 * [[Libraries]]
 * [[Processes]]
 * [[Radio duty cycling]]
+* [[Reducing Contiki OS firmware size]]
 * [[Coffee filesystem guide]]
 * [[Instant Contiki install scripts]]
 * [[An Introduction to Cooja]]
