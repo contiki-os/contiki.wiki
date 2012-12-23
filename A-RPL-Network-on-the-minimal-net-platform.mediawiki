@@ -197,7 +197,7 @@ Going to the border router webserver status page will show the routes as they fo
  [Room for 98 more]
 
 
-Almost done! Try pinging an end node and it won't work, windows outputs a neighbor solicitation from bbbb::1 to ff02::1:ff00:10 and gets no neighbor advertisement in response. That is because the end nodes are attached to the fdfd::1 interface. We have to add the neighbors manually so windows will skip the NS and directly output packets to bbbb::ff:fe00:10, so that the border router can forward them to the fdfd:: interface. This is done just as for the [[Jackdaw_RNDIS_RPL_border_router]], using the bbbb:: interface number (16 in this case, as shown by ipconfig above):
+Almost done! Try pinging an end node and it won't work, windows outputs a neighbor solicitation from bbbb::1 to ff02::1:ff00:10 and gets no neighbor advertisement in response. That is because the end nodes are attached to the fdfd::1 interface. We have to add the neighbors manually so windows will skip the NS and directly output packets to bbbb::ff:fe00:10, so that the border router can forward them to the fdfd:: interface. This is done just as for the [[Jackdaw RNDIS RPL border router]], using the bbbb:: interface number (16 in this case, as shown by ipconfig above):
    IPv6 Address. . . . . . . . . . . : bbbb::1
    Link-local IPv6 Address . . . . . : fe80::4cff:fe4f:4f50%16
 
