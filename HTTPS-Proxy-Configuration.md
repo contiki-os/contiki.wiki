@@ -1,4 +1,6 @@
-## _Example 1:_ A simple HTTP proxy for connecting to a remote API server using Nginx with HTTP Header Modification and URL shortening
+## _Example 1:_
+### A simple HTTP proxy for connecting to a remote API server
+### using Nginx with HTTP Header Modification and URL shortening
 
 Let's consider the following real-world scenario:
 
