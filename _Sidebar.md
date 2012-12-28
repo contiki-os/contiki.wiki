@@ -1,8 +1,7 @@
 	 	
-Contiki Wiki Navigation
+_Contiki Wiki Navigation_
  	
-[[Home]]
-
+* [[Home]]
 * [Development](/contiki-os/contiki/wiki#wiki-Develop)	 	
 * [Platforms](/contiki-os/contiki/wiki#wiki-Platforms)	 	
 * [Internals](/contiki-os/contiki/wiki#wiki-Internals)	 	
