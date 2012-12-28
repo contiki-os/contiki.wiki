@@ -1,4 +1,4 @@
-## _Example 1:_ connecting to a HTTPS API with trimmed headers and shorter URL
+## _Example 1:_ connecting to a HTTPS API (with trimmed headers and shorter URL)
 
 Let's consider the following real-world scenario:
 
