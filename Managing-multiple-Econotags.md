@@ -9,7 +9,6 @@ USB extension cables are needed for the mobile Econotags, and in all cases give 
 The main tools used are `mc1322x-load.pl` for programming and logging, and `tunslip6/wpcapslip6` for SLIP connections. Add aliases to your home directory .bashrc or .profile to build the applications you will be using. A single alias will allow fast iterations on the port usually used:
 
 ```Bash
-
  alias iterateint='make TARGET=redbee-econotag WITH_WEBSERVER=1;~/contiki/cpu/mc1322x/tools/mc1322x-load.pl -a 0 -b 0 -t /dev/com5 -f border-router_redbee-econotag.bin'
 ```
 
@@ -23,7 +22,6 @@ but if using multiple ports it is easier to copy everything to a common programm
 Then you can use a common set of load, log, and flash commands. To keep track of which command was last used on which port, add (or uncomment) the settitle function first. This version cancels the PS1 string on cygwin, which overrides the title to be the prompt string:
 
 ```Bash
-
  settitle () {
   PS1='\n\[\e[32m\]\u@\h \[\e[33m\]\w\[\e[0m\]\n\$ '
   echo -ne "\e]2;$@\a\e]1;$@\a"; 
