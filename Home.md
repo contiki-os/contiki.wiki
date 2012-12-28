@@ -47,6 +47,7 @@ Other
 * [[Coffee filesystem guide]]
 * [[Debugging System: Ideas on how to improve the debugging system]]
 * [[Webserver nano_AJAX_streaming_Example_Guide]]
+* [[Configuring HTTP Proxy]]
 
 ***
 <a name="Platforms">&nbsp;</a>
