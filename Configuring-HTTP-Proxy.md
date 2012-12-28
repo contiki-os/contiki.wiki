@@ -1,4 +1,4 @@
-### _Example 1:_ Using HTTPS API _(with trimmed headers, shorter URL)_
+### _Example 1:_ Using HTTPS API _(with trimmed headers & shorter URL)_
 
 Let's consider the following real-world scenario:
 
