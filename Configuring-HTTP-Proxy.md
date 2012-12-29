@@ -96,8 +96,9 @@ events {
 
 http {
  upstream cosm-ssl-proxy {
-   # see: http://cosm.com/docs/v2/ip_addresses.html
-   server 173.203.98.29:443;
+   ## see: http://cosm.com/docs/v2/ip_addresses.html
+   #server 173.203.98.29:443;
+   server api.cosm.com:443;
  }
  server {
    # curl https://api.cosm.com/v2/feeds/504.csv
