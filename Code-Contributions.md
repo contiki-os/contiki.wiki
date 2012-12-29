@@ -55,3 +55,41 @@ All code contributions to Contiki are submitted as [Github pull
 requests](https://help.github.com/articles/using-pull-requests). Pull
 requests will be reviewed and accepted according to the guidelines
 found in the [[Pull Request Policy]]
+
+Advice for Contributors
+-----------------------
+
+The chance of getting your pull request accepted increases considerably
+if you adhere to the following rules in addition to the aforementioned
+formatting and naming standards:
+
+* Ensure that all contributed files have a valid copyright statement
+  and an open-source license.
+* Do not bundle commits that are unrelated to each other -- create
+  separate pull requests instead.
+* Adhere to ISO C99 in all C language source files. Exceptions are
+  allowed for those platform-dependent source files that rely on the
+  extensions of a specific set of compilers.
+* Clean up the commit history. "git rebase -i" is useful for this purpose.
+* Do not include executable binary files, because they are usually
+  rejected for security reasons. Instead, provide instructions for how
+  to compile the file, so that a trusted member of the merge team can
+  commit it.
+* Write a descriptive pull request message. Explain the advantages and
+  disadvantages of your proposed changes.
+* Before starting to work on a major contribution, discuss your idea
+  with experienced Contiki programmers (e.g., on the contiki-developers
+  mailing list) to avoid wasting time on things that have no chance of
+  getting merged into Contiki.
+
+Source code that goes into the mainline Contiki repository must be of
+interest to a large part of the Contiki community. It must be
+well-tested and the merge team must have confidence that the code can be
+maintained over a longer period.
+
+Contributions that have been made in research projects, and typically do
+not get maintained thereafter, are better suited for inclusion in the
+Contiki projects repository. Ports of customized hardware platforms
+are typically unsuitable for inclusion in either of these repositories,
+but individual components of the port, such as a device driver, may be
+of interest.
