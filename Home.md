@@ -147,7 +147,7 @@ Help
   </tr><tr>
     <td>Bug reports</td><td>Use the <a href="https://github.com/contiki-os/contiki/issues?state=open">Issue Tracker</a> provided by Github.</td>
   </tr><tr>
-    <td>Mailing List</td><td>For Contiki development discussion use the <a href="https://lists.sourceforge.net/lists/listinfo/contiki-developers">mailing list home</a> or <a href="http://dir.gmane.org/gmane.os.contiki.devel">Gmane archives</a></td>
+    <td>Mailing List</td><td>For Contiki development discussion use the <a href="https://lists.sourceforge.net/lists/listinfo/contiki-developers">mailing list home</a> or <a href="http://dir.gmane.org/gmane.os.contiki.devel">Gmane archive</a></td>
   </tr><tr>
     <td>IRC</td><td>Join #contiki-os channel at irc.freenode.net for <a href=" http://freenode.net/irc_servers.shtml">live community discussion</a></td>
   </tr>
