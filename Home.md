@@ -61,7 +61,6 @@ The repository includes ports for several hardware platforms. Drill down for imp
 * [[Java|An Introduction to Cooja]] (Cooja motes)
 * [[8051-Based-Platforms]] (TI cc2530 DK and Sensinode/cc2430)
 * [[Zolertia-z1-motes]] (MSP430x2 + CC2420 based)
-* [[Flexibity Sensors]] (MC13224V)
 
 Also see links to out of tree implementations in the [Community](#wiki-Community) section below.
 
@@ -103,6 +102,7 @@ Contiki ports and platforms
 * [contiki-arduino](http://github.com/contiki/contiki-arduino), [contiki-arduino-2.2](http://github.com/contiki/contiki-arduino-2.2)
 * [contiki-dspic](https://github.com/shuckc/contiki-dspic) Contiki port for Microchip dsPIC micro-controller (cpu + board support 'platform' for Dangerous Prototypes [Web Platform](http://dangerousprototypes.com/docs/Web_Platform))
 * [BatMote](http://www.batmote.net/), a small size, low cost, WSN platform with Contiki support, based on Atmega128RFA1.
+* [Flexibity Sensors](http://www.flexibity.com/), DIY home sensors platform with Cosm integration based on MC13224V, Contiki and OpenWRT.
 
 Contiki enhancements
 --------------------
