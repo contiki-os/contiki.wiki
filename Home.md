@@ -61,6 +61,7 @@ The repository includes ports for several hardware platforms. Drill down for imp
 * [[Java|An Introduction to Cooja]] (Cooja motes)
 * [[8051-Based-Platforms]] (TI cc2530 DK and Sensinode/cc2430)
 * [[Zolertia-z1-motes]] (MSP430x2 + CC2420 based)
+* [[Flexibity Sensors]] (MC13224V)
 
 Also see links to out of tree implementations in the [Community](#wiki-Community) section below.
 
