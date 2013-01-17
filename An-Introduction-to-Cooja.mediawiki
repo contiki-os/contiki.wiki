@@ -91,5 +91,15 @@ To quickstart COOJA from a Contiki project directory, ''/home/user/mycontikiproj
 or
    make mysimconfig.csc TARGET=cooja
 
+= Commandline options =
+* '''-quickstart=Simulation''' Load Simulation at startup. This must be the first parameter.
+* '''-nogui=Simulation''' Run simulation without gui. This must be the first parameter. This must be the first parameter.
+* '''-applet''' Run as applet. Must be the first parameter.
+* '''-log4j=File''' Load [https://logging.apache.org/log4j/2.x/manual/configuration.html#ConfigurationSyntax Log4j-Config] from file.
+* '''-contiki=Path'''  Set Contiki path
+* '''-external_tools_config='''
+
+
+
 =Feature requests, bug reporting, and questions=
 Questions and requests should normally be posted to the main Contiki developers [https://lists.sourceforge.net/lists/listinfo/contiki-developers mailing list].
