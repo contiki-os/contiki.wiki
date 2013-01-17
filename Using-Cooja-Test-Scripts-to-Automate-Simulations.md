@@ -126,6 +126,15 @@ The interfaces must be initialized by opening the interface viewer and selecting
 mote.getInterfaces().getButton().clickButton()
 ```
 
+##  Send message to all motes ##
+```javascript
+ allm = sim.getMotes();
+ for(var i = 0; i < allm.length; i++){
+     write(allm[i], "msg"); 
+ }
+
+```
+
 ## Write Output to separate Files ##
 ```javascript
  //import Java Package to JavaScript
