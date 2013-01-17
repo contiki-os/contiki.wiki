@@ -93,11 +93,11 @@ or
 
 = Commandline options =
 * '''-quickstart=Simulation''' Load Simulation at startup. This must be the first parameter.
-* '''-nogui=Simulation''' Run simulation without gui. This must be the first parameter. This must be the first parameter.
+* '''-nogui=Simulation''' Run simulation without gui. This must be the first parameter. 
 * '''-applet''' Run as applet. Must be the first parameter.
 * '''-log4j=File''' Load [https://logging.apache.org/log4j/2.x/manual/configuration.html#ConfigurationSyntax Log4j-Config] from file.
 * '''-contiki=Path'''  Set Contiki path
-* '''-external_tools_config='''
+* '''-external_tools_config=File''' Set Cooja config file.
 
 
 
