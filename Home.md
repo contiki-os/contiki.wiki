@@ -35,6 +35,7 @@ Building
 --------
 * [[Contiki-Build-System]]
 * [[Reducing Contiki OS firmware size]]
+* [[out of tree|Creating "out-of-tree" project, apps, and targets using Git Submodules]]
 
 Simulation
 ----------
