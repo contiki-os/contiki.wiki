@@ -13,9 +13,9 @@ Submodules](http://git-scm.com/book/en/Git-Tools-Submodules).
 Including Contiki as a Submodule
 ================================
 
-Let's say we are working on a new project `foo`. `foo` for now, `foo`
-is just going to be our own copy of the `hello-world` example, but we
-will maintain it _outside_ of the Contiki source tree.
+Let's say we are working on a new project `foo` which will be based on
+the `hello-world` example, but we will maintain it _outside_ of the
+Contiki source tree.
 
 We will start by making a git repository named `foo`:
 
@@ -31,11 +31,6 @@ results in:
 ```
 Initialized empty Git repository in /tmp/foo/.git/
 ```
-
-A submodule is used to include one git repository into another (the
-parent). The parent repository stores a reference to the submodule
-which can be used by `git submodule update` to clone the included
-repository.
 
 To add mainline contiki as submodule to your repository you do:
 
@@ -55,7 +50,12 @@ Receiving objects: 100% (66414/66414), 50.86 MiB | 275 KiB/s, done.
 Resolving deltas: 100% (48050/48050), done.
 ```
 
-Let's take a look at what's going on:
+A submodule is used to include one git repository into another (the
+parent). The parent repository stores a reference to the submodule
+which can be used by `git submodule update` to clone the included
+repository.
+
+Let's take a look at what's going on in detail to see how this works:
 
 ```
 git status
@@ -121,18 +121,17 @@ parent directory tracks that commit
 reference is committed into the parent repository.
 
 Submodules are git repositories that *do not have any knowledge* that
-they have a parent module or otherwise. That means if you change into
-the contiki directory it looks, feels, and works just as if you did a
-regular clone. `git submodule add` simple adds a reference to a
-particular commit of a particular repository that it will clone from.
+they have a parent module or otherwise. That means if you `cd` into
+the contiki directory it will look, feel, and work just as if you did
+a regular clone. `git submodule add` just adds a reference in the
+parent repository to a particular commit of the submodule repository.
 
-The submodule references are versioned by the parent repository which
-starts to get at the real power behind submodules. For sake of
-argument, let's say this `foo` project is a little old and I haven't
-kept up with the latest Contiki. But I know Coniki 2.6 very well. So I
-want to start there and develop for a while before I upgrade to the
-bleeding edge development in `master`. Submodules makes this no
-problem at all.
+The submodule references are versioned by the parent repository. To
+illustrate this, let's say this `foo` project is a little old and I
+haven't kept up with the latest Contiki. But I know Contiki 2.6 very
+well. So I want to start there and develop for a while before I
+upgrade to the bleeding edge development in `master`. Submodules makes
+this no problem at all.
 
 To do this:
 
@@ -141,7 +140,7 @@ cd contiki
 git checkout 2.6
 ```
 
-produces:
+which produces:
 
 ```
 HEAD is now at a3e5637... Bumped version number
