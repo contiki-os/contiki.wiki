@@ -212,7 +212,8 @@ size that is device dependent. The function returns 0 if it successfully
 allocated an extent, or -1 if it failed to do so.
 
 The function to use for tuning a micro log is called 
-<tt>cfs_coffee_configure_log()</tt>. Its two parameters determine how large 
+<tt>cfs_coffee_configure_log()</tt>. The first parameter should be the name of
+the file whose log should be tuned. The last two parameters determine how large 
 the log should be (<tt>log_size</tt>), and how large each log entry should 
 be (<tt>log_entry_size</tt>.) Finding the optimal values is a question of 
 examing the I/O access pattern of the calling application before 
