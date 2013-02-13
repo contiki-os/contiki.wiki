@@ -57,11 +57,19 @@ Platforms
 The repository includes ports for several hardware platforms. Drill down for implementation specifics.
 
 * [[AVR|Avr Platforms]]
-* [[Econotags]]
+* [mc13224v-based](http://www.freescale.com/webapp/sps/site/prod_summary.jsp?code=MC13224V)
+    * [M12](http://www.redwirellc.com/store/node/6) - FCC approved mc13224v module
+    * [TH12](http://www.redwirellc.com/store/node/7) - Temperature and humidity sensor and development platform
+    * [[Econotags]] - mc13224v development board with on board JTAG.   
 * [[Host Subprocesses|Native, minimal-net]] (native, minimal-net)
 * [[Java|An Introduction to Cooja]] (Cooja motes)
 * [[8051-Based-Platforms]] (TI cc2530 DK and Sensinode/cc2430)
 * [[Zolertia-z1-motes]] (MSP430x2 + CC2420 based)
+
+Border-routers and gateways
+---------------------------
+Some routers and gateways run Contiki and others are simply useful for setting up 6LowPAN networks
+* [BR12](http://www.redwirellc.com/store/node/9) - embedded Linux based 6LoWPAN router (includes the [BRamble](http://malvira.github.com/bramble/) 6LoWPAN administration frontend)
 
 Also see links to out of tree implementations in the [Community](#wiki-Community) section below.
 
