@@ -19,7 +19,7 @@ Welcome to the Contiki wiki! The main sections are available from the table belo
 
 Have a tip or project to share? Add it to the wiki! All you need is a free GitHub account.
 
-Have code you'd like to contribute? Great! See [[Code Contributions]] to submit and include it in the Contiki tree.
+Have code you'd like to contribute? Great! See [[Code-Contributions]] to submit and include it in the Contiki tree.
 
 ***
 <a name="Develop">&nbsp;</a>
