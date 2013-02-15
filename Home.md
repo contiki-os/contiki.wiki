@@ -139,6 +139,7 @@ Cooja enhancements
 * [A slider to change the values of the light sensor](http://contikiprojects.svn.sourceforge.net/viewvc/contikiprojects/uni-erlangen.de/COOJA_SKY_LightSlider/)
 * [Power Tracker](http://contikiprojects.svn.sourceforge.net/viewvc/contikiprojects/sics.se/powertracker/) A Cooja plugin that shows a window with the average duty cycle of the Tmote Sky radio. This can be used to measure the power consumption of the network as well as to assess the power overhead of a duty cycling MAC protocol.
 * [csc2svg](http://i4git.cs.fau.de/contiki_projects.git/tree/csc2svg) extracts the network topology from a csc file and saves it as svg.
+* [cooja-dbus](https://github.com/ltworf/cooja-dbus) uses dbus to let external programs control the simulation.
 
 Collect-view
 ------------
