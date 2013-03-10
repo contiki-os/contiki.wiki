@@ -66,73 +66,73 @@ When <code>--stack-auto</code> is ''not'' specified, the default action of the c
 
 If this sounds confusing, the table below lists a bunch of variable declaration examples and shows how they will be allocated for various memory model / stack-auto combinations.
 
-{| class="wikitable" style="border-top: double; border-bottom: double; text-align: center;"
+{|
 |+ SDCC Memory Models and Variable Allocation
 |-
 ! Example Code
 ! Small !! Medium !! Large / Huge
-! Small + stack-auto !! Medium + stack-auto !! style="background:lightgreen" | Large / Huge + stack-auto
+! Small + stack-auto !! Medium + stack-auto !! Large / Huge + stack-auto
 |-
-!colspan="7" style="text-align: left;"| File Scope
-|-  style="font-family: monospace;"
-|style="text-align: left;" | int foo;
-| data || pdata || xdata
-| data || pdata || style="background:lightgreen" | xdata
-|-  style="font-family: monospace;"
-|style="text-align: left;" | static int foo;
-| data || pdata || xdata
-| data || pdata || style="background:lightgreen" | xdata
-|-  style="font-family: monospace;"
-|style="text-align: left;" | __data int foo;
-| data || data || data
-| data || data || style="background:lightgreen" | data
-|-  style="font-family: monospace;"
-|style="text-align: left;" | __xdata int foo;
-| xdata || xdata || xdata
-| xdata || xdata || style="background:lightgreen" | xdata
-|-  style="font-family: monospace;"
-|style="text-align: left;" | __data static int foo;
-| data || data || data
-| data || data || style="background:lightgreen" | data
-|-  style="font-family: monospace;"
-|style="text-align: left;" | __xdata static int foo;
-| xdata || xdata || xdata
-| xdata || xdata || style="background:lightgreen" | xdata
-|-  style="font-family: monospace;"
-!colspan="7" style="text-align: left;" | Local Scope
-|-  style="font-family: monospace;"
-|style="text-align: left;" | int foo;
-| data || pdata || xdata
-| stack || stack || style="background:lightgreen" | stack
-|-  style="font-family: monospace;"
-|style="text-align: left;" | static int foo;
-| data || pdata || xdata
-| data || pdata || style="background:lightgreen" | xdata
-|-  style="font-family: monospace;"
-|style="text-align: left;" | __data int foo;
-| data || data || data
-| error || error || style="background:lightgreen" | error
-|-  style="font-family: monospace;"
-|style="text-align: left;" | __xdata int foo;
-| xdata || xdata || xdata
-| error || error || style="background:lightgreen" | error
-|-  style="font-family: monospace;"
-|style="text-align: left;" | __data static int foo;
-| data || data || data
-| data || data || style="background:lightgreen" | data
-|-  style="font-family: monospace;"
-|style="text-align: left;" | __xdata static int foo;
-| xdata || xdata || xdata
-| xdata || xdata || style="background:lightgreen" | xdata
+!colspan="7" align="left" | File Scope
 |-
-!colspan="7" style="text-align: left;"| Function Parameters
-|-  style="font-family: monospace;"
-|void bar(int a, int b, int c);
+| <code>int foo;</code>
 | data || pdata || xdata
-| registers and stack || registers and stack || style="background:lightgreen" | registers and stack
+| data || pdata || xdata
+|-
+| <code>static int foo;</code>
+| data || pdata || xdata
+| data || pdata || xdata
+|-
+| <code>__data int foo;</code>
+| data || data || data
+| data || data || data
+|-
+| <code>__xdata int foo;</code>
+| xdata || xdata || xdata
+| xdata || xdata || xdata
+|-
+| <code>__data static int foo;</code>
+| data || data || data
+| data || data || data
+|-
+| <code>__xdata static int foo;</code>
+| xdata || xdata || xdata
+| xdata || xdata || xdata
+|-
+!colspan="7" align="left" | Local Scope
+|-
+| <code>int foo;</code>
+| data || pdata || xdata
+| stack || stack || stack
+|-
+| <code>static int foo;</code>
+| data || pdata || xdata
+| data || pdata || xdata
+|-
+| <code>__data int foo;</code>
+| data || data || data
+| error || error || error
+|-
+| <code>__xdata int foo;</code>
+| xdata || xdata || xdata
+| error || error || error
+|-
+| <code>__data static int foo;</code>
+| data || data || data
+| data || data || data
+|-
+| <code>__xdata static int foo;</code>
+| xdata || xdata || xdata
+| xdata || xdata || background-color="lightgreen" | xdata
+|-
+!colspan="7" align="left" | Function Parameters
+|-
+|<code>void bar(int a, int b, int c);</code>
+| data || pdata || xdata
+| registers and stack || registers and stack || registers and stack
 |}
 
-Due to Contiki's size, it will not compile without <code>--stack-auto</code>. For the same reason, the small and medium memory models are unsuitable. Therefore, for all 8051-based ports, we use either the large or huge memory model. Thus, when building contiki, our variables will be allocated according to the rules in the green column of the table.
+Due to Contiki's size, it will not compile without <code>--stack-auto</code>. For the same reason, the small and medium memory models are unsuitable. Therefore, for all 8051-based ports, we use either the large or huge memory model.
 
 ==The Stack==
 By now it should be clear which variables get allocated to the stack and how the developer may influence this. This is all very important because the 8051's stack is very limited. Basically, the stack resides in the DATA memory space. DATA also hosts bit variables, R0-R7 register banks and variables placed there by the developer. The stack goes and sits in whatever's left in DATA. Thus, the absolute theoretical maximum stack depth is 256 bytes, assuming nothing else resides in DATA. Contiki's 8051-based ports leave 223 bytes for the stack.
