@@ -28,7 +28,7 @@ This table lists the various hardware features for the devices supported by Cont
 |-
 ! !! colspan="2"|Texas Instruments cc2530 DK !! colspan="2"| Sensinode
 |-
-! !! SmartRF05EB+cc2530 EMs!!cc2531 USB Dongle!!N740 NanoSensor!!N601 USB NanoRouter
+! !! cc2530EMs on SmartRF05EB !! cc2531 USB Dongle !! N740 NanoSensor !! N601 USB NanoRouter
 |-
 ! SoC
 | cc2530F256 || cc2531F256 || colspan="2" align="center" | RC230x (cc243xF128)
