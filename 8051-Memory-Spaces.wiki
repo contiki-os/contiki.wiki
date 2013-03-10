@@ -75,59 +75,59 @@ If this sounds confusing, the table below lists a bunch of variable declaration 
 |-
 !colspan="7" align="left" | File Scope
 |-
-| <code>int foo;</code>
+| int foo;
 | data || pdata || xdata
 | data || pdata || xdata
 |-
-| <code>static int foo;</code>
+| static int foo;
 | data || pdata || xdata
 | data || pdata || xdata
 |-
-| <code>__data int foo;</code>
+| __data int foo;
 | data || data || data
 | data || data || data
 |-
-| <code>__xdata int foo;</code>
+| __xdata int foo;
 | xdata || xdata || xdata
 | xdata || xdata || xdata
 |-
-| <code>__data static int foo;</code>
+| __data static int foo;
 | data || data || data
 | data || data || data
 |-
-| <code>__xdata static int foo;</code>
+| __xdata static int foo;
 | xdata || xdata || xdata
 | xdata || xdata || xdata
 |-
 !colspan="7" align="left" | Local Scope
 |-
-| <code>int foo;</code>
+| int foo;
 | data || pdata || xdata
 | stack || stack || stack
 |-
-| <code>static int foo;</code>
+| static int foo;
 | data || pdata || xdata
 | data || pdata || xdata
 |-
-| <code>__data int foo;</code>
+| __data int foo;
 | data || data || data
 | error || error || error
 |-
-| <code>__xdata int foo;</code>
+| __xdata int foo;
 | xdata || xdata || xdata
 | error || error || error
 |-
-| <code>__data static int foo;</code>
+| __data static int foo;
 | data || data || data
 | data || data || data
 |-
-| <code>__xdata static int foo;</code>
+| __xdata static int foo;
 | xdata || xdata || xdata
 | xdata || xdata || background-color="lightgreen" | xdata
 |-
 !colspan="7" align="left" | Function Parameters
 |-
-|<code>void bar(int a, int b, int c);</code>
+|void bar(int a, int b, int c);
 | data || pdata || xdata
 | registers and stack || registers and stack || registers and stack
 |}
