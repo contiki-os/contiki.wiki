@@ -16,7 +16,9 @@ Make sure you have the following installed:
 
 ==OS X specific==
 * If you want to run border routers on Mac OS X, you will also need [[http://tuntaposx.sourceforge.net/ TunTap]]
-* To build srecord on OS X, you may need to install [http://www.gnu.org/software/libtool/ GNU libtool]. An easy way to do it is via [http://mxcl.github.com/homebrew/ homebrew].
+* Do yourself a favour and start by installing [http://mxcl.github.com/homebrew/ homebrew] if you don't have it.
+* You should be able to <code>brew install srecord</code>. At the time of writing, this command would result in boost getting installed as well so two birds with one stone.
+* If you want to build srecord from source, you may need to install [http://www.gnu.org/software/libtool/ GNU libtool]. An easy way to do it is via homebrew.
 
 This is what happens if you try to compile srecord with the Apple libtool:
 <pre>
@@ -69,7 +71,7 @@ SDCC supports various device types. You can compile it with support for all of t
 
 <code>svn co -r [rev] <nowiki>https://sdcc.svn.sourceforge.net/svnroot/sdcc/trunk/sdcc/</nowiki></code>
 
-* cd into the extracted directory. This will be called `sdcc`
+* cd into the extracted directory. This will be called <code>sdcc</code>
 * Now you need to hack sdcc's build system a bit, in order to get correct library versions.
 ** Edit <code>device/lib/incl.mk</code>. We need model-huge and model-large libraries. To instruct the build system to build model-huge libraries, find this line:<br /><code>MODELS = small medium large</code><br />Add <code>huge</code>. You may remove <code>small</code> and <code>medium</code> if you only use SDCC for contiki, but make sure you keep <code>large</code>. So your new line may end up looking like this<br /><code>MODELS = small large huge</code>
 ** Edit <code>device/lib/Makefile.in</code>. Find this line:<br /><code>TARGETS        += models small-mcs51-stack-auto</code><br />Replace it with this<br /><code>TARGETS        += models model-mcs51-stack-auto</code>
