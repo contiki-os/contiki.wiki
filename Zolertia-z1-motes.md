@@ -31,3 +31,4 @@ You can power the Z1 mote with batteries (3.3V) or using 5V from the u-USB port.
 * [Collect example](http://zolertia.sourceforge.net/wiki/index.php/Mainpage:Contiki_apps#Use_collect_view_to_gather_data_from_your_network)
 * [Cooja and MSPSIM examples with the Z1](http://zolertia.sourceforge.net/wiki/index.php/Mainpage:Contiki_apps#Simulate_with_Cooja)
 * [How to test Rest/CoAP with the Z1 motes](http://zolertia.sourceforge.net/wiki/index.php/Mainpage:Contiki_apps#Test_REST_example)
+* [How to test Rest/HTTP with the Z1 motes](http://zolertia.sourceforge.net/wiki/index.php/Mainpage:Contiki_apps#Test_REST_.28HTTP.29_example)
