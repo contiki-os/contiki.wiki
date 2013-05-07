@@ -111,7 +111,7 @@ Be careful though, the following rules apply:
 When writing banked software with SDCC, the developer must specify segments for each code module. This can be done with a <code>#pragma</code> directive or from the command line. The main thing to stress here is that the linker is oblivious and does not check for bank overflows. If you allocate too many files in the same segment and its resulting code size is over 32 KB you will end up with a broken image.
 
 =Banking in Contiki's 8051-based Ports=
-For both platforms of interest, the contiki build system is banking-aware. Have a look in the various Makefiles in <code>examples/cc2530dk</code> or <code>examples/sensinode</code>. Some of the have the following line:
+For both platforms of interest, the contiki build system is banking-aware. Have a look in the various Makefiles in <code>examples/cc2530dk</code> or <code>examples/sensinode</code>. Some of them have the following line:
 <code>HAVE_BANKING=1</code>
 
 The <code>HAVE_BANKING</code> instructs the build system whether to generate a bankable image or not.
