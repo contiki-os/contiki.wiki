@@ -22,7 +22,7 @@ In very simple terms, the 8051-based SoCs have 4 distinct but partially overlapp
 
 * '''CODE''': Read-only program memory. Can address 64KB. Maps the flash.
 * '''DATA''': Fast access (single instruction), read/write data memory. Addresses 256 Bytes. Maps the SRAM.
-** The lower 128 bytes of DATA an be addressed either directly or indirectly.
+** The lower 128 bytes of DATA can be addressed either directly or indirectly.
 ** The upper 128 bytes of DATA can be addressed only indirectly.
 * '''SFR''': Read/Write register memory, directly accessible by a single CPU instruction.
 ** SFR registers whose address is divisible by eight are also bit-addressable.
