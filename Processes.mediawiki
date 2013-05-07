@@ -433,10 +433,9 @@ event passing variables are used when the process receives events, as
 we describe below.
 
 At line 8, we begin the process with the <tt>PROCESS_BEGIN()</tt>
-declaration. This declaration states that this is where the execution
-of the process will start. Code that is placed above this declaration
-will be executed on every invocation of the process. Code placed below
-the declaration will be executed only when the process starts.
+declaration. This declaration marks start of code belonging to the process thread. Code that is placed above this declaration
+will be (re)executed each time the process is scheduled to run. Code placed below
+the declaration will be executed based on the actual process thread control flow. In most cases, you don't need to place any code above <tt>PROCESS_BEGIN()</tt>.
 
 At line 10, we start the main loop of the process. As we have
 previously said, Contiki processes cannot start loops that never end,
