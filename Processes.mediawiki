@@ -43,6 +43,7 @@ used internally by the kernel and is never directly accessed by
 processes.
 
 ''The internal structure of the process control block. None of the fields in the process control block should be directly accessed by user code:''
+```
  struct process {
    struct process *next;
    const char *name;
@@ -52,6 +53,7 @@ processes.
    struct pt pt;
    unsigned char state, needspoll;
  };
+```
 
 A process control block is lightweight in that it requires only a
 couple of bytes of memory. The structure of the process control block
@@ -78,7 +80,9 @@ users. The definition of the process control block corresponding to
 the Hello World example is shown below.
 
 ''An example process control block:''
+```
  PROCESS(hello_world_process, "Hello world process");
+```
 
 === The Process Thread ===
 A process thread contains the code of the process. The process thread
@@ -86,6 +90,7 @@ is a single protothread that is invoked from the process scheduler. An
 example process thread is shown below.
 
 ''An example process thread:''
+```
  PROCESS_THREAD(hello_world_process, ev, data)
  {
    PROCESS_BEGIN();
@@ -94,6 +99,7 @@ example process thread is shown below.
  
    PROCESS_END();
  }
+```
 
 == Protothreads ==
 
@@ -114,6 +120,7 @@ with two special macros, <tt>PT_BEGIN()</tt> and <tt>PT_END()</tt>. Between thes
 macros, a set of protothread functions can be used.
 
 ''C preprocessor implementation of the main protothread operations:''
+```
  struct pt { lc_t lc };
  #define PT_WAITING 0
  #define PT_EXITED  1
@@ -126,13 +133,16 @@ macros, a set of protothread functions can be used.
                               if(!(c))           \
                                 return PT_WAITING
  #define PT_EXIT(pt)          return PT_EXITED
+```
 
 ''Local continuations implemented with the C switch statement:''
+```
  typedef unsigned short lc_t;
  #define LC_INIT(c)   c = 0
  #define LC_RESUME(c) switch(c) { case 0:
  #define LC_SET(c)    c = __LINE__; case __LINE__:
  #define LC_END(c)    }
+```
 
 == Protothreads in Processes ==
 
@@ -232,6 +242,7 @@ be used for a range of different purposes. The definition for these
 event identifiers are shown below.
 
 ''Event identifiers reserved by the Contiki kernel:''
+```
  #define PROCESS_EVENT_NONE            128
  #define PROCESS_EVENT_INIT            129
  #define PROCESS_EVENT_POLL            130
@@ -240,6 +251,7 @@ event identifiers are shown below.
  #define PROCESS_EVENT_MSG             134
  #define PROCESS_EVENT_EXITED          135
  #define PROCESS_EVENT_TIMER           136
+```
 
 These event identifiers are used as follows.
 
@@ -373,6 +385,7 @@ example of a "Hello, world"-style program, but this example is a
 little more elaborate. 
 
 ''An example process that receives events and prints out their number:''
+```
  #include "contiki.h"
  
  PROCESS(example_process, "Example process");
@@ -389,6 +402,7 @@ little more elaborate.
  
    PROCESS_END();
  }
+```
 
 The code shown above
 is a complete example of a Contiki process. The process is declared,
@@ -453,6 +467,7 @@ continue to run either until the system is switched off, or until
 another process kills it via <tt>process_exit()</tt>.
 
 ''A function that starts a process and sends it events:''
+```
  static char msg[] = "Data";
  
  static void
@@ -478,6 +493,7 @@ another process kills it via <tt>process_exit()</tt>.
    /* Poll "Example process". */
    process_poll(&example_process);
  }
+```
 
 Interaction between two processes is done with events. The example
 above shows an example of a function that starts a process and sends
