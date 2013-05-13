@@ -58,7 +58,7 @@ bash RUN_REPEATED 10 mytest
 mytest6.log contains the test output of test run number 6/10.
 
 # Background #
-Test scripts are written in [JavaScript](http://en.wikipedia.org/wiki/Javascript) using [Rhino](http://en.wikipedia.org/wiki/Rhino_%28JavaScript_engine%29) The following objects are exported from the Cooja Java environment to the JavaScript environment. Using these you should be able to access any part of the simulation.
+Test scripts are written in [JavaScript](http://en.wikipedia.org/wiki/Javascript) using [Rhino](http://en.wikipedia.org/wiki/Rhino_%28JavaScript_engine%29) The following objects are exported from the Cooja Java environment to the JavaScript environment. Using these you should be able to access any part of the Cooja.
 
 * `se.sics.cooja.Mote mote`  The Mote [Mote.java](https://github.com/contiki-os/contiki/blob/master/tools/cooja/java/se/sics/cooja/Mote.java>)
 * `int id` The id of the mote
