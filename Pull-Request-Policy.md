@@ -18,6 +18,7 @@ The current members of the merge team are (in an order :) ):
 * Oliver Schmidt
 * George Oikonomou
 * Mariano Alvira
+* Robert Quattlebaum
 
 The Pull Request is then reviewed and feedback may be provided. Github provides some great tools for this. 
 
