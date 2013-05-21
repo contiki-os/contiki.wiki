@@ -51,7 +51,7 @@ returns the current system time in clock ticks. The number of clock
 ticks per second is platform dependent and is specified with the
 constant <tt>CLOCK_SECOND</tt>. The system time is specified as the
 platform dependent type <tt>clock_time_t</tt> and in most platforms
-this is a limited unsigned value which wraps around when getting to
+this is a limited unsigned value which wraps around when getting too
 large. The clock module also provides a function <tt>clock_seconds()</tt>
 for getting the system time in seconds as an unsigned long and this
 time value can become much larger before it wraps around (136 years
