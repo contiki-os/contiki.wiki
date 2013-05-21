@@ -8,7 +8,7 @@ Transform (IFFT).
 
 The linked list library is used throughout the Contiki code modules in
 places where a module keeps information on a list. For example, the
-timer library is used for managing packet queues in network protocols,
+list library is used for managing packet queues in network protocols,
 for maintaining lists of neighbors in routing protocols, for keeping
 track of timers in the timer modules, and for the list of commands in
 the Contiki shell.
