@@ -74,7 +74,7 @@ global scope, which contains a list, can be declared.
 %XXX add this to the API table. Define the arguments.
 
 Items can be put on the list either at the front of the list, at the
-end of the list, or between to items on the list. After an item has
+end of the list, or between two items on the list. After an item has
 been stored on the list, it retains its position with respect to other
 items on the list. List items can be removed either by removing the
 first element, the last element, or a given element.
