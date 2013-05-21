@@ -80,15 +80,15 @@ Internals
 =========
 Details on Contiki's organization and subsystems.
 
-* [[Multithreading]]
-* [[Memory allocation]]
-* [[Callback timer]]
+* [[Processes]]
 * [[Timers]]
-* [[The dynamic loader]]
-* [[File systems]]
+* [[Callback timer]]
+* [[Memory allocation]]
 * [[Input and output]]
 * [[Libraries]]
-* [[Processes]]
+* [[File systems]]
+* [[The dynamic loader]]
+* [[Multithreading]]
 
 Duty Cycling
 ------------
