@@ -32,7 +32,7 @@ specified in <tt>core/dev/serial-line.h</tt>.
 
 [[files/serial-line.png]]
 
-An interrupt is generated when an character is ready to be read from the serial port. The interrupt handler calls serial_line_input_byte, which buffers data until a new-line symbol is received. If we have a complete line, we broadcast an event to all processes.
+An interrupt is generated when a character is ready to be read from the serial port. The interrupt handler calls serial_line_input_byte, which buffers data until a new-line symbol is received. If we have a complete line, we broadcast an event to all processes.
 
 <tt>serial_line_input_byte()</tt> is a callback function that receives 
 input bytes from the serial drivers in several Contiki platforms. The 
