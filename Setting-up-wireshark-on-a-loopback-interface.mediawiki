@@ -68,18 +68,22 @@ and run with administrator privileges
   sudo ./webserver6.minimal-net &amp;
 
 It will create a tap0 with an ipv6 address that you can see with ifconfig. Launch Wireshark as root, capture from this interface, and direct a browser to
-&lt;nowiki>http://[fe80::0206:98ff:fe00:0232%tap0]&lt;/nowiki> (who thinks up these addresses :-) ?)
+'''http://[fe80::0206:98ff:fe00:0232%tap0]''' This will ''probably'' not work, as many browsers don't support the interface designator ''%tap0'', but you may get lucky with curl/wget, and will hopefully be resolved in the future.
 Additional webserver6 instances can be reached by using %tap1, %tap2, etc. Use brctl to combine them onto a single bridge interface %br0. The startup autoconfigure currently does not seem to handle address conflicts, so at present each needs a unique uip_lladdr in /core/net/uip6.c
 
-Webserver6 configures itself with an aaaa::/64 prefix, but it doesn't tell the tap0 interface about it. Autoconfiguration isn't THAT smart. So if you want to get the page using &lt;nowiki>http://[aaaa::206:98ff:fe00:232]&lt;/nowiki> you have to add the prefix to the tap0 interface and the routing information to radvd.conf:
+Webserver6 configures itself with an aaaa::/64 prefix, but it doesn't tell the tap0 interface about it. Autoconfiguration isn't THAT smart. So if you want to get the page using '''http://[aaaa::206:98ff:fe00:232]''' you have to add the prefix to the tap0 interface.
 
   $sudo ip -6 address add aaaa::1/64 dev tap0
+
+That's enough for getting to the interface with a browser.  Thankfully, most browsers can use that address without the %tap0 issue.  However, you probably want more routing, and so setup radvd.
+
   $sudo gedit /etc/radvd.conf &amp;
   
   (add the following)
   interface tap0
   {
      AdvSendAdvert on;
+     IgnoreIfMissing on; # because tap0 isn't always turned on
      AdvLinkMTU 1280;
      AdvCurHopLimit 128;
      AdvReachableTime 360000;
@@ -97,8 +101,6 @@ Webserver6 configures itself with an aaaa::/64 prefix, but it doesn't tell the t
   (save file, exit)
   
   $sudo /etc/init.d/radvd restart
-
-The problem with doing this is that radvd won't start if the tap0 interface is not there, it will fill the system log with warnings when it goes away (when you quit webserver6), and you have to manually add the aaaa prefix each time you start webserver6. So it is simpler to use &lt;nowiki>http://[fe80::0206:98ff:fe00:0232%tap0]&lt;/nowiki> for testing.
 
 If you try to restart radvd and get a message like "IPv6 forwarding seems to be disabled.", try
 
@@ -198,7 +200,7 @@ Same as Vista/W7 except for the lack of a GUI to set the ip6 prefix. Obtain the 
   ipv6 adu 4/aaaa::1
   ipv6 rtu aaaa::/64 4 publish
 
-Direct a browser to &lt;nowiki>http://[fe80::0206:98ff:fe00:0232%4]&lt;/nowiki> or &lt;nowiki>http://[aaaa::0206:98ff:fe00:0232]&lt;/nowiki>
+Direct a browser to '''http://[fe80::0206:98ff:fe00:0232%4]''' or '''http://[aaaa::0206:98ff:fe00:0232]'''
 
 ==Windows Vista/7==
 See /cpu/native/net/README-WPCAP for a summary.
@@ -254,7 +256,7 @@ Installing the loopback interface is described with pictures [http://www.windows
    make TARGET=minimal-net
    ./webserver.minimal-net 10.10.10.10
 
-5. Direct a browser to &lt;nowiki>http://[aaaa::206:98ff:fe00:232] or http://[fe80::0206:98ff:fe00:0232%nn]&lt;/nowiki> where nn is the interface number. Firefox has an irritating habit of converting %nn to some other character (e.g. %21 becomes !) which will work on embedded links but not on a page reload. Internet explorer converts %21 to %2521 which somehow works with both embedded links and page reloads.
+5. Direct a browser to '''http://[aaaa::206:98ff:fe00:232]''' or '''http://[fe80::0206:98ff:fe00:0232%nn]''' where nn is the interface number. Firefox has an irritating habit of converting %nn to some other character (e.g. %21 becomes !) which will work on embedded links but not on a page reload. Internet explorer converts %21 to %2521 which somehow works with both embedded links and page reloads.
 
 Any number of instances can be running. At present autoconfigure does not seem to resolve address conflicts, so each must be given a different uip_lladdr in /core/net/uip6.c or prefix in /platform/minimal-net/contiki-main.c
 
