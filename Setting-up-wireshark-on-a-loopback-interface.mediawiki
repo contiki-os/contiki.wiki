@@ -9,7 +9,7 @@ Here is a screen dump of ip4 and ip6 webservers running side by side on the mini
 [[files/Minimal-net_ip4_and_ip6_webservers+wireshark+W7.gif]].
 
 ==Linux==
-==='''ip4'''===
+===ip4===
 1. Install [http://www.wireshark.org/ Wireshark]. Development versions above 1.3.3 have the dissector for [http://wiki.wireshark.org/IEEE_802.15.4 802.15.4] radio packets. Bleeding-edge [http://www.wireshark.org/download] versions are recommended for the latest 6LoWPAN and RPL-ROLL protocol dissectors.
 
 2. If your local network already has [http://www.tech-faq.com/192.168.1.1.shtml 10/8] assignments you need to look at the addresses in /platform/minimal-net/contiki-main.c:
@@ -56,7 +56,7 @@ It will output:
 
 7. If additional webservers are run with different ip addresses each will create a different tapn which needs configuring similar to the above.
 
-==='''ip6'''===
+===ip6===
 
 The steps for ipv4 above apply but the address autoconfigures. Build webserver6 with the minimal-net platform:
 
@@ -107,7 +107,7 @@ If you try to restart radvd and get a message like "IPv6 forwarding seems to be 
 ==Windows XP==
 See /cpu/native/net/README-WPCAP for a summary.
 
-==='''ip4'''===
+===ip4===
 
 1. Install [http://www.wireshark.org/ Wireshark] which includes the needed [http://www.winpcap.org/ winpcap] driver.
 Bleeding-edge [http://www.wireshark.org/download/automated] versions are recommended, for the latest 6LoWPAN and RPL-ROLL protocol dissectors.
@@ -193,7 +193,7 @@ The masked address has to be within the loopback subnet, e.g. you could set the 
 
 10. Any number of webserver.minimal-net processes can be running as long as they have different ip addresses within the loopback subnet.
 
-==='''ip6'''===
+===ip6===
 Same as Vista/W7 except for the lack of a GUI to set the ip6 prefix. Obtain the interface number, 4 in this example, and from a DOS or cygwin shell type
   ipv6 adu 4/aaaa::1
   ipv6 rtu aaaa::/64 4 publish
@@ -203,7 +203,7 @@ Direct a browser to &lt;nowiki>http://[fe80::0206:98ff:fe00:0232%4]&lt;/nowiki> 
 ==Windows Vista/7==
 See /cpu/native/net/README-WPCAP for a summary.
 
-==='''ip4'''===
+===ip4===
 Installing the loopback interface is described with pictures [http://www.windowsreference.com/windows-7/how-to-install-a-loopback-adapter-in-windows-7/ here]. To summarize:
 
 1. Click Start – Search for cmd, right-click cmd.exe and select “Run as Administrator”
@@ -222,7 +222,7 @@ Installing the loopback interface is described with pictures [http://www.windows
 
 8. Continue as for ip4 XP step 5.
 
-==='''ip6'''===
+===ip6===
 1. Follow the ip4 installation to install the loopback interface.
 
 2. Enable the ip6 protocol on the loopback interface, select its properties in the GUI, and give it a manual address of aaaa::1 and prefix length 64. It should now respond to pings to aaaa::1.
