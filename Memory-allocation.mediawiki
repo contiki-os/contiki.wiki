@@ -122,7 +122,7 @@ block can store.
 === Programming Interface ===
 
 The mmem programming interface is declared in <tt>core/lib/mmem.h</tt>. 
-THe available functions and macros are shown below.
+The available functions and macros are shown below.
 
 <tt>mmem_init()</tt> initializes the managed memory library. MMEM_SIZE 
 determines the size of the managed memory pool. The default size is 
