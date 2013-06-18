@@ -316,7 +316,7 @@ further porting is needed.
 The Contiki rtimer library provides scheduling and execution of
 real-time tasks (with predictable execution times). The rtimer library
 uses its own clock module for scheduling to allow higher clock
-resolution. The function <tt>rtimer_time()</tt> is used to get the current
+resolution. The function <tt>RTIMER_NOW()</tt> is used to get the current
 system time in ticks and <tt>RTIMER_SECOND</tt> specifies the number of
 ticks per second.
 
@@ -328,72 +328,10 @@ as <tt>process_poll()</tt> are always safe to use in real-time tasks but
 anything that might conflict with normal execution must be
 synchronized.
 
-There are two types of real-time tasks: hard and soft. The hard
-real-time tasks have priority over the soft that will be delayed when
-needed to allow the hard real-time tasks to execute on time.
-
-A maximal execution time (duration) must be specified when scheduling
-real-time tasks. This is needed for the scheduler to determine when it
-is safe to schedule soft real-time tasks. A real-time task can use the
-function <tt>rtimer_last_duration()</tt> to retrieve the execution time
+A real-time task can use the function <tt>RTIMER_TIME(struct rtimer *t)</tt> to retrieve the execution time
 required when the task was executed last time.
 
-The API for the Contiki rtimer library is shown below. A real time task is always
-initialized by a call to the function <tt>rtimer_setup()</tt> which sets the
-type (hard or soft), callback function pointer, and data pointer. The
-rtimer can then be scheduled to expire after a specified time using
-<tt>rtimer_schedule()</tt>. After a rtimer has expired, it can also be
-rescheduled using <tt>rtimer_reschedule()</tt>. The difference between
-<tt>rtimer_reschedule()</tt> and <tt>rtimer_schedule()</tt> is that the former
-schedules the timer from previous expiration time while the latter
-schedules the timer from current time thus allowing time drift. Note
-that <tt>rtimer_reschedule()</tt> will fail if the next scheduled expire
-time has already passed due to a real time task being late and it is
-important to always check the return code. Once scheduled, real-time
-tasks can not be rescheduled until they have expired. When a rtimer
-expires, it calls a callback function with a pointer to the expired
-rtimer, a pre-set data pointer, and a status as arguments. The status
-is <tt>RTIMER_ONTIME</tt> in the normal case and <tt>RTIMER_DELAYED</tt>
-if the real-time task by some reason failed to execute on
-time. The code example below shows a
-simple example how a real-time task can be setup to execute four times
-per second.
-
-The rtimer library can be safely used from interrupts.
-
-''The Rtimer Library API:''
-; void rtimer_setup(struct rtimer *task, int type, rtimer_callback_t func, void *ptr) : Setup the real-time task.
-; int rtimer_schedule(struct rtimer *task, rtimer_clock_t delay, rtimer_clock_t duration) : Schedule the real-time task after the specified delay and with the specified duration.
-; int rtimer_reschedule(struct rtimer *task, rtimer_clock_t delta_time, rtimer_clock_t duration) : Schedule the real-time task based on its current time plus delta.
-; rtimer_schedule_time(task) : Get the scheduled time for the real-time task
-; rtimer_last_duration(task) : Get the task execution duration for last execution.
-; rtimer_time() : Get the current time. 
-; RTIMER_CLOCK_LT(now,t0,t1) : Check if the time <tt>t0</tt> is less than the time <tt>t1</tt> with respect to the current time <tt>now</tt>.
-; RTIMER_SECOND : The number of ticks per second. 
-; void rtimer_init(void) : Initialize the rtimer library. 
-; void rtimer_run_next(void) : Called by the rtimer scheduler to run next real-time task.
-
-''Setup a real-time task to execute four times per second:''   
- #include ``sys/rtimer.h''
- 
- static struct rtimer task;
- 
- static void
- callback(struct rtimer *t, void *ptr, int status)
- {
-   if(rtimer_reschedule(&task, RTIMER_SECOND / 4, DURATION) != RTIMER_OK) {
-     /* Failed to reschedule timer. Recover by rescheduling from current time. */
-     rtimer_schedule(&task, RTIMER_SECOND / 4, DURATION);
-   }
-   /* ... */
- }
- 
- void
- init(void)
- {
-   rtimer_setup(&task, RTIMER_HARD, callback, NULL);
-   rtimer_schedule(&task, RTIMER_SECOND / 4, DURATION);
- }
+No examples here yet.  The documentation that was here tried to explain the API from pre-2007, and was completely misleading.
 
 === Porting the Rtimer Library ===
 
@@ -406,23 +344,13 @@ library.
 <tt>rtimer_arch_init()</tt> is called by the rtimer library to initialize
 the rtimer architecture code.
 
-<tt>rtimer_time()</tt> is used to get the current rtimer system time.
+<tt>rtimer_arch_now()</tt> is used to get the current rtimer system time.
 
 <tt>rtimer_arch_schedule()</tt> is used to schedule a call to
 <tt>rtimer_run_next()</tt> at a specific
-time. <tt>rtimer_arch_schedule()</tt> takes two times as arguments,
-<tt>now</tt> and <tt>wakeup_time</tt>, where the first is the start
-time of the schedule request and the latter is the requested time for
-the wakeup callback. Scheduling is only possible when the current time
-is between the start time and the wakeup time to ensure that the
-wakeup time has not already been passed. (Two times are needed to
-separate short time intervals from long time intervals on platforms
-where the times are represented as unsigned values that wrap around
-when they become too large.) <tt>rtimer_arch_schedule()</tt> returns
-0 if it was not possible to schedule the wakeup callback and 1
-otherwise. The wakeup callback is normally implemented using an
-interrupt to ensure that <tt>rtimer_run_next()</tt> is called at the
-requested time.
+time. <tt>rtimer_arch_schedule()</tt> takes one time argument,
+<tt>wakeup_time</tt>,  the requested time for
+the wakeup callback. 
 
 Besides these three functions, the rtimer architecture code needs to
 define <tt>RTIMER_ARCH_SECOND</tt> as the number of ticks per second
@@ -432,8 +360,8 @@ times. These are declared in the file <tt>rtimer-arch.h</tt>.
 ''Platform dependent functions for the rtimer library:''
 ; RTIMER_ARCH_SECOND : The number of ticks per second. 
 ; void rtimer_arch_init(void) : Initialize the rtimer architecture code. 
-; rtimer_clock_t rtimer_time() : Get the current time. 
-; int rtimer_arch_schedule(rtimer_clock_t now, rtimer_clock_t wakeup_time):  Schedule a call to <tt>rtimer_run_next()</tt>.
+; rtimer_clock_t rtimer_arch_now() : Get the current time. 
+; int rtimer_arch_schedule(rtimer_clock_t wakeup_time):  Schedule a call to <tt>rtimer_run_next()</tt>.
 
 == Conclusions ==
 
