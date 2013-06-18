@@ -235,7 +235,7 @@ pointer to it. If there was not enough contiguous free memory,
 C programming language for a thorough description of the C malloc API. 
 
 <tt>calloc()</tt> works like malloc, but also ensures that allocated memory is 
-zero-initialized. For unknown reasons, <tt>calloc()</tt> takes to arguments 
+zero-initialized. For unknown reasons, <tt>calloc()</tt> takes two arguments 
 instead of one. The argument <tt>number</tt> denotes the amount of objects 
 of a particular, specified by the <tt>size</tt> argument, that <tt>calloc()</tt> 
 should allocate. Hence, the product of these two arguments is the size 
