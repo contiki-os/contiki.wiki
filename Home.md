@@ -30,6 +30,7 @@ Guides and tips on getting started, configuration and tuning.
 Getting Started
 ---------------
 * [[Instant Contiki install scripts]]
+* [[Setup Contiki Toolchain in Ubuntu 13.04]]
 
 Building
 --------
