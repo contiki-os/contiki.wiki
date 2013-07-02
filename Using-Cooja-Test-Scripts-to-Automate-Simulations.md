@@ -126,6 +126,12 @@ The interfaces must be initialized by opening the interface viewer and selecting
 mote.getInterfaces().getButton().clickButton()
 ```
 
+## Set simulation to real time ##
+```javascript
+sim.setSpeedLimit(1.0);
+```
+
+
 ##  Send message to all motes ##
 ```javascript
  allm = sim.getMotes();
