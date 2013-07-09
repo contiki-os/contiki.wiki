@@ -53,3 +53,49 @@ The RDC protocols require additional program and RAM to store neighbor informati
 
 ### Excluding the uIP/IPv6 Stack
 You can set `CONTIKI_NO_NET=1` in the Makefile and exclude all the networking code. You can then add individual files or routines (e.g. checksum calculations) as needed. See [`Makefile.ravenusbstick`](../tree/master/examples/ravenusbstick/Makefile.ravenusbstick) and [`fakeuip.c`](../tree/master/examples/ravenusbstick/fakeuip.c) for an example; by default the usb stick is just a network bridge with no _uIP_ stack of its own, although the stack can be enabled to support an internal webserver.
+
+# Useful commands
+
+```
+$ size webserver6.elf
+   text    data     bss     dec     hex filename
+  58493     545   11314   70352   112d0 webserver6.elf
+```
+
+data is preinitialized RAM, bss is prezeroed RAM.
+You probably have an msp430-objdump tool but a vanilla objdump will do the job if you don't require disassembly
+
+```
+$ objdump -h webserver6.elf
+
+webserver6.elf:     file format elf32-little
+
+Sections:
+Idx Name          Size      VMA       LMA       File off  Algn
+  0 .data         000001e8  00800100  0000e47a  0000e56e  2**0
+                  CONTENTS, ALLOC, LOAD, DATA
+  1 .text         0000e47a  00000000  00000000  000000f4  2**1
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+  2 .bss          00002c32  008002e8  008002e8  0000e756  2**0
+                  ALLOC
+  3 .eeprom       00000036  00810000  00810000  0000e756  2**0
+                  CONTENTS, ALLOC, LOAD, DATA
+...
+```
+
+To drill down and see which variables are taking ram:
+```
+$ objdump -t --section=.data webserver6.elf
+00800100 l    d  .data  00000000 .data
+00800122 l     O .data  00000008 conns
+0080012d l     O .data  00000006 file
+00800133 l     O .data  00000006 tcp
+...
+```
+
+```
+$ objdump -t --section=.bss webserver6.elf
+008002e8 l    d  .bss   00000000 .bss
+008002e8 l     O .bss   00000002 filelength.3481
+008002ec l     O .bss   00000015 scriptname.3479
+```
