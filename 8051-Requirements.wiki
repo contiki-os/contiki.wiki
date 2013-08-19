@@ -65,11 +65,26 @@ Before anything else, make sure you don't have a pre-installed version from the 
 
 SDCC supports various device types. You can compile it with support for all of them or only some. The port of interest to us is the mcs51. Disabling all other ports will make the compile considerably faster.
 
-<code>Recent Tested SDCC revisions: 7100</code>
+<code>Recent Tested SDCC revisions: 8737</code>
 
 * Download a recommended revision from the SDCC svn (replace [rev] with one of the numbers above):
 
 <code>svn co -r [rev] <nowiki>svn://svn.code.sf.net/p/sdcc/code/trunk/sdcc</nowiki></code>
+
+SDCC revisions between 7102 and 8719 suffer from a [http://sourceforge.net/p/sdcc/bugs/1986/ bug] and can't build banked firmware. Make sure you are not using one of those revisions. If you are getting the error below, this is most probably the cause and you need to rebuild SDCC:
+
+<pre>
+srec_cat -disable_sequence_warnings border-router.banked-hex -intel -crop 0x18000 0x1FFFF -offset -65536 -o bank1.hex -intel
+srec_cat -disable_sequence_warnings border-router.banked-hex -intel -crop 0x28000 0x2FFFF -offset -98304 -o bank2.hex -intel
+srec_cat -disable_sequence_warnings border-router.banked-hex -intel -crop 0x38000 0x3FFFF -offset -131072 -o bank3.hex -intel
+srec_cat -disable_sequence_warnings border-router.banked-hex -intel -crop 0x48000 0x4FFFF -offset -163840 -o bank4.hex -intel
+srec_cat -disable_sequence_warnings border-router.banked-hex -intel -crop 0x00000 0x07FFF -o home.ihx -intel
+srec_cat home.ihx -intel bank1.hex -intel bank2.hex -intel bank3.hex -intel bank4.hex -intel -o border-router.hex -intel
+srec_cat: bank1.hex: 1: file contains no data
+make: *** [border-router.hex] Error 1
+rm border-router.flags border-router.banked-hex 
+obj_cc2530dk/border-router.app.rel
+</pre>
 
 * cd into the extracted directory. This will be called <code>sdcc</code>
 * Now you need to hack sdcc's build system a bit, in order to get correct library versions.
