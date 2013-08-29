@@ -1,6 +1,6 @@
 Coffee is a very simple, relatively small and easy to use file system that you are most likely going to be very familiar with if you have done any C file access in the past.
 The notion is the same as on a normal PC: you open a file, read and write to it and close it. Contiki will take care of the underlying flash memory, giving you more time to focus on the real issues.
-This guide is written for the TmoteSky, though the lessons learnt are directly applicable to any other mote for which the cfs filesystem exists.
+This guide is written for the TmoteSky, though the lessons learned are directly applicable to any other mote for which the cfs filesystem exists.
 
 
 ==== Creating an Initial Program (Step 1) ====
@@ -253,7 +253,7 @@ All the steps have now been incorporated. Your program should look like this:
 ==== Simulation result ====
 [[files/Coffee-example.png]]
 
-==== Lessons Learnt ====
+==== Lessons Learned ====
 You now know the basics of using the cfs filesystem, namely reading, writing, seeking and deleting data.
 Cfs also allows you to create independent directories in which you can store data.
 Check out the [http://www.sics.se/~adam/contiki/docs/a00123.html cfs source code documentation] for more details.
