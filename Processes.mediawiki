@@ -157,7 +157,7 @@ section.
 ; <tt>PROCESS_END()</tt> : Declares the end of a process' protothread. 
 ; <tt>PROCESS_EXIT()</tt> : Exit the process. 
 ; <tt>PROCESS_WAIT_EVENT()</tt> : Wait for any event. 
-; <tt>PROCESS_WAIT_EVENT_UNTIL()</tt> : Wait for an event, but with a with condition.
+; <tt>PROCESS_WAIT_EVENT_UNTIL()</tt> : Wait for an event, but with a condition.
 ; <tt>PROCESS_YIELD()</tt> : Wait for any event, equivalent to <tt>PROCESS_WAIT_EVENT()</tt>.
 ; <tt>PROCESS_WAIT_UNTIL()</tt> : Wait for a given condition; may not yield the process.
 ; <tt>PROCESS_PAUSE()</tt> : Temporarily yield the process.
