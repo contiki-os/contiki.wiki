@@ -126,6 +126,7 @@ Contiki enhancements
 * [[6LP-GW]] Implementation of a 6LoWPAN Neighbor Discovery Proxy gateway.
 * [6LoWPAN-ND implementation](http://code.google.com/p/6lowpan-nd/). An implementation of the Neighbor Discovery Optimization for LLNs ([draft-ietf-6lowpan-nd-18](http://tools.ietf.org/html/draft-ietf-6lowpan-nd-18)) for Contiki.
 * [6LBR for RPL](https://github.com/cetic/6lbr/wiki): an implementation of a RPL-friendly 6LoWPAN Border Router
+* [T-Res](https://github.com/tecip-nes/contiki-tres/wiki/tres-overview): a programming abstraction framework enabling re-configurable in-network processing in IoT-based WSNs.
 
 Cooja plugins
 -------------
