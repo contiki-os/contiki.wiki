@@ -15,15 +15,41 @@ same code formatting as the existing Contiki code. We are very strict
 on this.
 
 Code must be formatted according to
-[contiki/doc/code-style.c](https://github.com/contiki-os/contiki/blob/master/doc/code-style.c). To
-help with formatting, the [GNU
-Indent](http://www.gnu.org/software/indent/) tool can be used. The
-Contiki source tree contains a GNU Indent configuration file,
-[tools/indent.pro](https://github.com/contiki-os/contiki/blob/master/tools/indent.pro)
+[contiki/doc/code-style.c](https://github.com/contiki-os/contiki/blob/master/doc/code-style.c).
+
+The Contiki source tree contains tools to assist with correct code formatting. We provide configuration files and helper scripts for two tools: [GNU Indent](http://www.gnu.org/software/indent/) and [Uncrustify](http://uncrustify.sourceforge.net/). Everything is under [tools/code-style](https://github.com/contiki-os/contiki/tree/master/tools/code-style).
+
+### GNU Indent
+The tree provides a configuration file,
+[tools/code-style/indent.pro](https://github.com/contiki-os/contiki/blob/master/tools/code-style/indent.pro)
 along with a small script to make it easier to use,
-[tools/contiki-indent](https://github.com/contiki-os/contiki/blob/master/tools/contiki-indent). Note
+[tools/code-style/contiki-indent](https://github.com/contiki-os/contiki/blob/master/tools/code-style/contiki-indent). Note
 that while the output from this tool is pretty good, manual formatting
 might also be needed.
+
+### Uncrustify
+Here are some examples of what you can do:
+* To check a file's style without changing the file on disk, you can run this:
+`./tools/code-style/uncrustify-check-style.sh <path-to-file>`
+This script will only accept a single file as its argument.
+
+* To auto format a file (and change it on disk) you can run this:
+`./tools/code-style/uncrustify-fix-style.sh <path-to-file>`
+
+* `uncrustify-fix-style.sh` will accept a space-delimited list of files as its argument. Thus, you can auto-format an entire directory by running something like this:
+``./tools/code-style/uncrustify-fix-style.sh `find cpu/cc2538 -type f -name "*.[ch]"` ``
+
+This is _not_ a silver bullet and developer intervention is still required. Below are some examples of code which will get misformatted by uncrustify:
+* Math symbol following a cast to a typedef
+```
+  a = (uint8_t) ~P0_1; /* Cast to a typedef. Space gets added here (incorrect) */
+  a = (int)~P0_1;      /* Cast to a known type. Space gets removed (correct) */
+  a = (uint8_t)P0_1;   /* Variable directly after the cast. Space gets removed (correct) */
+```
+
+* `while(<condition>);` will become `while(<condition>) ;` (space incorrectly added after closing paren)
+
+* ﻿﻿`asm("wfi");` becomes `asm ("wfi");`: A space gets added before the opening paren, because the `asm` keyword stops this from getting interpreted as a normal function call / macro invocation. This is only a problem with `asm`. For instance, ﻿﻿`foo("bar");` gets formatted correctly.
 
 Naming
 ------
