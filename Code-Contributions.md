@@ -92,11 +92,11 @@ The basic guidelines to follow when you start contributing are:
 In Git terminology this is equivalent to:
 1. If you have already cloned your master branch, switch to the newly created branch in GitHub from within your local repository:
 $ git checkout -b contiki-mods
-2. To check which branch you are in at any time:
+1. To check which branch you are in at any time:
 $ git branch
 * contiki-mods
   master
-3. Once you commit any change locally, force push to the new branch using:
+1. Once you commit any change locally, force push to the new branch using:
 $ git push origin contiki-mods
 
 Advice for Contributors
