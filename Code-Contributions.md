@@ -85,19 +85,17 @@ requests will be reviewed and accepted according to the guidelines
 found in the [[Pull Request Policy]]
 
 The basic guidelines to follow when you start contributing are:
-1. Create a new branch in GitHub for your modifications and keep branch master clean.
-2. After modifying any code in your local machine force push the changes to the new branch instead of master.
-3. Raise the new Pull Requests on this new branch instead of master.
+* Create a new branch in GitHub for your modifications and keep branch master clean.
+* After modifying any code in your local machine force push the changes to the new branch instead of master.
+* Raise the new Pull Requests on this new branch instead of master.
 
 In Git terminology this is equivalent to:
-1. If you have already cloned your master branch, switch to the newly created branch in GitHub from within your local repository:
-$ git checkout -b contiki-mods
-1. To check which branch you are in at any time:
-$ git branch
-* contiki-mods
-  master
-1. Once you commit any change locally, force push to the new branch using:
-$ git push origin contiki-mods
+* If you have already cloned your master branch, switch to the newly created branch in GitHub from within your local repository:
+`$ git checkout -b contiki-mods`
+* To figure out which branch you are in at any time:
+`$ git branch`
+* Once you commit any change locally, force push to the new branch using:
+`$ git push origin contiki-mods`
 
 Advice for Contributors
 -----------------------
