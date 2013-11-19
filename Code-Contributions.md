@@ -127,6 +127,7 @@ $ git rebase -i contiki-orig/master
 ```bash
 $ git push origin my_new_feature -f
 ```
+* NOTE: To avoid all the pain of selectively picking commits, rebasing and force-pushing - begin your development with a branch OTHER THAN your master branch, and push changes to that branch after any local commits.
 
 Advice for Contributors
 -----------------------
