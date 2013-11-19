@@ -84,18 +84,49 @@ requests](https://help.github.com/articles/using-pull-requests). Pull
 requests will be reviewed and accepted according to the guidelines
 found in the [[Pull Request Policy]]
 
-The basic guidelines to follow when you start contributing are:
-* Create a new branch in GitHub for your modifications and keep branch master clean.
-* After modifying any code in your local machine force push the changes to the new branch instead of master.
-* Raise the new Pull Requests on this new branch instead of master.
+The basic guidelines to to start a Pull-Request:
+* Create a new branch for your modifications. This branch should be based on the latest contiki master branch.
+* If you already added the commits to another branch you can [cherry-pick](http://git-scm.com/docs/git-cherry-pick) them onto your new branch.
+* Push the new branch to github.
+* Raise the new Pull Requests on this new branch. Raising a Pull Request for the master branch is almost always a bad idea.
+* If changes are requested do not close the pull request but rewrite your history. [Details about rewriting your history](http://git-scm.com/book/en/Git-Tools-Rewriting-History)
+* You now force-push the changes to github. The pull-request is automatically updated.
 
 In Git terminology this is equivalent to:
-* If you have already cloned your master branch, switch to the newly created branch in GitHub from within your local repository:
-`$ git checkout -b contiki-mods`
-* To figure out which branch you are in at any time:
-`$ git branch`
-* Once you commit any change locally, force push to the new branch using:
-`$ git push origin contiki-mods`
+* Make sure you have the original contiki repo as origin.
+```bash
+$ git remote -v
+contiki-orig     https://github.com/contiki-os/contiki.git
+```
+* If not add it
+```bash
+$ git remote add contiki-orig https://github.com/contiki-os/contiki.git
+```
+* Make sure you have the latest version of your remotes
+```bash
+$ git remote update
+```
+* Create a new branch "my_new_feature" based on the latest contiki master branch
+```bash
+$ git checkout contiki-orig/master -b my_new_feature
+```
+* Add your work. For example by cherry-picking your changes from another branch.
+```bash
+$ git cherry-pick <HASH OF COMMIT>
+```
+* Push to _your_ github repository
+```bash
+$ git push origin my_new_feature
+```
+* Make a Pull Request for that branch
+* Rewrite your history if requested
+```bash
+$ git rebase -i contiki-orig/master
+```
+* As rewriting your history can break things you must force-push the changes. **Warning**: Force-pushing normally is dangerous and you might break things. Make sure you are never force-pushing branches other people are supposed to work with.
+```bash
+$ git push origin my_new_feature -f
+```
 
 Advice for Contributors
 -----------------------
