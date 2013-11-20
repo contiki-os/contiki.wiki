@@ -7,6 +7,8 @@ contributions, improvements, and bugfixes, but we require that they
 follow a set of guidelines and that they are contributed in a specific
 way.
 
+Additional rules apply for contributions of a new hardware platform.
+
 Code Formatting
 ---------------
 
@@ -162,7 +164,58 @@ maintained over a longer period.
 
 Contributions that have been made in research projects, and typically do
 not get maintained thereafter, are better suited for inclusion in the
-Contiki projects repository. Ports of customized hardware platforms
-are typically unsuitable for inclusion in either of these repositories,
-but individual components of the port, such as a device driver, may be
-of interest.
+Contiki projects repository.
+
+New Platforms
+-------------
+A new hardware port will be considered for inclusion in mainline Contiki
+if it satisfies the following rules:
+
+* There must be at least one person willing and committed to maintain it.
+They may but do not have to be the people who wrote the code. Similarly,
+they may but do not have to be affiliated with the hardware manufacturer.
+In the first instance, code maintenance would mean keeping the port up to
+speed by submitting pull requests as Contiki moves forward. In the longer
+term, people who maintain a reasonable level of commitment and who demonstrate
+that they know what they're doing may be invited to become repo collaborators.
+* The hardware must be commercially available and of interest to a wide audience.
+In other words, ports for bespoke hardware built for e.g. a specific project /
+a single customer / niche markets are more suitable for a Contiki fork
+* The code must strictly adhere to the Contiki code style, as discussed above.
+* The new files must have a clear copyright notice and license header. Contiki's
+preferred software license is the
+[3-clause BSD](http://opensource.org/licenses/BSD-3-Clause).
+Other licenses may also be considered
+as long as they are compatible with the 3-clause BSD (e.g. the Apache 2.0 license).
+Conversely, code distribute under GPL cannot be considered. The same applies to
+bespoke licenses, such as those allowing redistribution only together with certain
+kinds of hardware.
+* The port must demonstrate a certain degree of completeness and maturity. Common sense
+applies here.
+* The port must be accompanied by examples demonstrating basic functionality. This could
+be a set of examples under `examples/<new-hardware-port>` and/or documentation of
+which existing examples are meant to work.
+* The port must provide compile regression tests by extending the existing travis
+integration testing framework. Again, we can't specify explicitly
+what those tests should be, but something more interesting than hello-world is expected.
+* The work must be documented. The documentation could be README.md files
+under the platform / cpu / example dirs or wiki pages. Doxygen comments are
+also encouraged. The documentation should include:
+  * A getting started guide, including a list of tools required to use the platform
+(e.g. toolchain, software to program the device), where to get them from and brief notes
+how to install them (can simply be a list of links to external guides)
+  * A list of things which will work off the shelf
+  * A list of things which are not meant to work, if any
+  * Additional reading resources (e.g. datasheets, hardware user guides, web resources)
+  * A ToDo list, if applicable.
+* It must be possible to use the port using free software. We do not discourage the
+use of commercial software (e.g. support for a commercial toolchain), quite the opposite.
+However, we will insist on the existence of a free alternative for everything.
+
+After the port has been accepted, things meant to work off the shelf should keep working off the shelf as Contiki moves forward.
+
+We appreciate that for many people, contributing to Contiki is a spare time activity
+and our expectations from port maintainers take this into consideration. All we ask
+from maintainers is to comment on and address relevant pull requests at a reasonable
+frequency and to make sure travis keeps passing. In other words, we just want platforms
+to stay healthy over time and to thus avoid becoming very broken / obsolete.
