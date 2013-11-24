@@ -68,6 +68,9 @@ The repository includes ports for several hardware platforms. Drill down for imp
 * [[Zolertia-z1-motes]] (MSP430x2 + CC2420 based)
 * TI CC2538 Development Kit, documented in the [README under the platform dir](https://github.com/contiki-os/contiki/blob/master/platform/cc2538dk/README.md)
 
+There are also platforms that are no longer in the main tree:
+* [[Lost platforms]]
+
 Border-routers and gateways
 ---------------------------
 Some routers and gateways run Contiki and others are simply useful for setting up 6LowPAN networks
