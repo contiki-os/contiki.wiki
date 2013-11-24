@@ -94,6 +94,7 @@ Details on Contiki's organization and subsystems.
 * [[File systems]]
 * [[The dynamic loader]]
 * [[Multithreading]]
+* [[RPL modes]]
 
 Duty Cycling
 ------------
