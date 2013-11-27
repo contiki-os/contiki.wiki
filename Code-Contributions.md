@@ -74,6 +74,44 @@ Contiki source code naming standard:
 * Configuration definitions begin with the module name and CONF_. Like
   this: PROCESS_CONF_NUMEVENTS.
 
+
+Advice for Contributors
+-----------------------
+
+The chance of getting your pull request accepted increases considerably
+if you adhere to the following rules in addition to the aforementioned
+formatting and naming standards:
+
+* Ensure that all contributed files have a valid copyright statement
+  and an open-source license.
+* Do not bundle commits that are unrelated to each other -- create
+  separate pull requests instead.
+* Adhere to ISO C99 in all C language source files. Exceptions are
+  allowed for those platform-dependent source files that rely on the
+  extensions of a specific set of compilers.
+* Clean up the commit history. "git rebase -i" is useful for this purpose.
+* Do not include executable binary files, because they are usually
+  rejected for security reasons. Instead, provide instructions for how
+  to compile the file, so that a trusted member of the merge team can
+  commit it.
+* Write a descriptive pull request message. Explain the advantages and
+  disadvantages of your proposed changes.
+* Before starting to work on a major contribution, discuss your idea
+  with experienced Contiki programmers (e.g., on the contiki-developers
+  mailing list) to avoid wasting time on things that have no chance of
+  getting merged into Contiki.
+
+Source code that goes into the mainline Contiki repository must be of
+interest to a large part of the Contiki community. It must be
+well-tested and the merge team must have confidence that the code can be
+maintained over a longer period.
+
+Contributions that have been made in research projects, and typically do
+not get maintained thereafter, are better suited for inclusion in the
+Contiki projects repository.
+
+
+
 How to Contribute Code
 ----------------------
 
@@ -131,40 +169,17 @@ $ git push origin my_new_feature -f
 ```
 * NOTE: To avoid all the pain of selectively picking commits, rebasing and force-pushing - begin your development with a branch OTHER THAN your master branch, and push changes to that branch after any local commits.
 
-Advice for Contributors
------------------------
+Travis / Regression testing
+---------------------------
+[Travis](https://travis-ci.org/) is a service that runs regression tests. If you make a pull-request for Contiki this is automatically forwarded to Travis and regression tests are run. A box with information about the state of you pull request should show up after a minute or two. 
 
-The chance of getting your pull request accepted increases considerably
-if you adhere to the following rules in addition to the aforementioned
-formatting and naming standards:
+If the test fails it is likely that something is wrong with your code. Please look carefully at the log. It might also be that some package on the testing VM was updated and causes the build to fail. If you are sure that is is not your code causing the tests to fail start a new issue describing the problem. Also not 
+this in your pull request.
 
-* Ensure that all contributed files have a valid copyright statement
-  and an open-source license.
-* Do not bundle commits that are unrelated to each other -- create
-  separate pull requests instead.
-* Adhere to ISO C99 in all C language source files. Exceptions are
-  allowed for those platform-dependent source files that rely on the
-  extensions of a specific set of compilers.
-* Clean up the commit history. "git rebase -i" is useful for this purpose.
-* Do not include executable binary files, because they are usually
-  rejected for security reasons. Instead, provide instructions for how
-  to compile the file, so that a trusted member of the merge team can
-  commit it.
-* Write a descriptive pull request message. Explain the advantages and
-  disadvantages of your proposed changes.
-* Before starting to work on a major contribution, discuss your idea
-  with experienced Contiki programmers (e.g., on the contiki-developers
-  mailing list) to avoid wasting time on things that have no chance of
-  getting merged into Contiki.
+You can also register at [Travis](https://travis-ci.org/) for free. Once you activated your Contiki repository, every push will be tested at Travis. The configuration is part of the contiki repository and testing will therefore work out-of-the-box. At Travis you then get an overview of the state of each of your branches.
 
-Source code that goes into the mainline Contiki repository must be of
-interest to a large part of the Contiki community. It must be
-well-tested and the merge team must have confidence that the code can be
-maintained over a longer period.
 
-Contributions that have been made in research projects, and typically do
-not get maintained thereafter, are better suited for inclusion in the
-Contiki projects repository.
+
 
 New Platforms
 -------------
