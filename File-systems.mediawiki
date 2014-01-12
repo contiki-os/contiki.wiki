@@ -7,7 +7,7 @@ CFS-POSIX is used in Contiki platforms that run in native mode. It uses
 direct calls to the POSIX file API that is provided by the host 
 operating system. Coffee, on the other hand, is primarily aimed at 
 sensor devices that are equipped with flash memories or EEPROM.
-The other file systems; such as CFS-EEPROM, CFS-RAM, and CFS-XMEM; are 
+The other file systems---such as CFS-EEPROM, CFS-RAM, and CFS-XMEM---are 
 constrained to a single file only. We will describe the details of the 
 programming interface below, as well as explain the  characteristics of 
 Coffee that programmers should take into account.
@@ -19,18 +19,26 @@ Applications access file systems by using the Contiki File System
 writing files, and extracting directory contents in a manner similar to 
 the POSIX file API. The API is intentionally simple to keep the 
 implementation size small, but the functionality covers the most common 
-uses of a file system. The able lists the 
-available functions, which are declared in <tt>cfs/cfs.h</tt>.
+uses of a file system. Below are the available functions, which are declared in <tt>cfs/cfs.h</tt>.
 
-; int cfs_open(const char *name, int flags) : Open a file.
-; void cfs_close(int fd) : Close an open file.
-; int cfs_read(int fd, void *buf, unsigned int len) : Read data from an open file.
-; int cfs_write(int fd, const void *buf, unsigned int len) : Write data to an open file.
-; cfs_offset_t cfs_seek(int fd, cfs_offset_t offset, int whence) : Move to a position in an open file.
-; int cfs_remove(const char *name) : Remove a file.
-; int cfs_opendir(struct cfs_dir *dirp, const char *name) : Open a directory.
-; int cfs_readdir(struct cfs_dir *dirp, struct cfs_dirent *dirent) : Read a directory entry.
-; void cfs_closedir(struct cfs_dir *dirp) : Close an open directory.
+; <code>int cfs_open(const char *name, int flags)</code> 
+: Open a file.
+; <code>void cfs_close(int fd)</code> 
+: Close an open file.
+; <code>int cfs_read(int fd, void *buf, unsigned int len)</code> 
+: Read data from an open file.
+; <code>int cfs_write(int fd, const void *buf, unsigned int len)</code> 
+: Write data to an open file.
+; <code>cfs_offset_t cfs_seek(int fd, cfs_offset_t offset, int whence)</code> 
+: Move to a position in an open file.
+; <code>int cfs_remove(const char *name)</code> 
+: Remove a file.
+; <code>int cfs_opendir(struct cfs_dir *dirp, const char *name)</code> 
+: Open a directory.
+; <code>int cfs_readdir(struct cfs_dir *dirp, struct cfs_dirent *dirent)</code> 
+: Read a directory entry.
+; <code>void cfs_closedir(struct cfs_dir *dirp)</code> 
+: Close an open directory.
 
 === Opening and Closing Files ===
 
@@ -192,9 +200,12 @@ into a new file, and deletes the two former files.
 
 Coffee extends the CFS API with three functions that are shown in the table below. These functions are declared in <tt>cfs/cfs-coffee.h</tt>.
 
-; int cfs_coffee_configure_log(const char *file, unsigned log_size, unsigned log_entry_size) : Configure a micro log file.
-; int cfs_coffee_format(void) : Format the storage area assigned to Coffee.
-; int cfs_coffee_reserve(const char *name, cfs_offset_t size) : Reserve space for a file.
+; <code>int cfs_coffee_format(void)</code>
+: Format the storage area assigned to Coffee.  Used to create the initial empty filesystem.
+; <code>int cfs_coffee_reserve(const char *name, cfs_offset_t size)</code>
+: Reserve space for a file.
+; <code>int cfs_coffee_configure_log(const char *file, unsigned log_size, unsigned log_entry_size)</code>
+: Configure a micro log file.
 
 <tt>cfs_coffee_format()</tt> must be called before using Coffee for the first 
 time on a storage device. When the storage device is a flash memory, 
@@ -221,7 +232,7 @@ deploying it. If this function is not called, Coffee uses a
 default micro log size, as well as a default log entry size which is 
 likely to match the page size of the storage device. Like 
 <tt>cfs_coffee_reserve()</tt>, <tt>cfs_coffee_configure_log()</tt> must be called 
-before the file has been created.
+only before the file has been created.
 
 === Files ===
 
@@ -299,7 +310,7 @@ The Coffee implementation in <tt>core/cfs/cfs-coffee.c</tt> is purely
 implementation-independent. It relies on a set of macro definitions to 
 point to the platform-dependent configuration values and I/O functions.
 Each platform using Coffee has a <tt>cfs-coffee-arch.h</tt> that defines 
-the Coffee macros, which are listed in the table below.
+the Coffee platform-specific macros, which are described below.
 
 Porting Coffee is usually a simple task of mapping these configuration 
 parameters to the storage device parameters, and to define 
@@ -329,20 +340,47 @@ size and page size (i.e., larger than the Coffee header size) in order
 to obtain a reasonable performance from Coffee.
 
 ''Platform-defined macros used in Coffee.''
-; COFFEE_WRITE(buf, size, offset) : A platform-defined write function. 
-; COFFEE_READ(buf, size, offset) : A platform-defined read function. 
-; COFFEE_ERASE(sector) : A platform-defined erase function. 
-; COFFEE_SECTOR_SIZE : The logical sector size. 
-; COFFEE_PAGE_SIZE : The logical page size.
-; COFFEE_START : The start offset of the file system. 
-; COFFEE_SIZE : The total size in bytes of the file system. 
-; COFFEE_NAME_LENGTH : The maximum filename length. 
-; COFFEE_MAX_OPEN_FILES : The amount of file cache entries. 
-; COFFEE_FD_SET_SIZE : The amount of file descriptor entries. 
-; COFFEE_LOG_TABLE_LIMIT : The maximum amount of log table entries read in one batch. 
-; COFFEE_DYN_SIZE : The default reserved file size. 
-; COFFEE_LOG_SIZE : The default micro log size. 
-; COFFEE_MICRO_LOGS : Specify whether Coffee will use micro logs. 
+; <code>COFFEE_WRITE(buf, size, offset)</code>
+: A platform-defined write function. 
+
+; <code>COFFEE_READ(buf, size, offset)</code>
+: A platform-defined read function.  Note that Coffee considers 0x00 to be the erased value of a byte rather than 0xFF (which is the erased value in an actual flash).  Because of this, you may need your read function to invert the bits of data read from flash, and your write function invert them before writing to flash.  
+
+; <code>COFFEE_ERASE(sector)</code> 
+: A platform-defined erase function. 
+
+; <code>COFFEE_SECTOR_SIZE</code> 
+: The logical sector size or the sector size of the flash memory.
+
+; <code>COFFEE_PAGE_SIZE</code> 
+: The logical page size.
+
+; <code>COFFEE_START</code> 
+: The start address/offset of the file system.  Should be the start of a segment.
+
+; <code>COFFEE_SIZE</code> 
+: The total size in bytes of the file system. 
+
+; <code>COFFEE_NAME_LENGTH</code> 
+: The maximum filename length. 
+
+; <code>COFFEE_MAX_OPEN_FILES</code> 
+: The amount of file cache entries. 
+
+; <code>COFFEE_FD_SET_SIZE</code> 
+: The amount of file descriptor entries. 
+
+; <code>COFFEE_LOG_TABLE_LIMIT</code> 
+: The maximum amount of log table entries read in one batch. 
+
+; <code>COFFEE_DYN_SIZE</code> 
+: The default reserved file size. 
+
+; <code>COFFEE_LOG_SIZE</code> 
+: The default micro log size. 
+
+; <code>COFFEE_MICRO_LOGS</code> 
+: Specify whether Coffee will use micro logs. 
 
 COFFEE_START is useful if some part in the beginning of the storage 
 device should be used for other purposes. COFFEE_SIZE specifies how 
