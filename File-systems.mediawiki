@@ -7,7 +7,7 @@ CFS-POSIX is used in Contiki platforms that run in native mode. It uses
 direct calls to the POSIX file API that is provided by the host 
 operating system. Coffee, on the other hand, is primarily aimed at 
 sensor devices that are equipped with flash memories or EEPROM.
-The other file systems---such as CFS-EEPROM, CFS-RAM, and CFS-XMEM---are 
+The other file systems&mdash;such as CFS-EEPROM, CFS-RAM, and CFS-XMEM&mdash;are 
 constrained to a single file only. We will describe the details of the 
 programming interface below, as well as explain the  characteristics of 
 Coffee that programmers should take into account.
@@ -278,7 +278,7 @@ first step being initiated by the external user, and the second step
 being initiated automatically by Coffee. The first step is the ordinary 
 call to <tt>cfs_remove()</tt> with the filename supplied as an argument. In 
 most Coffee ports, this does not remove the file extent physically from 
-the storage device--it just marks it as obsolete and thereby eligible 
+the storage device&mdash;it just marks it as obsolete and thereby eligible 
 for garbage collection. An obsolete file is invisible to external users, 
 but occupies the same space as the file did when it was allocated.
 
@@ -301,8 +301,8 @@ the only directory, also known as the root directory, Coffee is accepts
 either "/" or "." as the directory name. In each iteration with 
 <tt>cfs_readdir()</tt>, Coffee uses a quick skip algorithm that is able to 
 jump over large spaces of free memory. The iterative process may take a 
-longer time, however, if there are many small files--either allocated or 
-marked as obsolete--in the file system.
+longer time, however, if there are many small files&mdash;either allocated or 
+marked as obsolete&mdash;in the file system.
 
 === Porting Coffee ===
 
@@ -315,12 +315,12 @@ the Coffee platform-specific macros, which are described below.
 Porting Coffee is usually a simple task of mapping these configuration 
 parameters to the storage device parameters, and to define 
 COFFEE_WRITE, COFFEE_READ, and COFFEE_ERASE to point to the device 
-drivers I/O functions. In cases where the API's do not much, for example 
+drivers I/O functions. In cases where the API's do not match, for example 
 when the device drivers provides only page-based I/O, a small emulation 
 layer for random I/O is needed.
 
 COFFEE_PAGE_SIZE denotes the logical page size. The data type to 
-use for pages--<tt>coffee_page_t</tt>--must also be specified in 
+use for pages <tt>coffee_page_t</tt> must also be specified in 
 <tt>cfs-coffee-arch.h</tt>. This data type must be able to hold 
 COFFEE_SIZE/COFFEE_PAGE_SIZE pages. Coffee 
 further requires that <tt>sizeof(COFFEE_PAGE_SIZE)</tt> >=
@@ -384,7 +384,7 @@ to obtain a reasonable performance from Coffee.
 
 COFFEE_START is useful if some part in the beginning of the storage 
 device should be used for other purposes. COFFEE_SIZE specifies how 
-many bytes--starting from COFFEE_START--that should be used by Coffee.
+many bytes&mdash;starting from COFFEE_START&mdash;that should be used by Coffee.
 
 The COFFEE_MAX_OPEN_FILES and COFFEE_FD_SET_SIZE should be set to 
 values that accommodate the largest expected working sets of the used 
@@ -420,5 +420,5 @@ interface. Using storage is not limited to files, however. Building
 storage abstractions can be a daunting task when faced with the limited 
 resources in many kinds of embedded systems, and the peculiar I/O 
 characteristics of flash memory. By abstracting away flash memory 
-semantics--and by having a small code and RAM footprint--Coffee 
+semantics&mdash;and by having a small code and RAM footprint&mdash;Coffee 
 provides a base for building such abstractions.
