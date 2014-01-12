@@ -297,7 +297,7 @@ processed by the garbage collector.
 
 Coffee has a flat directory structure that is obtained implicitly by 
 scanning for the ordinary file extents. When calling <tt>cfs_opendir()</tt> on 
-the only directory, also known as the root directory, Coffee is accepts 
+Coffee's only directory, also known as the root directory, Coffee accepts 
 either "/" or "." as the directory name. In each iteration with 
 <tt>cfs_readdir()</tt>, Coffee uses a quick skip algorithm that is able to 
 jump over large spaces of free memory. The iterative process may take a 
