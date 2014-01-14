@@ -2,6 +2,8 @@ Coffee is a very simple, relatively small and easy to use file system that you a
 The notion is the same as on a normal PC: you open a file, read and write to it and close it. Contiki will take care of the underlying flash memory, giving you more time to focus on the real issues.
 This guide is written for the TmoteSky, though the lessons learned are directly applicable to any other mote for which the cfs filesystem exists.
 
+The [[File systems]] page has information on Coffee configuration parameters and how Coffee does what it does.
+
 
 ==== Creating an Initial Program (Step 1) ====
 So lets start at the beginning. Go to your projects directory (or find a convenient location to create the tutorial application) and create a new directory for our example file system program, naming the directory coffee-example.
