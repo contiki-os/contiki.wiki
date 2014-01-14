@@ -45,8 +45,8 @@ Simulation
 
 Other
 ----
-* [[File systems]]
-* [[Coffee filesystem guide]]
+* [[File systems]] - how to use the cfs APIs and Coffee FS configuration parameters
+* [[Coffee filesystem example]] - example of using Coffee FS
 * [[Debugging System: Ideas on how to improve the debugging system]]
 * [[Webserver nano_AJAX_streaming_Example_Guide]]
 * [[Configuring HTTP Proxy]]
