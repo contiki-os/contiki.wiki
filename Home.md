@@ -61,7 +61,8 @@ The repository includes ports for several hardware platforms. Drill down for imp
 * [mc13224v-based](http://www.freescale.com/webapp/sps/site/prod_summary.jsp?code=MC13224V)
     * [M12](http://www.redwirellc.com/store/node/6) - FCC approved mc13224v module
     * [TH12](http://www.redwirellc.com/store/node/7) - Temperature and humidity sensor and development platform
-    * [[Econotags]] - mc13224v development board with on board JTAG.   
+    * [[Econotags]] - mc13224v development board with on board JTAG.
+* [RL78](http://www.renesas.com/products/mpumcu/rl78/index.jsp?campaign=gn_prod) + [ADF7023](http://www.analog.com/en/rfif-components/rfif-transceivers/adf7023-j/products/product.html) sub-GHz platform - [eval-adf7023](http://www.analog.com/en/evaluation/eval-adf7023/eb.html) eval board from Analog Devices. See platform [README](https://github.com/contiki-os/contiki/tree/master/platform/eval-adf7xxxmb4z) for how to get started. 
 * [[Host Subprocesses|Native, minimal-net]] (native, minimal-net)
 * [[Java|An Introduction to Cooja]] (Cooja motes)
 * [[8051-Based-Platforms]] (TI cc2530 DK and Sensinode/cc2430)
