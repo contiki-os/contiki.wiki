@@ -125,9 +125,9 @@ Contiki enhancements
 --------------------
 * [Collection of Cooja and Contiki patches](http://i4git.informatik.uni-erlangen.de/contiki.git/shortlog/refs/heads/patches)
 * [Contiki BBS](http://contikiprojects.svn.sourceforge.net/viewvc/contikiprojects/ufud.org/contiki-bbs/): A simple telnet BBS server for the Commodore 64 homecomputer based on Contiki.
-* [Minilink](http://contikiprojects.svn.sourceforge.net/viewvc/contikiprojects/uni-erlangen.de/Minilink/): An improved linker for Contiki.
-* [Migmem](http://contikiprojects.svn.sourceforge.net/viewvc/contikiprojects/uni-erlangen.de/Migmem/): A library to serialize applications and migrate their memory. Bases on the Minilink linker.
-* [Rudolph1 ported to unicast on top of Mesh](http://contikiprojects.svn.sourceforge.net/viewvc/contikiprojects/uni-erlangen.de/rudolph1mh/)
+* [Minilink](http://sourceforge.net/p/contikiprojects/code/HEAD/tree/uni-erlangen.de/Minilink/): An improved linker for Contiki (for MSP430-based Nodes only).
+* [Migmem](http://sourceforge.net/p/contikiprojects/code/HEAD/tree/uni-erlangen.de/Minilink/): A library to serialize applications and migrate their memory. Bases on the Minilink linker.
+* [Rudolph1 ported to unicast on top of Mesh](http://sourceforge.net/p/contikiprojects/code/HEAD/tree/uni-erlangen.de/rudolph1mh/)
 * [[6LP-GW]] Implementation of a 6LoWPAN Neighbor Discovery Proxy gateway.
 * [6LoWPAN-ND implementation](http://code.google.com/p/6lowpan-nd/). An implementation of the Neighbor Discovery Optimization for LLNs ([draft-ietf-6lowpan-nd-18](http://tools.ietf.org/html/draft-ietf-6lowpan-nd-18)) for Contiki.
 * [6LBR for RPL](https://github.com/cetic/6lbr/wiki): an implementation of a RPL-friendly 6LoWPAN Border Router
