@@ -1,4 +1,4 @@
-Contiki provides three ways to dynamically allocate and deallocate
+Contiki provides three ways to allocate and deallocate
 memory: the memb memory block allocator, the mmem managed memory
 allocator, and the standard C library malloc heap memory
 allocator. The memb memory block allocator is the most frequently
