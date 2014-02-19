@@ -358,6 +358,7 @@ and the data type <tt>rtimer_clock_t</tt> that is used for rtimer
 times. These are declared in the file <tt>rtimer-arch.h</tt>.
 
 ''Platform dependent functions for the rtimer library:''
+; RTIMER_CLOCK_LT(a,b) : This should give TRUE if 'a' is less than 'b', otherwise false.
 ; RTIMER_ARCH_SECOND : The number of ticks per second. 
 ; void rtimer_arch_init(void) : Initialize the rtimer architecture code. 
 ; rtimer_clock_t rtimer_arch_now() : Get the current time. 
