@@ -23,14 +23,6 @@ The Contiki source tree contains tools to assist with correct code formatting. W
 
 These tools can format all changed resources in your working tree automatically if the [tools/code-style/uncrustify-changed.sh](https://github.com/contiki-os/contiki/blob/master/tools/code-style/uncrustify-changed.sh) script is added as a [Git pre-commit hook](http://git-scm.com/book/en/Customizing-Git-Git-Hooks) to your Git configuration.
 
-### GNU Indent
-The tree provides a configuration file,
-[tools/code-style/indent.pro](https://github.com/contiki-os/contiki/blob/master/tools/code-style/indent.pro)
-along with a small script to make it easier to use,
-[tools/code-style/contiki-indent](https://github.com/contiki-os/contiki/blob/master/tools/code-style/contiki-indent). Note
-that while the output from this tool is pretty good, manual formatting
-might also be needed.
-
 ### Uncrustify
 Here are some examples of what you can do:
 * To check a file's style without changing the file on disk, you can run this:
