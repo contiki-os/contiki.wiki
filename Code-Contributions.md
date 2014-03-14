@@ -19,11 +19,10 @@ on this.
 Code must be formatted according to
 [contiki/doc/code-style.c](https://github.com/contiki-os/contiki/blob/master/doc/code-style.c).
 
-The Contiki source tree contains tools to assist with correct code formatting. We provide configuration files and helper scripts for two tools: [GNU Indent](http://www.gnu.org/software/indent/) and [Uncrustify](http://uncrustify.sourceforge.net/). Everything is under [tools/code-style](https://github.com/contiki-os/contiki/tree/master/tools/code-style).
+The Contiki source tree contains scripts to assist with correct code formatting and we recommend [Uncrustify](http://uncrustify.sourceforge.net/) as the preferred auto formatter. Everything is under [tools/code-style](https://github.com/contiki-os/contiki/tree/master/tools/code-style).
 
-These tools can format all changed resources in your working tree automatically if the [tools/code-style/uncrustify-changed.sh](https://github.com/contiki-os/contiki/blob/master/tools/code-style/uncrustify-changed.sh) script is added as a [Git pre-commit hook](http://git-scm.com/book/en/Customizing-Git-Git-Hooks) to your Git configuration.
+If you wish, you can format all changed resources in your working tree automatically if the [tools/code-style/uncrustify-changed.sh](https://github.com/contiki-os/contiki/blob/master/tools/code-style/uncrustify-changed.sh) script is added as a [Git pre-commit hook](http://git-scm.com/book/en/Customizing-Git-Git-Hooks) to your Git configuration.
 
-### Uncrustify
 Here are some examples of what you can do:
 * To check a file's style without changing the file on disk, you can run this:
 `./tools/code-style/uncrustify-check-style.sh <path-to-file>`
