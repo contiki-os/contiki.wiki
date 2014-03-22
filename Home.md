@@ -76,7 +76,7 @@ Border-routers and gateways
 ---------------------------
 Some routers and gateways run Contiki and others are simply useful for setting up 6LowPAN networks
 * [BR12](http://www.redwirellc.com/store/node/9) - embedded Linux based 6LoWPAN router (includes the [BRamble](http://malvira.github.com/bramble/) 6LoWPAN administration frontend)
-* [red-IO](http://www.redwirellc.com/store/node/13) Contiki-based router. Can run [Mist](http://thingsqare.com/mist)(Nat64/DNS64) or [6lbr](https://github.com/cetic/6lbr)(native ipv6 routing)
+* [red-IO](http://www.redwirellc.com/store/node/13) Contiki-based router. Can run [Mist](http://thingsquare.com/mist)(Nat64/DNS64) or [6lbr](https://github.com/cetic/6lbr)(native ipv6 routing)
 
 Also see links to out of tree implementations in the [Community](#wiki-Community) section below.
 
