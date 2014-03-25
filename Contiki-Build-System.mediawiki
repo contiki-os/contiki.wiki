@@ -36,10 +36,12 @@ Also see ./README-BUILDING in source distribution.
 * <tt>%.upload</tt>
 * <tt>motelist</tt>: List Motes
 * <tt>sky-motes</tt>: List <tt>/dev/tyy*</tt> that will be used - See <tt>MOTES</tt>
-* <tt>login</tt>: Open Console to Mote <tt>make login MOTES=/dev/ttyUSB0</tt>
+* <tt>login</tt>: Open Console to Mote <tt>make login MOTES=/dev/ttyUSB0</tt> or <tt>make login MOTE=1</tt>
 * <tt>serialview</tt>: Like login, but adds a timestamp
 * <tt>serialdump</tt>: Like serialview, but also writes output to a serialdump-<TIMESTAMP> file.
 * <tt>sky-reset</tt>: Reset Motes
+* <tt>sky-upload-sequence %.upload</tt>: Program all connected motes.
+* <tt>sky-reset-sequence</tt>: Reset all connected motes.
 
 ==== Other stuff ====
 * [http://i4git.cs.fau.de/contiki.git/blob/patches:/contiki_sky_moteids  Patch] Passing the '''Reference''' displayed by <tt>motelist</tt> to '''MOTEIDS''' will automatically limit actions to those motes (E.g. only reflash the sink).
