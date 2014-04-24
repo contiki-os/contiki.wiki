@@ -38,6 +38,7 @@ The simulation stops after ten seconds.
 In the lower part of the test editor plugin, you should messages indicating that the test timed out (failed).
 
 ## Run test (repeatedly) without GUI ##
+(This section is outdated and doesn't work, there is no "Export as Contiki test" option, see mailing list discussion at http://sourceforge.net/p/contiki/mailman/contiki-developers/thread/51961D79.5080003@informatik.uni-erlangen.de/ )
 
 To run this test without GUI, you should first export it: "Export as Contiki test". Follow the instructions. The test files will be saved to /tools/cooja/contiki_tests. Open a terminal and enter this directory.
 
