@@ -7,7 +7,7 @@ applications to let the system work with other things or enter low
 power mode for a time period before resuming execution.
 
 == The Contiki Timer Modules ==
-Contiki has one clock module and a set of timer modules: timer, stimer, ctimer, etimer, and rtimer. The different timer modules have different uses: some provide long-running timers with low granularity, some provide a high granularity but with a short range, some can be used in interrupt contexts (rtimer) others not.
+Contiki has one clock module and a set of timer modules: timer, stimer, ctimer, etimer, and rtimer. The different timer modules have different uses: some provide long-running timers with low granularity, some provide a high granularity but with a short range, some can be used in interrupt contexts (rtimer) others cannot.
 
 The clock module provides functionality to handle the system time and
 also to block the CPU for short time periods. The timer libraries are
