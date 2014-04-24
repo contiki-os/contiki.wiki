@@ -87,10 +87,23 @@ formatting and naming standards:
   commit it.
 * Write a descriptive pull request message. Explain the advantages and
   disadvantages of your proposed changes.
+* Write descriptive commit messages. They don't have to be very long,
+  but you should mention what the commit achieves. Commit messages
+  like "modified foo/bar.c" are not helpful, should not be used, and
+  are likely to result in you having to re-write them.
 * Before starting to work on a major contribution, discuss your idea
   with experienced Contiki programmers (e.g., on the contiki-developers
   mailing list) to avoid wasting time on things that have no chance of
   getting merged into Contiki.
+* Please do not add / remove irrelevant new line markers. Don't remove
+  the new line marker at the EOF.
+* Please, make sure that your patch doesn't add lines with trailing
+  whitespaces. If you run uncrustify as discussed above, this should
+  get taken care of for you automatically.
+* More generally speaking, make sure that each commit in your history
+  only includes changes necessary to implement whatever it is the
+  commit is trying to achieve. All changes should be mentioned in the
+  commit message.
 
 Source code that goes into the mainline Contiki repository must be of
 interest to a large part of the Contiki community. It must be
