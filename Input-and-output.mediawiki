@@ -28,7 +28,7 @@ directs one byte at a time to the serial port.
 === Receiving ===
 
 Contiki has a generic interface for line-based serial communication, 
-specified in <tt>core/dev/serial-line.h</tt>. 
+specified in <tt>core/dev/serial-line.h</tt>. <tt>serial_line_init()</tt> needs to be called before using this unit so that the <tt>serial_line_process</tt> and ring buffer required can be initialized. '''Note''': <tt>process_init()</tt> must be called before calling <tt>serial_line_init()</tt> so that the <tt>serial_line_process</tt> is added in the <tt>process_list</tt>.
 
 [[files/serial-line.png]]
 
