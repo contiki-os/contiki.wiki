@@ -9,7 +9,7 @@ Welcome to the Contiki wiki! The main sections are available from the table belo
   </tr><tr>
     <td>[Platforms](#wiki-Platforms)</td><td>Guides to specific hardware</td>
   </tr><tr>
-    <td>[Internals](#wiki-Internals)</td><td>Details on Contiki's organization and subsystems</td>
+    <td>[Internals](#Internals)</td><td>Details on Contiki's organization and subsystems</td>
   </tr><tr>
     <td>[Community](#wiki-Community)</td><td>Links to Contiki-related projects and enhancements developed by users</td>
   </tr><tr>
