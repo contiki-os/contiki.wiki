@@ -5,13 +5,13 @@ Welcome to the Contiki wiki! The main sections are available from the table belo
 <table
   <!-- Must use this literal link syntax to satisfy Safari. -->
   <tr>
-    <td>[Develop](#wiki-Develop)</td><td>Guides and tips on getting started, configuration and tuning</td>
+    <td>[Using Contiki](#Using-Contiki)</td><td>Guides and tips on getting started, configuration, and tuning</td>
   </tr><tr>
-    <td>[Platforms](#wiki-Platforms)</td><td>Guides to specific hardware</td>
+    <td>[Platforms](#Platforms)</td><td>Guides to specific hardware</td>
   </tr><tr>
     <td>[Internals](#Internals)</td><td>Details on Contiki's organization and subsystems</td>
   </tr><tr>
-    <td>[Community](#wiki-Community)</td><td>Links to Contiki-related projects and enhancements developed by users</td>
+    <td>[Community](#Community)</td><td>Links to Contiki-related projects and enhancements developed by users</td>
   </tr><tr>
     <td>[Help](#wiki-Help)</td><td>Links to resources like the mailing list and issue tracker</td>
   </tr>
@@ -22,9 +22,9 @@ Have a tip or project to share? Add it to the wiki! All you need is a free GitHu
 Have code you'd like to contribute? Great! See [[Code-Contributions]] to submit and include it in the Contiki tree.
 
 ***
-<a name="Develop">&nbsp;</a>
-Develop
-=======
+<a name="Using-Contiki">&nbsp;</a>
+Using Contiki
+=============
 Guides and tips on getting started, configuration and tuning.
 
 Getting Started
