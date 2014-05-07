@@ -5,7 +5,7 @@ Welcome to the Contiki wiki! The main sections are available from the table belo
 <table
   <!-- Must use this literal link syntax to satisfy Safari. -->
   <tr>
-    <td>[Using Contiki](#Using Contiki)</td><td>Guides and tips on getting started, configuration, and tuning</td>
+    <td>[Using Contiki](#Using)</td><td>Guides and tips on getting started, configuration, and tuning</td>
   </tr><tr>
     <td>[Platforms](#Platforms)</td><td>Guides to specific hardware</td>
   </tr><tr>
@@ -22,7 +22,7 @@ Have a tip or project to share? Add it to the wiki! All you need is a free GitHu
 Have code you'd like to contribute? Great! See [[Code-Contributions]] to submit and include it in the Contiki tree.
 
 ***
-<a name="Using-Contiki">&nbsp;</a>
+<a name="Using">&nbsp;</a>
 Using Contiki
 =============
 Guides and tips on getting started, configuration and tuning.
