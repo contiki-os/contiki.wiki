@@ -5,7 +5,7 @@ Welcome to the Contiki wiki! The main sections are available from the table belo
 <table
   <!-- Must use this literal link syntax to satisfy Safari. -->
   <tr>
-    <td>[Using Contiki](#Using-Contiki)</td><td>Guides and tips on getting started, configuration, and tuning</td>
+    <td>[Using Contiki](#Using Contiki)</td><td>Guides and tips on getting started, configuration, and tuning</td>
   </tr><tr>
     <td>[Platforms](#Platforms)</td><td>Guides to specific hardware</td>
   </tr><tr>
