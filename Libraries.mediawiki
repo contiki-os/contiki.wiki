@@ -219,17 +219,17 @@ on platforms where no random number generator is available.
 ''The Contiki random number library API:''
 ; void random_init(unsigned short seed) : Initialize the random number
 generator
-; unsigned short random_rand(void) : Get a random number between 0 and <tt>RANDOM_MAX</tt>
+; unsigned short random_rand(void) : Get a random number between 0 and <tt>RANDOM_RAND_MAX</tt>
 
 The API for the Contiki random number library is given above.
 The API provides only two functions:
 <tt>random_init()</tt>, which is called by the system during the boot-up
 procedure, and <tt>random_rand()</tt>, which produces a random number
-between 0 and <tt>RANDOM_MAX</tt>. <tt>RANDOM_MAX</tt> is defined to be
+between 0 and <tt>RANDOM_RAND_MAX</tt>. <tt>RANDOM_RAND_MAX</tt> is defined to be
 65535, the largest number that can be represented in an unsigned short
 variable, but this value should not be relied on as it may change in
 future versions. Instead, programs should use the variable
-<tt>RANDOM_MAX</tt> to scale its random numbers according to the range
+<tt>RANDOM_RAND_MAX</tt> to scale its random numbers according to the range
 needed.
 
 == The Cyclic Redundancy Check Library ==
