@@ -11,7 +11,7 @@ Here is the plot of phase, modulo 1 second, that shows the Raven clock loses 1/4
 
 1% accuracy is considered pretty good for the internal RC oscillator, but as can be seen if the Econotag started strobing at the last Raven phase, it would send 3 packets before the Raven wakes. If +/- 1% accuracy is considered it would have to start 1/80th of a second early with a 6 packet cost. Since the average number of strobes is only ~17 when no phase optimization is used, that gives only a 50% further reduction in Econotag tx power usage.
 
-[[files/raven_channel_check_phase.png]]
+[[files/Raven_channel_check_phase.png]]
 
 The data was obtained using print in contikimac:
  #if WITH_PHASE_OPTIMIZATION
@@ -38,13 +38,13 @@ but the actual Econotag phase delay was disabled in order to see the drift. Keep
 
 gives
 
-[[files/raven_channel_check_phase_and_guard.png]]
+[[files/Raven_channel_check_phase_and_guard.png]]
 
 The tx would have started at the previous phase less the "guard" time. In contikimac the default guard time is set to 10 * CHECK_TIME + CHECK_TIME_TX; for the econotag in this example CHECK_TIME is 8 rtimer ticks and CHECK_TIME_TX is 24 ticks giving a guard time of 104 ticks. That is the vertical distance between the light blue opposing arrow symbol and the dark blue box for the '''previous''' data point.
 
 Starting the strobes at this point should give about 8 strobes per ping. Let's enable the actual tx delay and see:
 
-[[files/raven_channel_check_phase_with_deferred_turnon.png]]
+[[files/Raven_channel_check_phase_with_deferred_turnon.png]]
 
 Voila! The bad news is that the minimum number of strobes is also 8 because of the forced early turnon even when the phase would have been correct. Obviously we want to tighten the guard time.
 
