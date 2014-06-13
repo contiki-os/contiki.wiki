@@ -18,6 +18,7 @@ You have two options:
 * Get master from the official repo, add contiki-sensinode as a second remote and get cc-ports from there.
 <pre>
 git clone git://github.com/contiki-os/contiki.git
+cd contiki
 git remote add contiki-sensinode git://github.com/g-oikonomou/contiki-sensinode.git
 git fetch contiki-sensinode
 git checkout cc-ports
