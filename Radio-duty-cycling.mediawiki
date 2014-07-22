@@ -144,24 +144,21 @@ The ContikiMAC radio duty cycling mechanism is illustrated in the
 figure to the right. The figure illustrates the timing constraints
 under which ContikiMAC operates. The timing requirements are:
 
-; $t_i$: : the interval between each packet transmission.
-; $t_r$: : the time required for a stable Received Signal
-Strength Indication (RSSI).
-; $t_c$: : the interval between each channel check.
-; $t_a$: : the time between receiving a packet and sending the
-acknowledgment packet.
-; $t_d$: : the time required for successfully detecting that an
-acknowledgment is being transmitted.
-; $t_s$: : the time for transmitting the shortest data packet.
+* <math>t_i</math>: the interval between each packet transmission.
+* <math>t_r</math>: the time required for a stable Received Signal Strength Indication (RSSI).
+* <math>t_c</math>: the interval between each channel check.
+* <math>t_a</math>: the time between receiving a packet and sending the acknowledgment packet.
+* <math>t_d</math>: the time required for successfully detecting that an acknowledgment is being transmitted.
+* <math>t_s</math>: the time for transmitting the shortest data packet.
 
 For ContikiMAC to work, the timing must satisfy the following
-constraints. First, $t_i$, the interval between each packet
-transmission, must be smaller than $t_c$, the channel check
+constraints. First, <math>t_i</math>, the interval between each packet
+transmission, must be smaller than <math>t_c</math>, the channel check
 interval. This is to ensure that either the first or the second
-channel check is able to see the packet transmission. If $t_c$ would
-be smaller than $t_i$, two channel checks would not be able to
-reliably detect a packet train. Conversely, $t_r + t_c + t_r$ must be
-smaller than the transmission time of the shortest packet, $t_s$.
+channel check is able to see the packet transmission. If <math>t_c</math> would
+be smaller than <math>t_i</math>, two channel checks would not be able to
+reliably detect a packet train. Conversely, <math>t_r + t_c + t_r</math> must be
+smaller than the transmission time of the shortest packet, <math>t_s</math>.
 
 When a packet transmission has been detected, ContikiMAC keeps the
 radio on to be able to receive the full packet. When a full packet has
@@ -172,33 +169,37 @@ layer does not provide this by itself, it is possible to implement
 this as a layer between the link layer and ContikiMAC.
 
 The time it takes for an acknowledgment packet to be transmitted,
-$t_a$, and the time it takes for an acknowledgment packet to be
-detected, $t_d$, establishes the lower bound for the check interval
-$t_c$.
+<math>t_a</math>, and the time it takes for an acknowledgment packet to be
+detected, <math>t_d</math>, establishes the lower bound for the check interval
+<math>t_c</math>.
 
 We now have all the timing constraints for ContikiMAC. They can be
 summarized as
 
+<math>
 t_a + t_d < t_i < t_c < t_c + 2 t_r < t_s.
+</math>
 
 For an IEEE 802.15.4 link layer, we can substitute some of the
-variables in the equiation above with constants. First, $t_a$ is
+variables in the equiation above with constants. First, <math>t_a</math> is
 defined by the IEEE 802.15.4 specification to be 12 symbols long. In
-802.15.4, one symbol is 4/250 milliseconds long, meaning that $t_a$ is
-$48/250 = 0.192$ milliseconds. Second, we can reliably detect the
+802.15.4, one symbol is 4/250 milliseconds long, meaning that <math>t_a</math> is
+<math>48/250 = 0.192</math> milliseconds. Second, we can reliably detect the
 reception of the acknowledgment after the 4-byte long preamble and the
 1-byte start of frame delimiter is transmitted, which takes 40/250
-miliseconds. Finally, $t_r$ is given by the CC2420 data sheet and is
+miliseconds. Finally, <math>t_r</math> is given by the CC2420 data sheet and is
 0.192 milliseconds.
 
 In conclusion, with the constants for IEEE 802.15.4 substituted,
 the equation above becomes
 
+<math>
 0.352 < t_i < t_c < t_c + 0.384 < t_s.
+</math>
 
-The remaining variables, $t_i$, $t_c$, and $t_s$ can now be
+The remaining variables, <math>t_i</math>, <math>t_c</math>, and <math>t_s</math> can now be
 chosen. Equation~\ref{eqn:part3:contikimac-802} gives a lower bound on
-$t_s > 0.736$ milliseconds, which sets a limit on the smallest packet
+<math>t_s > 0.736</math> milliseconds, which sets a limit on the smallest packet
 size we can handle. With a bitrate of 250 kilobits per second, this
 means that packets must be at least 23 bytes long, including preamble,
 start of frame delimiter, and length field, which leaves 16 bytes of
@@ -208,9 +209,9 @@ packet can be padded with null bytes to ensure this requirement.
 The current ContikiMAC implementation uses the following
 configuration:
 
-* $t_i = 0.4$ milliseconds,
-* $t_c = 0.5$ milliseconds, and
-* $t_s = 0.884$ milliseconds (28 - 6 data bytes).
+* <math>t_i = 0.4</math> milliseconds,
+* <math>t_c = 0.5</math> milliseconds, and
+* <math>t_s = 0.884</math> milliseconds (28 - 6 data bytes).
 
 === The Contiki X-MAC ===
 
