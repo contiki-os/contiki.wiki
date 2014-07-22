@@ -138,7 +138,7 @@ longer, knowing that more packets are about to arrive.
 
 === The ContikiMAC Radio Duty Cycling Mechanism ===
 
-[[files/contikimac.png]]
+[[files/Contikimac.png]]
 
 The ContikiMAC radio duty cycling mechanism is illustrated in the
 figure to the right. The figure illustrates the timing constraints
