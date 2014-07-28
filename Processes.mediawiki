@@ -1,5 +1,5 @@
 <!-- Process Management -->
-[[files/execution-contexts.png]]
+[[files/Execution-contexts.png]]
 
 Code in Contiki runs in either of two execution contexts: cooperative or preemptive. Cooperative code runs sequentially with respect to other cooperative code. Preemptive code temporarily stops the cooperative code. Contiki processes run in the cooperative context, whereas interrupts and real-time timers run in the preemptive context.
 
@@ -166,11 +166,11 @@ section.
 In Contiki, a process is run when it receives an event. There are two
 types of events: asynchronous events and synchronous events. 
 
-[[files/async-event.png]]
+[[files/Async-event.png]]
 
 When an asynchronous events is posted, the event is put on the kernel's event queue and delivered to the receiving process at some later time.
 
-[[files/sync-event.png]]
+[[files/Sync-event.png]]
 
 When a synchronous event is posted, the event is immediately delivered to the receiving process.
 
