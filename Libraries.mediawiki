@@ -44,7 +44,7 @@ items are structures that are defined by the module that uses the list
 library. The only requirement is that the first item is a pointer,
 which the list library uses to link the items together on the list.
 
-[[files/linked-list.png]]
+[[files/Linked-list.png]]
 
 A Contiki list consists of a list handle and a set of list items. Each item is a structure where the first element is a pointer. This pointer is used by the list library to link the list together.
 
@@ -163,7 +163,7 @@ is such a synchronization mechanism that lets the reader and writer
 operate independently of each other, without the risk of race
 conditions.
 
-[[files/ringbuf.png]]
+[[files/Ringbuf.png]]
 
 A ring buffer with four items, ''a, b, c'', and ''d''. The ''a'' item is the next to be removed from the buffer. The ''d'' item is the most recently inserted. The first and last pointers point to the two items, respectively.
 
