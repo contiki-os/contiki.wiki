@@ -4,7 +4,7 @@ The border router uses a fallback interface to forward 6LowPAN traffic to the ho
 
 For reference, [[A RPL network on the minimal net platform]] describes how to set up an internal border router using a loopback interface in Windows. It uses contiki/tools/tunslip6 to tee into two network interfaces. We only need one, so install it as described in [[Setting up Wireshark on a Loopback Interface]].
 
-[[files/networksetup.png|100px|thumb|left|Setting up loopback interfaces]]
+[[files/Networksetup.png|100px|thumb|left|Setting up loopback interfaces]]
 Turn off all protocols other than ip4 and ip6, give them different ip4 and ip6 addresses, and name the interfaces correspondingly. This will make it easier to keep track of which is which! But you can disable the ip4 protocol to keep the numerous ip4 discovery packets out of the wireshark captures.
 
 
@@ -25,7 +25,7 @@ ipconfig shows the loopback address:
    Link-local IPv6 Address . . . . . : fe80::4cff:fe4f:4f50%16
    Default Gateway . . . . . . . . . :
 
-[[files/stopping_PNRP_service.png|100px|thumb|left|Stopping Win7 PNRP service]]
+[[files/Stopping_PNRP_service.png|100px|thumb|left|Stopping Win7 PNRP service]]
 Launch wiresharks to monitor the traffic on the loopback. The Win7 homegroup service sends a lot of ipv6 packets; stopping the service will get rid of those (it will restart when you reboot). CTL-shift-escape to bring up the task manager, go to services tab and hit services button, and stop the Peer Name Resolution Protocol service. 
 
 
