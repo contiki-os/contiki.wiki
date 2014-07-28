@@ -7,7 +7,7 @@ RPL nodes and the RPL border router communicate on a "primary" loopback interfac
 Instead of using a loopback, a hardware interface can be used for the RPL traffic between border router and end nodes. In this case RPL devices attached to the hardware interface can also be accessed through the border router, for example Raven webservers connected via 6LowPAN to the Jackdaw usb stick acting as an RNDIS interface. We will use two loopbacks to start with!
 
 Install two loopbacks as described in [[Setting up Wireshark on a Loopback Interface]]. Win7 is assumed from here on; XP users must use netsh commands to accomplish the ipv6 setup.
-[[files/networksetup.png|100px|thumb|left|Setting up loopback interfaces]]
+[[files/Networksetup.png|100px|thumb|left|Setting up loopback interfaces]]
 Turn off all protocols other than ip4 and ip6, give them different ip4 and ip6 addresses, and name the interfaces correspondingly. This will make it easier to keep track of which is which! But you can disable the ip4 protocol to keep the numerous ip4 discovery packets out of the wireshark captures.
 
 
@@ -40,7 +40,7 @@ ipconfig shows the addresses that are assigned:
    Subnet Mask . . . . . . . . . . . : 255.255.0.0
    Default Gateway . . . . . . . . . :
 
-[[files/stopping_PNRP_service.png|100px|thumb|left|Stopping Win7 PNRP service]]
+[[files/Stopping_PNRP_service.png|100px|thumb|left|Stopping Win7 PNRP service]]
 You can turn off ipv4 now, and launch two wiresharks to monitor the traffic on each loopback. The Win7 homegroup service sends a lot of ipv6 packets; stopping the service will get rid of those (it will restart when you reboot). CTL-shift-escape to bring up the task manager, go to services tab and hit services button, and stop the Peer Name Resolution Protocol service. 
 
 
@@ -214,7 +214,7 @@ Then the end nodes can be reached for pings and webserver pages.
  Reply from bbbb::ff:fe00:10: time=3ms
  Reply from bbbb::ff:fe00:10: time=3ms
 
-[[files/web20.png]]
+[[files/Web20.png]]
 
 
 If fdfd::1 is removed from the loopback and assigned to the Jackdaw RNDIS interface then everything works as before except RPL traffic now goes out 6LoWPAN and Raven RPL webservers also become part of the network:
@@ -248,7 +248,7 @@ Multihop can also be implemented among the minimal-net nodes by selectively igno
 
 
 
-Wireshark captures will show all the traffic, the loopback acting as a sniffer that can receive all transmissions. The forwards are interpreted as duplicate packets, so it will be a mess unless you filter streams by mac address! Here is a .pcap  [[files/Rpl_intermediate_and_end_node_gets.pcap]] showing GETs to the intermediate :10 node and the end :20 node.
+Wireshark captures will show all the traffic, the loopback acting as a sniffer that can receive all transmissions. The forwards are interpreted as duplicate packets, so it will be a mess unless you filter streams by mac address! Here is a .pcap  [files://files/Rpl_intermediate_and_end_node_gets.pcap] showing GETs to the intermediate :10 node and the end :20 node.
 
 
 
