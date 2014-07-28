@@ -124,4 +124,4 @@ The AVR Debugger visualizer has a "Source" button that will spawn an avr-objdump
 
 Step over, step into, and breakpoints are implemented from either c or assembly source. Registers contents are shown when stepping through assembly. Currently RAM variables can only be examined using the separate Mote Plugin -> Variable Watch panel. Enabling the live update gives a good feel for the contiki program flow.
 <br style="clear:both"/>
-[[files/cooja-avrora-stepping2.png]]
+[[files/Cooja-avrora-stepping2.png]]
