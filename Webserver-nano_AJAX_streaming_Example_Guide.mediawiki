@@ -58,11 +58,11 @@ on linux,
  todo
 Now point the browser to http://[aaaa::206:98ff:fe00:232]
 
-[[files/webserver-nano-front-page.png]]
+[[files/Webserver-nano-front-page.png]]
 
 and click on the ajax link
 
-[[files/webser-nano-ajax-page.png]]
+[[files/Webser-nano-ajax-page.png]]
 
 Edit the ajax cgi source and javascript until satisfied with the result, then build for a physical mote:
 
