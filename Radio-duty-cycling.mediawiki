@@ -142,14 +142,8 @@ longer, knowing that more packets are about to arrive.
 
 The ContikiMAC radio duty cycling mechanism is illustrated in the
 figure to the right. The figure illustrates the timing constraints
-under which ContikiMAC operates. The timing requirements are:
+under which ContikiMAC operates.
 
-* <math>t_i</math>: the interval between each packet transmission.
-* <math>t_r</math>: the time required for a stable Received Signal Strength Indication (RSSI).
-* <math>t_c</math>: the interval between each channel check.
-* <math>t_a</math>: the time between receiving a packet and sending the acknowledgment packet.
-* <math>t_d</math>: the time required for successfully detecting that an acknowledgment is being transmitted.
-* <math>t_s</math>: the time for transmitting the shortest data packet.
 
 For ContikiMAC to work, the timing must satisfy the following
 constraints. First, <math>t_i</math>, the interval between each packet
@@ -212,6 +206,36 @@ configuration:
 * <math>t_i = 0.4</math> milliseconds,
 * <math>t_c = 0.5</math> milliseconds, and
 * <math>t_s = 0.884</math> milliseconds (28 - 6 data bytes).
+
+{| border="1" cellpadding="20" cellspacing="0"
+!Variable
+!Meaning
+!Value
+|-
+|<math>t_i</math>
+|the interval between each packet transmission
+|0.4 ms (Implementation dependant)
+|-
+|<math>t_r</math>
+|the time required for a stable Received Signal Strength Indication (RSSI)
+|0.192 ms (CC2420 dependant)
+|-
+|<math>t_c</math>
+|the interval between each channel check 
+|0.5 ms (Implementation dependant)
+|-
+|<math>t_a</math>
+|the time between receiving a packet and sending the acknowledgment packet 
+|0.192 ms
+|-
+|<math>t_d</math>
+|the time required for successfully detecting that an acknowledgment is being transmitted 
+|0.16 ms
+|-
+|<math>t_s</math>
+|the time for transmitting the shortest data packet 
+|0.884 ms (Implementation dependant)
+|}
 
 === The Contiki X-MAC ===
 
