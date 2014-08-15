@@ -92,10 +92,7 @@ obj_cc2530dk/border-router.app.rel
 ** Edit <code>device/lib/Makefile.in</code>. Find this line:<br /><code>TARGETS        += models small-mcs51-stack-auto</code><br />Replace it with this<br /><code>TARGETS        += models model-mcs51-stack-auto</code>
 * Run this:
 <pre>
-./configure --disable-gbz80-port --disable-z80-port --disable-ds390-port \
-  --disable-ds400-port --disable-pic14-port --disable-pic16-port \
-  --disable-hc08-port --disable-r2k-port --disable-z180-port \
-  --disable-sdcdb --disable-ucsim
+./configure --disable-gbz80-port --disable-z80-port --disable-ds390-port --disable-ds400-port --disable-pic14-port --disable-pic16-port --disable-hc08-port --disable-r2k-port --disable-z180-port --disable-sdcdb --disable-ucsim
 </pre>
 ** If you don't have root access you will probably want to change the installation directory. You can do that with the <code>--prefix=dir</code> option of the <code>./configure</code> stage.
 ** If you get any errors about missing packages, fix them.
