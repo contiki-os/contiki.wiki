@@ -143,6 +143,7 @@ Cooja plugins
 * [Kleenet COOJA project](http://contikiprojects.svn.sourceforge.net/viewvc/contikiprojects/sics.se/coojakleenet/): Integrate Kleenet into Cooja.
 * [RealSim](https://github.com/cmorty/realsim) tries to map a real network to Cooja. Can be used to configure DGRM over time, too.
 * [Headless Radio Logger](https://github.com/cetic/cooja-radiologger-headless): Generate PCAP files in headless mode.
+* [GISOO](https://code.google.com/p/kth-gisoo/): A virtual testbed for wireless cyber-physical systems and sensor and actuator networks, combining Cooja and Simulink
 
 Cooja enhancements
 ------------------
