@@ -126,7 +126,7 @@ Contiki enhancements
 --------------------
 * [Collection of Cooja and Contiki patches](http://i4git.informatik.uni-erlangen.de/contiki.git/shortlog/refs/heads/patches)
 * [Contiki BBS](http://contikiprojects.svn.sourceforge.net/viewvc/contikiprojects/ufud.org/contiki-bbs/): A simple telnet BBS server for the Commodore 64 homecomputer based on Contiki.
-* [Minilink](http://sourceforge.net/p/contikiprojects/code/HEAD/tree/uni-erlangen.de/Minilink/): An improved linker for Contiki (for MSP430-based Nodes only).
+* [Minilink](https://github.com/cmorty/contiki-minilink): An improved linker for Contiki (for MSP430-based Nodes only).
 * [Migmem](http://sourceforge.net/p/contikiprojects/code/HEAD/tree/uni-erlangen.de/Minilink/): A library to serialize applications and migrate their memory. Bases on the Minilink linker.
 * [Rudolph1 ported to unicast on top of Mesh](http://sourceforge.net/p/contikiprojects/code/HEAD/tree/uni-erlangen.de/rudolph1mh/)
 * [[6LP-GW]] Implementation of a 6LoWPAN Neighbor Discovery Proxy gateway.
