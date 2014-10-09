@@ -12,11 +12,11 @@ When submitted, the Pull Request will automatically notify members of the Contik
 
 The current members of the merge team are (in an order :) ): 
 
-* Adam Dunkels
-* Fredrik Österlind
-* Nicolas Tsiftes
+* Adam Dunkels [@adamdunkels](https://github.com/adamdunkels)
+* Fredrik Österlind [@fros4943](https://github.com/fros4943)
+* Nicolas Tsiftes [@nvt](https://github.com/nvt)
 * Oliver Schmidt
-* George Oikonomou
+* George Oikonomou [@g-oikonomou](https://github.com/g-oikonomou)
 * Mariano Alvira
 * Robert Quattlebaum
 
