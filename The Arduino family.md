@@ -1,6 +1,10 @@
 # Arduino Uno with Openlabs board
 (This is very much work in progress, hopefully it will work in the end)
 
+* Arduino Uno with Atmega328P-PU. 
+* Openlabs Radio board with AT86RF233.
+
+
 Arduino Uno with Openlabs "[Raspberry Pi 802.15.4 radio](http://openlabs.co/OSHW/Raspberry-Pi-802.15.4-radio)" over SPI.
 >This is an addon module for the Raspberry Pi. Intended for use with the lowpan userspace tools and the wpan-next Linux kernel, it adds support for 6LoWPAN over 802.15.4 (2.4GHz) to the Raspberry Pi.
 
