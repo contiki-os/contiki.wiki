@@ -1,7 +1,7 @@
 ===
 Contiki AVR platforms with IEEE 802.15.4 radio
 ==========================================
-* [Arduino](avr-arduino)
+* [Arduino family](the-arduino-family)
 * [Iris](avr-iris) - MEMSIC, atmega1281 + at86rf230
 * [Jackdaw](avr-at90usb1287) - Atmel RZRAVEN kit USB stick, at90usb1287 + at86rf230
 * [MicaZ](avr-micaz) - Crossbow technology, atmega128 + CC2420
