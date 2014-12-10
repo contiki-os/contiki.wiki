@@ -43,7 +43,7 @@ used internally by the kernel and is never directly accessed by
 processes.
 
 ''The internal structure of the process control block. None of the fields in the process control block should be directly accessed by user code:''
-```
+```c
  struct process {
    struct process *next;
    const char *name;
@@ -80,7 +80,7 @@ users. The definition of the process control block corresponding to
 the Hello World example is shown below.
 
 ''An example process control block:''
-```
+```c
  PROCESS(hello_world_process, "Hello world process");
 ```
 
@@ -90,7 +90,7 @@ is a single protothread that is invoked from the process scheduler. An
 example process thread is shown below.
 
 ''An example process thread:''
-```
+```c
  PROCESS_THREAD(hello_world_process, ev, data)
  {
    PROCESS_BEGIN();
@@ -120,7 +120,7 @@ with two special macros, <tt>PT_BEGIN()</tt> and <tt>PT_END()</tt>. Between thes
 macros, a set of protothread functions can be used.
 
 ''C preprocessor implementation of the main protothread operations:''
-```
+```c
  struct pt { lc_t lc };
  #define PT_WAITING 0
  #define PT_EXITED  1
@@ -136,7 +136,7 @@ macros, a set of protothread functions can be used.
 ```
 
 ''Local continuations implemented with the C switch statement:''
-```
+```c
  typedef unsigned short lc_t;
  #define LC_INIT(c)   c = 0
  #define LC_RESUME(c) switch(c) { case 0:
@@ -242,7 +242,7 @@ be used for a range of different purposes. The definition for these
 event identifiers are shown below.
 
 ''Event identifiers reserved by the Contiki kernel:''
-```
+```c
  #define PROCESS_EVENT_NONE            128
  #define PROCESS_EVENT_INIT            129
  #define PROCESS_EVENT_POLL            130
@@ -385,7 +385,7 @@ example of a "Hello, world"-style program, but this example is a
 little more elaborate. 
 
 ''An example process that receives events and prints out their number:''
-```
+```c
  #include "contiki.h"
  
  PROCESS(example_process, "Example process");
@@ -466,7 +466,7 @@ continue to run either until the system is switched off, or until
 another process kills it via <tt>process_exit()</tt>.
 
 ''A function that starts a process and sends it events:''
-```
+```c
  static char msg[] = "Data";
  
  static void
