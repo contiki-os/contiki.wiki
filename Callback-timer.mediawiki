@@ -18,7 +18,7 @@ In the example below, no argument was needed, so NULL was passed to the callback
 
 == Simple ctimer Demo ==
 
-<pre>
+```c
 #include "contiki.h"
 #include <stdio.h> 
 #include "sys/ctimer.h"
@@ -44,5 +44,5 @@ PROCESS_THREAD(callback_example, ev, data)
     ctimer_set(&c, MY_TIMEOUT, my_timer_callback, (void *)NULL);
 
     PROCESS_END();
-}</pre>
-
+}
+```
