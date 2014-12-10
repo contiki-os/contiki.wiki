@@ -69,12 +69,15 @@ The function <tt>clock_init()</tt> is called by the system during the
 boot-up procedure to initialize the clock module.
 
 ''The Clock Module API:''
-; clock_time_t clock_time() : Get the system time. 
-; unsigned long clock_seconds() : Get the system time in seconds. 
-; void clock_delay(unsigned int delay) : Delay the CPU. 
-; void clock_wait(int delay) : Delay the CPU for a number of clock ticks. 
-; void clock_init(void) : Initialize the clock module. 
-; CLOCK_SECOND : The number of ticks per second. 
+
+```c
+clock_time_t clock_time(); // Get the system time. 
+unsigned long clock_seconds(); // Get the system time in seconds. 
+void clock_delay(unsigned int delay); // Delay the CPU. 
+void clock_wait(int delay); // Delay the CPU for a number of clock ticks. 
+void clock_init(void); // Initialize the clock module. 
+CLOCK_SECOND; // The number of ticks per second. 
+```
 
 === Porting the Clock Module ===
 
@@ -119,14 +122,19 @@ interrupt.
 
 
 ''The Timer Library API:''
-; void timer_set(struct timer *t, clock_time_t interval) : Start the timer.
-; void timer_reset(struct timer *t) : Restart the timer from the previous expiration time.
-; void timer_restart(struct timer *t) : Restart the timer from current time. 
-; int timer_expired(struct timer *t) : Check if the timer has expired. 
-; clock_time_t timer_remaining(struct timer *t) : Get the time until the timer expires.
+
+```c
+void timer_set(struct timer *t, clock_time_t interval); // Start the timer.
+void timer_reset(struct timer *t); // Restart the timer from the previous expiration time.
+void timer_restart(struct timer *t); // Restart the timer from current time. 
+int timer_expired(struct timer *t); // Check if the timer has expired. 
+clock_time_t timer_remaining(struct timer *t); // Get the time until the timer expires.
+```
 
 ''An example showing how a timer can be used to detect timeouts:''
- #include ``sys/timer.h''
+
+```c
+ #include "sys/timer.h"
  
  static struct timer rxtimer;
  
@@ -144,6 +152,7 @@ interrupt.
    timer_restart(&rxtimer);
    /* ... */
  }
+```
 
 == The Stimer Library ==
 
@@ -160,11 +169,14 @@ instead of clock ticks.
 The stimer library can safely be used from interrupts.
 
 ''The stimer Library API:''
-; void stimer_set(struct stimer *t, unsigned long interval) : Start the timer.
-; void stimer_reset(struct stimer *t) : Restart the stimer from the previous expiration time.
-; void stimer_restart(struct stimer *t) : Restart the stimer from current time. 
-; int stimer_expired(struct stimer *t) : Check if the stimer has expired. 
-; unsigned long stimer_remaining(struct stimer *t) : Get the time until the timer expires.
+
+```c
+void stimer_set(struct stimer *t, unsigned long interval); // Start the timer.
+void stimer_reset(struct stimer *t); // Restart the stimer from the previous expiration time.
+void stimer_restart(struct stimer *t); // Restart the stimer from current time. 
+int stimer_expired(struct stimer *t); // Check if the stimer has expired. 
+unsigned long stimer_remaining(struct stimer *t); // Get the time until the timer expires.
+```
 
 == The Etimer Library ==
 
@@ -207,17 +219,22 @@ once per second.
 '''The etimer library cannot safely be used from interrupts.'''
 
 ''The Etimer Library API:''
-; void etimer_set(struct etimer *t, clock_time_t interval) : Start the timer.
-; void etimer_reset(struct etimer *t) : Restart the timer from the previous expiration time.
-; void etimer_restart(struct etimer *t) : Restart the timer from current time. 
-; void etimer_stop(struct etimer *t) : Stop the timer. 
-; int etimer_expired(struct etimer *t) : Check if the timer has expired. 
-; int etimer_pending() : Check if there are any non-expired event timers.
-; clock_time_t etimer_next_expiration_time() : Get the next event timer expiration time.
-; void etimer_request_poll() : Inform the etimer library that the system clock has changed.
+
+```c
+void etimer_set(struct etimer *t, clock_time_t interval); // Start the timer.
+void etimer_reset(struct etimer *t); // Restart the timer from the previous expiration time.
+void etimer_restart(struct etimer *t); // Restart the timer from current time. 
+void etimer_stop(struct etimer *t); // Stop the timer. 
+int etimer_expired(struct etimer *t); // Check if the timer has expired. 
+int etimer_pending(); // Check if there are any non-expired event timers.
+clock_time_t etimer_next_expiration_time(); // Get the next event timer expiration time.
+void etimer_request_poll(); // Inform the etimer library that the system clock has changed.
+```
 
 ''Setup an event timer to let a process execute once per second.''
- #include ``sys/etimer.h''
+
+```c
+ #include "sys/etimer.h"
  
  PROCESS_THREAD(example_process, ev, data)
  {
@@ -235,7 +252,7 @@ once per second.
    }
    PROCESS_END();
  }
-
+```
 
 === Porting the Etimer Library ===
 
@@ -284,14 +301,19 @@ callback timers are scheduled.
 The ctimer library can not safely be used from interrupts.
 
 ''The Ctimer Library API:''
-; void ctimer_set(struct ctimer *c, clock_time_t t, void(*f)(void *), void *ptr) : Start the timer.
-; void ctimer_reset(struct ctimer *t) : Restart the timer from the previous expiration time.
-; void ctimer_restart(struct ctimer *t) : Restart the timer from current time. 
-; void ctimer_stop(struct ctimer *t) : Stop the timer. 
-; int ctimer_expired(struct ctimer *t) : Check if the timer has expired. 
 
-''Setup a ctimer to call a function once per second:''   
- #include ``sys/ctimer.h''
+```c
+void ctimer_set(struct ctimer *c, clock_time_t t, void(*f)(void *), void *ptr); // Start the timer.
+void ctimer_reset(struct ctimer *t); // Restart the timer from the previous expiration time.
+void ctimer_restart(struct ctimer *t); // Restart the timer from current time. 
+void ctimer_stop(struct ctimer *t); // Stop the timer. 
+int ctimer_expired(struct ctimer *t); // Check if the timer has expired. 
+```
+
+''Setup a ctimer to call a function once per second:''
+
+```c
+ #include "sys/ctimer.h"
  static struct ctimer timer;
  
  static void
@@ -306,6 +328,7 @@ The ctimer library can not safely be used from interrupts.
  {
    ctimer_set(&timer, CLOCK_SECOND, callback, NULL);
  }
+```
 
 === Porting the Ctimer Library ===
 The ctimer library is implemented using the etimer library and no
@@ -358,11 +381,14 @@ and the data type <tt>rtimer_clock_t</tt> that is used for rtimer
 times. These are declared in the file <tt>rtimer-arch.h</tt>.
 
 ''Platform dependent functions for the rtimer library:''
-; RTIMER_CLOCK_LT(a,b) : This should give TRUE if 'a' is less than 'b', otherwise false.
-; RTIMER_ARCH_SECOND : The number of ticks per second. 
-; void rtimer_arch_init(void) : Initialize the rtimer architecture code. 
-; rtimer_clock_t rtimer_arch_now() : Get the current time. 
-; int rtimer_arch_schedule(rtimer_clock_t wakeup_time):  Schedule a call to <tt>rtimer_run_next()</tt>.
+
+```c
+RTIMER_CLOCK_LT(a, b); // This should give TRUE if 'a' is less than 'b', otherwise false.
+RTIMER_ARCH_SECOND; // The number of ticks per second. 
+void rtimer_arch_init(void); // Initialize the rtimer architecture code. 
+rtimer_clock_t rtimer_arch_now(); // Get the current time. 
+int rtimer_arch_schedule(rtimer_clock_t wakeup_time); //  Schedule a call to <tt>rtimer_run_next()</tt>.
+```
 
 == Conclusions ==
 
