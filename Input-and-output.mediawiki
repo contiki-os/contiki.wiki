@@ -10,8 +10,11 @@ implement this API as a stub if no LEDs are available.
 == Serial Communication ==
 
 ''The serial I/O API''
-; int printf(const char *format, ...) : Print a string according to a format. 
-; int putchar(int c) : Print a single character. 
+
+```c
+int printf(const char *format, ...); // Print a string according to a format. 
+int putchar(int c); // Print a single character. 
+```
 
 === Printing ===
 
@@ -72,7 +75,9 @@ low-power mode.
 We show how to receive serial lines below.
 
 ''Serial line events are broadcasted to all processes when the underlying device driver has received a line break. The event data contains a string with the line of data.''
- 
+
+```c
+
  #include "contiki.h"
  #include "dev/serial-line.h"
  #include <stdio.h>
@@ -92,6 +97,7 @@ We show how to receive serial lines below.
    }
    PROCESS_END();
  }
+```
 
 == LEDs ==
 
@@ -102,12 +108,15 @@ The platform startup code initializes the LEDs library by calling
 thereafter be used by either the system or applications.
 
 ''The LEDs API''
-; void leds_init(void) : Initialize the LEDs driver. 
-; unsigned char leds_get(void) : Get the status of a LED. 
-; void leds_on(unsigned char ledv) : Turn on a set of LEDs. 
-; void leds_off(unsigned char ledv) : Turn off a set of LEDs. 
-; void leds_toggle(unsigned char ledv) : Toggle a set of LEDs. 
-; void leds_invert(unsigned char ledv) : Toggle a set of LEDs. 
+
+```c
+void leds_init(void); // Initialize the LEDs driver. 
+unsigned char leds_get(void); // Get the status of a LED. 
+void leds_on(unsigned char ledv); // Turn on a set of LEDs. 
+void leds_off(unsigned char ledv); // Turn off a set of LEDs. 
+void leds_toggle(unsigned char ledv); // Toggle a set of LEDs. 
+void leds_invert(unsigned char ledv); // Toggle a set of LEDs. 
+```
 
 The set of LEDs that are on can be retrieved by calling <tt>leds_get()</tt>. 
 This function returns a LEDs vector of type <tt>unsigned char</tt>, in which 
@@ -118,10 +127,13 @@ superset of the defined colors, the LEDs vector must include a portion
 which is platform-defined.
 
 ''LED identifiers for use in LED vectors.''
+
+```c
  #define LEDS_GREEN                    1
  #define LEDS_YELLOW                   2
  #define LEDS_RED                      4
  #define LEDS_ALL                      7
+```
 
 <tt>leds_on()</tt> takes a LEDs vector argument, <tt>ledv</tt>, and switches on 
 the LEDs set in the vector. The <tt>leds_off()</tt> function switches off the 
