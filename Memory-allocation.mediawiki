@@ -12,11 +12,14 @@ Memory blocks are allocated as an array of objects of constant
 size and are placed in static memory.
 
 ''The memb API''
-; MEMB(name, structure, num) : Declare a memory block. 
-; void memb_init(struct memb *m) : Initialize a memory block. 
-; void *memb_alloc(struct memb *m) : Allocate a memory block. 
-; int memb_free(struct memb *m, void *ptr) : Free a memory block. 
-; int memb_inmemb(struct memb *m, void *ptr) : Check if an address is in a memory block. 
+
+```c
+MEMB(name, structure, num); // Declare a memory block. 
+void memb_init(struct memb *m); // Initialize a memory block. 
+void *memb_alloc(struct memb *m); // Allocate a memory block. 
+int memb_free(struct memb *m, void *ptr); // Free a memory block. 
+int memb_inmemb(struct memb *m, void *ptr); // Check if an address is in a memory block. 
+```
 
 The <tt>MEMB()</tt> macro declares a memory block, which has the type 
 <tt>struct memb</tt>. The definition of this data type is shown
@@ -56,15 +59,19 @@ within the data area of a memory block. <tt>memb_inmemb()</tt> returns 1 if
 unknown memory.
 
 ''The memb memory block structure.''
+
+```c
  struct memb {
    unsigned short size;
    unsigned short num;
    char *count;
    void *mem;
  };
-
+```
 
 ''The <tt>open_connection()</tt> function allocates a new <tt>struct connection</tt> variable for each new connection identified by <tt>socket</tt>. When a connection is closed, we free the memory block for the <tt>struct connection</tt> variable. ''
+
+```c
  #include "contiki.h"
  #include "lib/memb.h"
  
@@ -91,8 +98,7 @@ unknown memory.
  {
    memb_free(&connections, conn);
  }
-
-
+```
 
 == The mmem Managed Memory Allocator ==
 
@@ -112,12 +118,13 @@ library. <tt>size</tt> denotes the amount of bytes that the memory
 block can store.
 
 ''The managed memory structure:''
+```c
  struct mmem {
    struct mmem *next;
    unsigned int size;
    void *ptr;
  };
-
+```
 
 === Programming Interface ===
 
@@ -152,13 +159,17 @@ The <tt>struct mmem</tt> object of each moved block gets it <tt>MMEM_PTR()</tt>
 pointer updated to reflect the new position of the memory block.
 
 ''The mmem API''
-; MMEM_PTR(m) : Provide a pointer to managed memory. 
-; int mmem_alloc(struct mmem *m, unsigned int size) : Allocated managed memory. 
-; void mmem_free(struct mmem *) : Free managed memory. 
-; void mmem_init(void) : Initialize the managed memory library. 
 
+```c
+MMEM_PTR(m); // Provide a pointer to managed memory. 
+int mmem_alloc(struct mmem *m, unsigned int size); // Allocated managed memory. 
+void mmem_free(struct mmem *); // Free managed memory. 
+void mmem_init(void); // Initialize the managed memory library. 
+```
 
 ''<tt>test_mmem()</tt> allocates a managed memory object, copies a data structure into it, and retrieves the value of an element in the structure. The managed memory is deallocated when we have finished using it.''
+
+```c
  #include "contiki.h"
  #include "lib/mmem.h"
  
@@ -182,6 +193,7 @@ pointer updated to reflect the new position of the memory block.
      mmem_free(&mmem);
    }
  }
+```
 
 The example above shows a basic example of how the 
 managed memory library can be used. On line 4, we allocate a variable, 
@@ -221,10 +233,13 @@ and deallocation patterns on objects of varying sizes may be problematic
 in some malloc implementations.
 
 ''The Malloc API''
-; void *malloc(size_t size) : Allocate uninitialized memory. 
-; void *calloc(size_t number, size_t size) : Allocate zero-initialized memory. 
-; void *realloc(void *ptr, size_t size) : Change the size of an allocated object. 
-; void free(void *ptr) : Free memory. 
+
+```c
+void *malloc(size_t size); // Allocate uninitialized memory. 
+void *calloc(size_t number, size_t size); // Allocate zero-initialized memory. 
+void *realloc(void *ptr, size_t size); // Change the size of an allocated object. 
+void free(void *ptr); // Free memory. 
+```
 
 All functions listed 
 in this section are declared in the standard C header <tt>stdlib.h()</tt>. 
