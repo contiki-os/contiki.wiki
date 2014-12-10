@@ -21,24 +21,17 @@ the POSIX file API. The API is intentionally simple to keep the
 implementation size small, but the functionality covers the most common 
 uses of a file system. Below are the available functions, which are declared in <tt>cfs/cfs.h</tt>.
 
-; <code>int cfs_open(const char *name, int flags)</code> 
-: Open a file.
-; <code>void cfs_close(int fd)</code> 
-: Close an open file.
-; <code>int cfs_read(int fd, void *buf, unsigned int len)</code> 
-: Read data from an open file.
-; <code>int cfs_write(int fd, const void *buf, unsigned int len)</code> 
-: Write data to an open file.
-; <code>cfs_offset_t cfs_seek(int fd, cfs_offset_t offset, int whence)</code> 
-: Move to a position in an open file.
-; <code>int cfs_remove(const char *name)</code> 
-: Remove a file.
-; <code>int cfs_opendir(struct cfs_dir *dirp, const char *name)</code> 
-: Open a directory.
-; <code>int cfs_readdir(struct cfs_dir *dirp, struct cfs_dirent *dirent)</code> 
-: Read a directory entry.
-; <code>void cfs_closedir(struct cfs_dir *dirp)</code> 
-: Close an open directory.
+```c
+int cfs_open(const char *name, int flags); // Open a file.
+void cfs_close(int fd); // Close an open file.
+int cfs_read(int fd, void *buf, unsigned int len); // Read data from an open file.
+int cfs_write(int fd, const void *buf, unsigned int len); // Write data to an open file.
+cfs_offset_t cfs_seek(int fd, cfs_offset_t offset, int whence); // Move to a position in an open file.
+int cfs_remove(const char *name); // Remove a file.
+int cfs_opendir(struct cfs_dir *dirp, const char *name); // Open a directory.
+int cfs_readdir(struct cfs_dir *dirp, struct cfs_dirent *dirent); // Read a directory entry.
+void cfs_closedir(struct cfs_dir *dirp); // Close an open directory.
+```
 
 === Opening and Closing Files ===
 
@@ -111,6 +104,8 @@ how CFS can be used to write some data to a file and read the
 written data after moving the file position to the start.
 
 ''Write a message to a file, seek to the beginning, and then read back the message. Error checking is omitted for brevity.''
+
+```c
  int fd;
  char buf[] = "Hello, World!";
  
@@ -122,6 +117,7 @@ written data after moving the file position to the start.
    printf("Read message: %s\n", buf);
    cfs_close(fd);
  }
+```
 
 === Listing Directory Contents ===
 
@@ -145,10 +141,12 @@ caller. <tt>dirent</tt> is of type <tt>struct cfs_dirent</tt>, which is
 defined below.
 
 ''The directory entry structure contains the filename and the size of the file.''
+```c
  struct cfs_dirent {
    char name[32];
    cfs_offset_t size;
  };
+```
 
 If a directory entry can be retrieved by <tt>cfs_readdir()</tt>, it 
 writes the directory entry into the space pointed to by <tt>dirent</tt> 
@@ -157,6 +155,8 @@ and returns 0. If no more entries were found, <tt>cfs_readdir()</tt> returns
 contents can be printed to standard output.
 
 ''Print the name and the size of each file in the root directory.'' 
+
+```c
  struct cfs_dir dir;
  struct cfs_dirent dirent;
  
@@ -167,7 +167,7 @@ contents can be printed to standard output.
    }
    cfs_closedir(&dir);
  }
-
+```
 
 == Coffee ==
 
