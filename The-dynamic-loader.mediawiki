@@ -47,6 +47,7 @@ failure, <tt>elfloader_load()</tt> returns one of the other codes
 shown below. These return values have the following meaning.
 
 ''The possible return values from <tt>elfloader_load()</tt>.'' 
+```c
  #define ELFLOADER_OK                  0
  #define ELFLOADER_BAD_ELF_HEADER      2
  #define ELFLOADER_NO_SYMTAB           3
@@ -55,6 +56,7 @@ shown below. These return values have the following meaning.
  #define ELFLOADER_SYMBOL_NOT_FOUND    5
  #define ELFLOADER_SEGMENT_NOT_FOUND   6
  #define ELFLOADER_NO_STARTPOINT       7
+```
 
 ; ELFLOADER_OK : The loading succeeded.
 ; ELFLOADER_BAD_ELF_HEADER : The file lacks a valid ELF header. 
@@ -120,11 +122,13 @@ structure, <tt>r_offset</tt> indicates the location to be relocated,
 ; elfloader_arch_allocate_relocate(int fd, unsigned sectionoffset, char *sectionaddress, struct elf32_rela *rela, char *addr) : Relocate addresses in ROM. 
 
 ''The 32-bit ELF relocation structure.''
+```c
  struct elf32_rela {
    elf32_addr	r_offset;
    elf32_word	r_info;
    elf32_sword	r_addend;
  };
+```
 
 == Native Dynamic Linker ==
 
