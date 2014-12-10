@@ -10,12 +10,14 @@ part of the multithreading library, which is declared in
 Each thread is represented by an object of type <tt>struct mt_thread</tt>, 
 which is defined as follows.
 
+```c
  struct mt_thread {
    int state;
    process_event_t *evptr;
    process_data_t *dataptr;
    struct mtarch_thread thread;
  };
+```
 
 [[files/mt-statechart.png]]
 
@@ -93,6 +95,8 @@ preempted. The example below shows how to set up a
 process that in turn creates a thread.
 
 ''Setup a thread from a Contiki process and execute it. We release control to the Contiki event scheduler by yielding from the thread, and then calling PROCESS_PAUSE in the process.'' 
+
+```c
  void
  thread_entry(void *data)
  {
@@ -121,6 +125,7 @@ process that in turn creates a thread.
    }
    PROCESS_END();
  }
+```
 
 == Architecture Support ==
 
