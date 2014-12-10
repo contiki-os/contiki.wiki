@@ -41,17 +41,23 @@ The project-conf.h file may override a number of Contiki configuration options. 
 ==Step 3a: Specify a new RDC channel check rate==
 We first change the RDC channel check rate. This is done by adding a #define to the project-conf.h file that specifies the channel check rate, in Hz:
 
- #define NETSTACK_CONF_RDC_CHANNEL_CHECK_RATE 16
+```c
+#define NETSTACK_CONF_RDC_CHANNEL_CHECK_RATE 16
+```
 
 ==Step 3b: Specify a new RDC driver==
 To specify what RDC driver Contiki should use, add another #define to the project-conf.h file:
 
- #define NETSTACK_CONF_RDC nullrdc_driver
+```c
+#define NETSTACK_CONF_RDC nullrdc_driver
+```
 
 ==Step 3c: Specify a new MAC driver==
 To specify what MAC driver Contiki should use, add another #define to the project-conf.h file:
 
- #define NETSTACK_CONF_MAC nullmac_driver
+```c
+#define NETSTACK_CONF_MAC nullmac_driver
+```
 
 ==Step 4: Recompile==
 After having specified the project-conf.h file in the Makefile, it is necessary to clean up existing dependencies with the make clean command:
