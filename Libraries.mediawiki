@@ -94,17 +94,19 @@ the list. Instead, the <tt>list_length()</tt> function computes the length
 of the list by walking through the list, counting each element.
 
 ''The Contiki list API:''
-; void list_init(list_t list) : Initialize a list.
-; void *list_head(list_t list) : Get a pointer to the first item of a list.
-; void *list_tail(list_t list) : Get the tail of a list. 
-; void *list_item_next(void *item) : Get the next item of a list. 
-; int list_length(list_t list) : Get the length of a list. 
-; void list_push(list_t list, void *item) : Add an item to the start of the list.
-; void list_add(list_t list, void *item) : Add an item at the end of a list.
-; void list_insert(list_t list, void *previtem, void *newitem) : Insert an item after a specified item on the list. 
-; void *list_pop(list_t list) : Remove the first object on a list. 
-; void *list_chop(list_t list) : Remove the last object on the list. 
-; void list_remove(list_t list, void *item) : Remove a specific element from a list.
+```c
+void list_init(list_t list); // Initialize a list.
+void *list_head(list_t list); // Get a pointer to the first item of a list.
+void *list_tail(list_t list); // Get the tail of a list. 
+void *list_item_next(void *item); // Get the next item of a list. 
+int list_length(list_t list); // Get the length of a list. 
+void list_push(list_t list, void *item); // Add an item to the start of the list.
+void list_add(list_t list, void *item); // Add an item at the end of a list.
+void list_insert(list_t list, void *previtem, void *newitem); // Insert an item after a specified item on the list. 
+void *list_pop(list_t list); // Remove the first object on a list. 
+void *list_chop(list_t list); // Remove the last object on the list. 
+void list_remove(list_t list, void *item); // Remove a specific element from a list.
+```
 
 === Insertion ===
 Insertion to a list is done with any of three functions,
