@@ -48,12 +48,12 @@ MAC layer and moved it into its own layer, called the RDC layer.
 
 Low-power listening is a duty cycling technique where the receivers
 periodically turn on their radios to poll the radio medium for
-activity. If there is activity, the radio is kept on for a longer
+activity. If there is activity, the radio is kept on for a longer time
 in case a packet would be sent to the node.
 
 Before sending a packet, the sender sends a number of strobe packets
 with the intent to let the receiver know that a neighbor wants to send
-a packet. Because all neighbors is periodically sampling the radio
+a packet. Because all neighbors are periodically sampling the radio
 medium, they will see the strobe packets and keep their radios on in
 anticipation of the data packet. The strobe period is defined to be
 as long as the sleep period of the neighbors so that the neighbors
@@ -141,7 +141,7 @@ longer, knowing that more packets are about to arrive.
 [[files/Contikimac.png]]
 
 The ContikiMAC radio duty cycling mechanism is illustrated in the
-figure to the right. The figure illustrates the timing constraints
+figure above. The figure illustrates the timing constraints
 under which ContikiMAC operates.
 
 
