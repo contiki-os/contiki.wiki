@@ -2,11 +2,13 @@ abc: Anonymous, Best-effort, Single-hop Broadcast
 
 collection:
 
-DAO: 
+DAG: Directed Acyclic Graphs
+
+DAO: Destination Advertisement Object
 
 deluge:
 
-DIO: 
+DIO: DAG Information Object
 
 ibc: Identified, Best-effort, Single-hop Broadcast
 
