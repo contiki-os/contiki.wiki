@@ -109,6 +109,24 @@ allocation service similar to malloc. Its main distinction, however,
 is that it uses a level of indirection to enable automatic
 deframentation of the managed memory area.
 
+It must be noted that the memory allocated with mmem_alloc() is 1-byte aligned.
+This is different from what malloc() does.
+The memory allocated with malloc() is suitably aligned for every data type and
+the returned void pointer can be safely casted to any other pointer type.
+
+Instead, the pointer to the memory allocated by mmem_alloc() cannot
+be safely converted to any pointer type other than char*, signed char* or unsigned char*.
+
+This means that if the allocated memory chunk is used to store the contents of a struct type,
+either the struct must be declared packed or memcpy() must be used. With GCC a packed struct can be specified using the following syntax:
+```c
+ struct __attribute__ ((__packed__)) my_packed_struct {
+   ...
+ }
+```
+
+Many other compilers allow to specify a packed struct, often through an implementation-specific #pragma directive.
+
 Every managed memory block is represented by an object of type
 <tt>struct mmem</tt>, as shown below. The mmem library organizes the
 <tt>struct mmem</tt> objects in a list named <tt>mmemlist</tt>. In the
@@ -139,7 +157,7 @@ platforms do not initialize the mmem library, which makes it necessary
 to include ensure that <tt>mmem_init()</tt> is called when using those 
 platforms. The call to <tt>mmem_init()</tt> can be placed either in the module 
 using mmem or in the platform startup code, which is typically found in 
-<tt>platforms/<name>/contiki-<name>-main.c()</tt>.
+<tt>platforms/name/contiki-name-main.c()</tt>.
 
 <tt>mmem_alloc()</tt> allocates a block of memory. The first argument, 
 <tt>m</tt>, is the reference to the <tt>struct mmem</tt> that will be 
@@ -188,8 +206,9 @@ void mmem_init(void); // Initialize the managed memory library.
      printf("memory allocation succeeded\n");
      my_data.a = 0xaa;
      memcpy(MMEM_PTR(&mmem), &my_data, sizeof(my_data));
-     printf("Value a equals 0x%x\n",
- 	((struct my_struct *)MMEM_PTR(&mmem))->a);
+     /* The cast below is safe only if the struct is packed */
+     my_data_ptr = (struct my_struct *)MMEM_PTR(&mmem);
+     printf("Value a equals 0x%x\n", my_data_ptr->a);
      mmem_free(&mmem);
    }
  }
@@ -204,7 +223,8 @@ for <tt>mmem_alloc()</tt> to allocate space for a structure of
 values from an existing structure into the allocated structure, pointed 
 to by <tt>MMEM_PTR(&mmem)</tt>. Individual members of allocated structure 
 can then be accessed by a type cast of <tt>MMEM_PTR(&mmem)</tt> to 
-<tt>struct my_struct *</tt>, as shown on line 20. The managed memory is 
+<tt>struct my_struct *</tt>, as shown on line 20. Note that the cast is only 
+safe if the struct is packed. The managed memory is 
 finally deallocated on line 21 by calling <tt>mmem_free()</tt>.
 
 === Thread Safety ===
