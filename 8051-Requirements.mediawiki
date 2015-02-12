@@ -65,7 +65,7 @@ Before anything else, make sure you don't have a pre-installed version from the 
 
 SDCC supports various device types. You can compile it with support for all of them or only some. The port of interest to us is the mcs51. Disabling all other ports will make the compile considerably faster.
 
-<code>Recent Tested SDCC revisions: 8737</code>
+<code>Recent Tested SDCC revisions: 9092</code>
 
 * Download a recommended revision from the SDCC svn (replace [rev] with one of the numbers above):
 
@@ -101,7 +101,7 @@ obj_cc2530dk/border-router.app.rel
 
 You now have a working compiler and libraries. The SDCC executable might be outside the PATH, depending where you installed it. Try running <code>sdcc -v</code> and see if it's in the PATH. If not, add it. If SDCC is in the PATH and you have compiled excluding unused ports, <code>sdcc -v</code> will show you something like this:
 
-<pre>SDCC : mcs51 3.0.6 #7000 (Nov  1 2011) (Linux)</pre>
+<pre>SDCC : mcs51 3.4.1 #9092 (Oct 22 2014) (Mac OS X x86_64)</pre>
 
 The list of supported ports appears after the : and before the version number. If you build everything this message will be a lot longer.
 
