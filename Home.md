@@ -69,6 +69,7 @@ The repository includes ports for several hardware platforms. Drill down for imp
 * [[8051-Based-Platforms]] (TI cc2530 DK and Sensinode/cc2430)
 * [[Zolertia-z1-motes]] (MSP430x2 + CC2420 based)
 * TI CC2538 Development Kit, documented in the [README under the platform dir](https://github.com/contiki-os/contiki/blob/master/platform/cc2538dk/README.md)
+* TI srf06-cc26xx: Support for TI's CC2630 and CC2650 CPUs. Two boards are supported: i) The CC2650 SensorTag and ii) CC2630/CC2650 EM attached on a SmartRF 06 EB. [README under the platform dir](https://github.com/contiki-os/contiki/blob/master/platform/srf06-cc26xx/README.md).
 
 There are also platforms that are no longer in the main tree:
 * [[Lost platforms]]
