@@ -19,6 +19,10 @@ The current members of the merge team are (in an order :) ):
 * George Oikonomou [@g-oikonomou](https://github.com/g-oikonomou)
 * Mariano Alvira
 * Robert Quattlebaum
+* Antonio Liñán [@alignan](https://github.com/alignan)
+* Benoît Thébaudeau [@bthebaudeau](https://github.com/bthebaudeau)
+* Laurent Deru [@laurentderu](https://github.com/laurentderu)
+* Simon Duquennoy [@simonduq](https://github.com/simonduq)
 
 The Pull Request is then reviewed and feedback may be provided. Github provides some great tools for this. 
 
@@ -79,7 +83,10 @@ Merging members:
 ### Platforms
 * 8051 based platforms
    + George
-* ARM based platforms 
+* ARM CM3-based (CC2538, CC26xx)
+   + George, Benoît, Antonio
+* Remaining ARM based platforms 
    + Mariano
 * MSP430 based platforms
+   + Antonio
 * AVR based platforms
