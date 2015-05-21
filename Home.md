@@ -31,6 +31,7 @@ Getting Started
 ---------------
 * [[Instant Contiki install scripts]]
 * [[Setup Contiki Toolchain in Ubuntu 13.04]]
+* [[Setup Contiki Toolchain in Arch Linux]]
 
 Building
 --------
