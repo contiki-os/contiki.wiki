@@ -1,6 +1,6 @@
 This shows how to setup the Contiki toolchain in a freshly installed Ubuntu 13.04.
 
-;1. Run this command in terminal so that the URLs point to the right repositories (older repos are moved to archive repositories):
+;1. Run this command in terminal so that the URLs point to the right repositories (older repos are moved to archive server):
 
     sudo sed -i -re 's/([a-z]{2}\.)?archive.ubuntu.com|security.ubuntu.com/old-releases.ubuntu.com/g' /etc/apt/sources.list
 
