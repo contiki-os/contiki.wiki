@@ -15,10 +15,10 @@ You can power the Z1 mote with batteries (3.3V) or using 5V from the u-USB port.
 ## General links of interest:
 
 * [Z1 Official wiki page](http://zolertia.sourceforge.net)
-* [Z1 Official online store](http://webshop.zolertia.com)
+* [Z1 Official online store](http://zolertia.io/store)
 * [Z1 Datasheet](http://zolertia.sourceforge.net/wiki/images/e/e8/Z1_RevC_Datasheet.pdf)
 * [Sensors available for the Z1 mote](http://zolertia.sourceforge.net/wiki/index.php/Mainpage:allsensors)
-* [Request specific Z1 support](http://zolertia.com/support)
+* [Request specific Z1 support](http://zolertia.io)
 
 
 ## Contiki examples and guides:
