@@ -46,7 +46,7 @@ There are many features within Contiki that can easily be excluded or reduced in
 Processes headers contain pointers to ASCII strings that are used only for making out more user-friendly. You can use `#define PROCESS_CONF_NO_PROCESS_NAMES 1` to disable the name strings from being stored, reducing both flash and RAM usage by the combined length of the strings and pointers, typical around 100 bytes.
 
 ### Reducing uIP/IPv6 Stack Size
-TCP and UDP can be separately enabled or disabled with `#define UIP_CONF_TCP` and `#define UIP_CONF_UDP` set to `0` or `1`. Disabling TCP eliminates a MSS-sized buffer. Note, the TCP process needed for RPL-ROLL meshing works whether or not TCP is enabled.
+TCP and UDP can be separately enabled or disabled with `#define UIP_CONF_TCP` and `#define UIP_CONF_UDP` set to `0` or `1`. Disabling TCP eliminates a MSS-sized buffer. Note, the TCP process needed for RPL-ROLL. Meshing works whether or not TCP is enabled.
 
 ### Changing the radio duty cycling protocol
 The RDC protocols require additional program and RAM to store neighbor information. Reduce the sequence number arrray size used for duplicate packet detection. Turn off phase optimization in contikimac to eliminate the neighbor wake time table. Use #define NETSTACK_CONF_RDC nullrdc_driver for the smallest size.
