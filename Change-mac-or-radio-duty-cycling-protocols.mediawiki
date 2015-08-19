@@ -17,9 +17,7 @@ The transmitted packet must generally be repeated or "strobed" until the receive
 The Contiki RDC drivers are called:
 
  contikimac_driver
- xmac_driver
  cxmac_driver
- lpp_driver
  nullrdc_driver
 
 ==Step 1: Add a project-conf.h file to the Makefile==
