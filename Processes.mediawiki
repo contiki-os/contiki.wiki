@@ -453,7 +453,7 @@ delivers an event to the process, the code that follows the
 <tt>PROCESS_WAIT_EVENT()</tt> is executed. After the process wakes up, the
 <tt>printf()</tt> statement at line 12 is executed. This line simply prints
 out the event number of the event that the process received. The event
-number is contained in the <tt>ev</tt> variable. If an pointer was passed
+number is contained in the <tt>ev</tt> variable. If a pointer was passed
 along with the event, this pointer is available in the <tt>data</tt>
 variable. In this example, however, we disregard any such pointer.
 
