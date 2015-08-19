@@ -262,7 +262,7 @@ void free(void *ptr); // Free memory.
 ```
 
 All functions listed 
-in this section are declared in the standard C header <tt>stdlib.h()</tt>. 
+in this section are declared in the standard C header <tt>stdlib.h</tt>. 
 The <tt>malloc()</tt> function allocates <tt>size</tt> bytes of memory on the 
 heap. If the memory was successfully allocated, <tt>malloc()</tt> returns a 
 pointer to it. If there was not enough contiguous free memory, 
