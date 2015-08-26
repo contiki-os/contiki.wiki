@@ -1,4 +1,4 @@
-This page is obsolete, please now refer to https://github.com/contiki-os/contiki/wiki/Code-Contributions#pull-request-merging-policy
+**This page is obsolete**, please now refer to https://github.com/contiki-os/contiki/wiki/Code-Contributions#pull-request-merging-policy
 
 Pull Request Policy
 ====================
