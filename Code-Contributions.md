@@ -72,9 +72,17 @@ on this.
 Code must be formatted according to
 [contiki/doc/code-style.c](https://github.com/contiki-os/contiki/blob/master/doc/code-style.c).
 
-The Contiki source tree contains scripts to assist with correct code formatting and we recommend [Uncrustify](http://uncrustify.sourceforge.net/) as the preferred auto formatter. Everything is under [tools/code-style](https://github.com/contiki-os/contiki/tree/master/tools/code-style).
+The Contiki source tree contains scripts to assist with correct code formatting
+and we recommend [Uncrustify](http://uncrustify.sourceforge.net/) as the
+preferred auto formatter. Everything is under
+[tools/code-style](https://github.com/contiki-os/contiki/tree/master/tools/code-style).
 
-If you wish, you can format all changed resources in your working tree automatically if the [tools/code-style/uncrustify-changed.sh](https://github.com/contiki-os/contiki/blob/master/tools/code-style/uncrustify-changed.sh) script is added as a [Git pre-commit hook](http://git-scm.com/book/en/Customizing-Git-Git-Hooks) to your Git configuration.
+If you wish, you can format all changed resources in your working tree
+automatically if the
+[tools/code-style/uncrustify-changed.sh](https://github.com/contiki-os/contiki/blob/master/tools/code-style/uncrustify-changed.sh)
+script is added as a [Git pre-commit
+hook](http://git-scm.com/book/en/Customizing-Git-Git-Hooks) to your Git
+configuration.
 
 Here are some examples of what you can do:
 * To check a file's style without changing the file on disk, you can run this:
@@ -128,7 +136,7 @@ Contiki maintainers to look at!
 All code contributions to Contiki are submitted as [Github pull
 requests](https://help.github.com/articles/using-pull-requests). Pull
 requests will be reviewed and accepted according to the guidelines
-found in the [[Pull Request Policy]]
+found in the next section.
 
 The basic guidelines to to start a Pull-Request:
 * Create a new branch for your modifications. This branch should be based on the latest contiki master branch.
@@ -174,6 +182,21 @@ $ git rebase -i contiki-orig/master
 $ git push origin my_new_feature -f
 ```
 * NOTE: To avoid all the pain of selectively picking commits, rebasing and force-pushing - begin your development with a branch OTHER THAN your master branch, and push changes to that branch after any local commits.
+
+Pull Request Merging Policy
+---------------------------
+
+Pull requests (PRs) are reviewed by the [merge team](https://github.com/orgs/contiki-os/people).
+Generally, PRs require two "+1" before they can be merged by someone on the merge team.
+The since Contiki 3.0, the merging policy is the following:
+* The PR receives **one "-1"** from a merge team member (along with specific feedback). The PR is closed. A "-1" must be accompanied with a clear explanation why the PR will not be considered for inclusion.
+* The PR receives **two "+1"** from merge team members. The PR is merged.
+* The PR was inactive for **two months**. A team member may either:
+  * Comment "Is there any interest for this PR? Is there any work pending on it? If not I will close it in **one month**." Back to initial state in case of activity, close otherwise.
+  * Comment "I approve this PR. If nobody disapproves within **one month**, I will merge it." Back to initial state in case of activity, merge otherwise.
+
+There is an exception to the rule.
+Code that requires esoteric expertise such as some applications, platforms or tools can be merged after a single "+1" from its domain expert.
 
 Travis / Regression testing
 ---------------------------
@@ -243,10 +266,12 @@ how to install them (can simply be a list of links to external guides)
 use of commercial software (e.g. support for a commercial toolchain), quite the opposite.
 However, we will insist on the existence of a free alternative for everything.
 
-After the port has been accepted, things meant to work off the shelf should keep working off the shelf as Contiki moves forward.
+After the port has been accepted, things meant to work off the shelf should
+keep working off the shelf as Contiki moves forward.
 
-We appreciate that, for many people, contributing to Contiki is a spare time activity
-and our expectations from port maintainers take this into consideration. All we ask
-from maintainers is to comment on and address relevant pull requests at a reasonable
-frequency and to make sure travis keeps passing. In other words, we just want platforms
-to stay healthy over time and to thus avoid becoming very broken / obsolete.
+We appreciate that, for many people, contributing to Contiki is a spare time
+activity and our expectations from port maintainers take this into
+consideration. All we ask from maintainers is to comment on and address
+relevant pull requests at a reasonable frequency and to make sure travis keeps
+passing. In other words, we just want platforms to stay healthy over time and
+to thus avoid becoming very broken / obsolete.
