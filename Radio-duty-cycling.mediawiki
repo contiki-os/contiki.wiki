@@ -146,7 +146,7 @@ under which ContikiMAC operates.
 
 
 For ContikiMAC to work, the timing must satisfy the following
-constraints. First, <math>t_i</math>, the interval between each packet
+constraints. First, ti, the interval between each packet
 transmission, must be smaller than <math>t_c</math>, the channel check
 interval. This is to ensure that either the first or the second
 channel check is able to see the packet transmission. If <math>t_c</math> would
