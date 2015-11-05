@@ -32,6 +32,7 @@ Getting Started
 * [[Instant Contiki install scripts]]
 * [[Setup Contiki Toolchain in Ubuntu 13.04]]
 * [[Setup Contiki Toolchain in Arch Linux]]
+* [Iot in 5 days online Book](https://github.com/alignan/IPv6-WSN-book), Heavily based in Contiki with plenty of examples and how-to's
 
 Building
 --------
