@@ -258,7 +258,7 @@ All the steps have now been incorporated. Your program should look like this:
 ==== Lessons Learned ====
 You now know the basics of using the cfs filesystem, namely reading, writing, seeking and deleting data.
 Cfs also allows you to create independent directories in which you can store data.
-Check out the [http://www.sics.se/~adam/contiki/docs/a00123.html cfs source code documentation] for more details.
+Check out the [https://github.com/contiki-os/contiki/tree/master/core/cfs cfs source code] for more details.
 
 
 
