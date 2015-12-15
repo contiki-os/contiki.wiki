@@ -70,6 +70,7 @@ The repository includes ports for several hardware platforms. Drill down for imp
 * [[Java|An Introduction to Cooja]] (Cooja motes)
 * [[8051-Based-Platforms]] (TI cc2530 DK and Sensinode/cc2430)
 * [[Zolertia-z1-motes]] (MSP430x2 + CC2420 based)
+* [Zolertia Zoul platforms (RE-Mote and Firefly)](https://github.com/Zolertia/Resources/wiki) (CC2538 + CC1200 based, dual radio)
 * TI CC2538 Development Kit, documented in the [README under the platform dir](https://github.com/contiki-os/contiki/blob/master/platform/cc2538dk/README.md)
 * TI srf06-cc26xx: Support for TI's CC2630 and CC2650 CPUs. Two boards are supported: i) The CC2650 SensorTag and ii) CC2630/CC2650 EM attached on a SmartRF 06 EB. [README under the platform dir](https://github.com/contiki-os/contiki/blob/master/platform/srf06-cc26xx/README.md).
 
