@@ -160,7 +160,7 @@ Cooja enhancements
 
 Collect-view
 ------------
-* [sky-boards-collect](http://code.google.com/p/sky-boards-collect/), an extension to contiki-collect-sky-2.5.
+* [sky-boards-collect](https://github.com/ediazal/sky-boards-collect), an extension to contiki-collect-sky-2.5.
 
 ***
 <a name="Help">&nbsp;</a>
