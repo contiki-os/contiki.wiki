@@ -55,11 +55,14 @@ The following simple script performs the building the new compiler and you shoul
 # This script compiles the msp43-gcc 4.7.0                      #
 # The instructions are based on an email from Aragosystems, the # 
 # manufacturer of the WiSMote platform. It has been tested on   # 
-# Ubuntu 12 and MAC OS 10.6. We were using the laste available  #
-# compiler for building the new compiler:                       #
-# msp430-gcc (GCC) 4.6.3 20120301 (mspgcc LTS20120406 unpatched)#
+# Ubuntu 12 and MAC OS 10.6.                                    #
 # The running time of this script is depending on your system   #
 # and it can take about 30 minutes.                             #
+#                                                               #
+# NOTE ON RECENT PLATFORMS: Using recent compiler (e.g. gcc-5.3)#
+# or recent versions of texinfo (e.g. texinfo-6.0) with this    #
+# script seems to be non-working. It has been tested with       #
+# gcc-4.6.4 and texinfo-4.13.                                   #
 #                                                               #
 # IMPORTANT: This script is very simple and requires you        #
 # understanding it and modifying it according to your needs.    #
