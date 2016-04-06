@@ -166,15 +166,18 @@ Collect-view
 <a name="Help">&nbsp;</a>
 Help
 ====
+
+This table shows you some common methods to request help.
+
 <table>
   <tr>
     <td>Website</td><td>Check the <a href="http://www.contiki-os.org/">Contiki website</a></td>
   </tr><tr>
     <td>Stackoverflow</td><td>Submit your questions with the <a href="http://stackoverflow.com/questions/tagged/contiki">Contiki tag on Stackoverflow</a></td>
   </tr><tr>
-    <td>Bug reports</td><td>Use the <a href="https://github.com/contiki-os/contiki/issues?state=open">Issue Tracker</a> provided by Github.</td>
+    <td>Bug reports</td><td>Use the <a href="https://github.com/contiki-os/contiki/issues?state=open">Issue Tracker</a> provided by Github.<br>By all means, open an issue if you think you may have found a bug, even if you are uncertain. However, do <i>not</i> open issues to ask fundamental "How do I ...?" type questions. Issues of this nature will be closed with no further explanation. </td>
   </tr><tr>
-    <td>Mailing List</td><td>For Contiki development discussion use the <a href="https://lists.sourceforge.net/lists/listinfo/contiki-developers">mailing list home</a> or <a href="http://dir.gmane.org/gmane.os.contiki.devel">Gmane archive</a></td>
+    <td>Mailing List</td><td>For Contiki development discussion use the <a href="https://lists.sourceforge.net/lists/listinfo/contiki-developers">mailing list home</a> or <a href="http://dir.gmane.org/gmane.os.contiki.devel">Gmane archive</a>. If you have questions on how to use Contiki, this is the best place to ask them.</td>
   </tr><tr>
     <td>IRC</td><td>Join #contiki-os channel at irc.freenode.net for <a href="http://freenode.net/irc_servers.shtml">live community discussion</a></td>
   </tr>
