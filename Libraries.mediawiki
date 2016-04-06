@@ -188,11 +188,13 @@ between writers and readers to the ring buffer, even if the reader and
 writer may preempt each other.
 
 ''The Contiki ring buffer API:''
-; void ringbuf_init(struct ringbuf *r, uint8_t *a, uint8_t size_power_of_two) : Initialize a ring buffer.
-; int ringbuf_put(struct ringbuf *r, uint8_t c) :Insert a byte into a ring buffer.
-; int ringbuf_get(struct ringbuf *r) : Get a byte from the ring buffer.
-; int ringbuf_size(struct ringbuf *r) : Get the size of a ring buffer.
-; int ringbuf_elements(struct ringbuf *r) : Get the number of elements  currently in the ring buffer.
+```c
+void ringbuf_init(struct ringbuf *r, uint8_t *a, uint8_t size_power_of_two); // Initialize a ring buffer.
+int ringbuf_put(struct ringbuf *r, uint8_t c); // Insert a byte into a ring buffer.
+int ringbuf_get(struct ringbuf *r); // Get a byte from the ring buffer.
+int ringbuf_size(struct ringbuf *r); // Get the size of a ring buffer.
+int ringbuf_elements(struct ringbuf *r); // Get the number of elements  currently in the ring buffer.
+```
 
 The Contiki ring buffer API is shown above. All API functions operate on a
 <tt>ringbuf</tt> data structure. The <tt>ringbuf</tt> data structure is
@@ -219,9 +221,10 @@ does, however, include a pseudo-random number generator that is used
 on platforms where no random number generator is available.
 
 ''The Contiki random number library API:''
-; void random_init(unsigned short seed) : Initialize the random number
-generator
-; unsigned short random_rand(void) : Get a random number between 0 and <tt>RANDOM_RAND_MAX</tt>
+```c
+void random_init(unsigned short seed); // Initialize the random number generator.
+unsigned short random_rand(void); // Get a random number between 0 and RANDOM_RAND_MAX.
+```
 
 The API for the Contiki random number library is given above.
 The API provides only two functions:
@@ -262,8 +265,10 @@ the Contiki CRC16 library, such as table-based approaches, the Contiki
 CRC16 provides a very small footprint.
 
 ''The Contiki CRC16 API:''
-; unsigned short crc16_add(unsigned char b, unsigned short crc) : Add one byte to accumulated CRC16.
-; unsigned short crc16_data(const unsigned char *data, int datalen, unsigned short acc) : Calculate the CRC16 over an array.
+```c
+unsigned short crc16_add(unsigned char b, unsigned short crc); // Add one byte to accumulated CRC16.
+unsigned short crc16_data(const unsigned char *data, int datalen, unsigned short acc); // Calculate the CRC16 over an array.
+```
 
 == The Integer Fast Fourier Transform Library ==
 The integer fast fourier transform library is an integer version of the 
@@ -286,7 +291,9 @@ different series of sample data and to find which frequencies have
 highest or lowest magnitudes.
 
 ''The Contiki ifft API:''
-; void ifft(int16_t xre[], int16_t xim[], uint16_t n) : calculate fft on samples in xre xim arrays.
+```c
+void ifft(int16_t xre[], int16_t xim[], uint16_t n); // calculate fft on samples in xre xim arrays.
+```
 
 == Conclusions ==
 
