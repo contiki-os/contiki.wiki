@@ -26,10 +26,11 @@ must contain at least the sections listed above.
 Programs can load modules by using the dynamic loader API that 
 is shown below. The API is 
 defined in <tt>core/loader/elfloader.h</tt>.
-
-; int elfloader_init(void) : Initialize the dynamic loader library. 
-; int elfloader_load(int fd) : Load and relocate an object file. 
-; int dlloader_load(char *path, char *arg) : Loads a module in native mode. 
+```c
+int elfloader_init(void); // Initialize the dynamic loader library. 
+int elfloader_load(int fd); // Load and relocate an object file. 
+int dlloader_load(char *path, char *arg); // Loads a module in native mode. 
+```
 
 <tt>elfloader_load()</tt> is the only function that is needed to use the 
 dynamic loader. This function loads and relocates an object file into 
@@ -46,7 +47,7 @@ elfloader_loaded_process variable points to that process.  Upon
 failure, <tt>elfloader_load()</tt> returns one of the other codes
 shown below. These return values have the following meaning.
 
-''The possible return values from <tt>elfloader_load()</tt>.'' 
+''The possible return values from <tt>elfloader_load()</tt>:'' 
 ```c
  #define ELFLOADER_OK                  0
  #define ELFLOADER_BAD_ELF_HEADER      2
@@ -58,14 +59,14 @@ shown below. These return values have the following meaning.
  #define ELFLOADER_NO_STARTPOINT       7
 ```
 
-; ELFLOADER_OK : The loading succeeded.
-; ELFLOADER_BAD_ELF_HEADER : The file lacks a valid ELF header. 
-; ELFLOADER_NO_SYMTAB : The file has no symbol table.
-; ELFLOADER_NO_STRTAB : The file has no string table.
-; ELFLOADER_NO_TEXT : The file has no <tt>.text</tt> segment.
-; ELFLOADER_SYMBOL_NOT_FOUND : A specific symbol could not be found. The global variable <tt>elfloader_unknown</tt> contains the name of the symbol that was missing.
-; ELFLOADER_SEGMENT_NOT_FOUND : A required ELF segment is missing.
-; ELFLOADER_NO_STARTPOINT : There is no starting point in the file.
+* <tt>ELFLOADER_OK</tt> : The loading succeeded.
+* <tt>ELFLOADER_BAD_ELF_HEADER</tt> : The file lacks a valid ELF header. 
+* <tt>ELFLOADER_NO_SYMTAB</tt> : The file has no symbol table.
+* <tt>ELFLOADER_NO_STRTAB</tt> : The file has no string table.
+* <tt>ELFLOADER_NO_TEXT</tt> : The file has no <tt>.text</tt> segment.
+* <tt>ELFLOADER_SYMBOL_NOT_FOUND</tt> : A specific symbol could not be found. The global variable <tt>elfloader_unknown</tt> contains the name of the symbol that was missing.
+* <tt>ELFLOADER_SEGMENT_NOT_FOUND</tt> : A required ELF segment is missing.
+* <tt>ELFLOADER_NO_STARTPOINT</tt> : There is no starting point in the file.
 
 The other available function, <tt>elfloader_init()</tt> is typically called at 
 system startup time. This function simply initializes an empty list of 
@@ -116,10 +117,12 @@ structure, <tt>r_offset</tt> indicates the location to be relocated,
 <tt>elfloader_arch_relocate()</tt>.
 
 ''The architecture-dependent functions in the ELF loader''
-; elfloader_arch_allocate_ram(int size) : Allocate RAM. 
-; elfloader_arch_allocate_rom(int size) : Allocate ROM. 
-; elfloader_arch_write_rom(int fd, unsigned short textoff, unsigned int size, char *mem) : Program ROM. 
-; elfloader_arch_allocate_relocate(int fd, unsigned sectionoffset, char *sectionaddress, struct elf32_rela *rela, char *addr) : Relocate addresses in ROM. 
+```c
+elfloader_arch_allocate_ram(int size); // Allocate RAM. 
+elfloader_arch_allocate_rom(int size); // Allocate ROM. 
+elfloader_arch_write_rom(int fd, unsigned short textoff, unsigned int size, char *mem); // Program ROM. 
+elfloader_arch_allocate_relocate(int fd, unsigned sectionoffset, char *sectionaddress, struct elf32_rela *rela, char *addr); // Relocate addresses in ROM. 
+```
 
 ''The 32-bit ELF relocation structure.''
 ```c
