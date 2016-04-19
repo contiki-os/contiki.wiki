@@ -1,24 +1,24 @@
-This shows how to setup the Contiki toolchain in Arch Linux
+本文描述如何在Linux架构下设置Contiki工具链
 
-1. Install the following packages from AUR:
+1. 从AUR安装下列包:
     ```
     yaourt -S mspgcc-binutils-bin mspgcc-gcc-bin mspgcc-libc-bin mspgcc-mcu-bin
     ```
-    This will allow you to cross-compile for MSP430- and AVR-platforms.
+    这样你就可以交叉编译MSP430-和AVR-平台.
 
-2. Clone the Contiki sources from Github:
+2. 从Github克隆Contiki源码:
     ```
     git clone --recursive git://github.com/contiki-os/contiki.git contiki
     ```
-    And you should be good to go.
+    这样你就能继续下去了.
 
-3. You can test your setup by compiling and running the hello-world-example as follows:
+3. 你可以像下面这边编译、运行hello-world例程，从而测试你的设置是否正确了：
     ```
     cd contiki/examples/hello-world
     make TARGET=native hello-world
     ./hello-world.native
     ```
-    The last command should result in an output like this:
+    最后一个命令将产生下面的输出：
     ```
     Contiki-2.6-584-g807293a started
     Rime started with address 2.1
