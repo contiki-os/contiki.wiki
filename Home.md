@@ -30,7 +30,7 @@
 入门
 ---------------
 * [[Instant Contiki install scripts]]
-* [[Setup Contiki Toolchain in Ubuntu 13.04]]
+* [[在Ubuntu 13.04下设置contiki工具链]]
 * [[Linux架构下设置Contiki工具链]]
 * [Iot in 5 days online Book](https://github.com/alignan/IPv6-WSN-book), 完全基于Contiki系统，且带有大量例程
 
