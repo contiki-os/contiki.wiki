@@ -34,18 +34,18 @@
 * [[在Linux架构下设置Contiki工具链]]
 * [Iot in 5 days online Book](https://github.com/alignan/IPv6-WSN-book), 完全基于Contiki系统，且带有大量例程
 
-Building
+编译
 --------
 * [[Contiki-Build-System]]
 * [[Reducing Contiki OS firmware size]]
 * [[Creating "out-of-tree" project, apps, and targets using Git Submodules|Out of Tree Development]]
 
-Simulation
+仿真
 ----------
 * [[An Introduction to Cooja]]
 * [[Using Cooja Test Scripts to Automate Simulations]]
 
-Other
+其它
 ----
 * [[File systems]] - how to use the CFS APIs and Coffee FS configuration parameters
 * [[Coffee filesystem example]] - walkthrough of using Coffee FS
