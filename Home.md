@@ -1,38 +1,38 @@
 <!-- Non-breaking space in anchor tags required by Safari, when link comes from another page. -->
 
-欢迎来到Contiki维基！下表列出了主要的章节, 而且每页的右边都有导航栏.所以，开始探索吧，你不会迷失的:-)
+Welcome to the Contiki wiki! The main sections are available from the table below, or from the sidebar at right, which appears on each page. So explore, you won't get lost. :-)
 
 <table
   <!-- Must use this literal link syntax to satisfy Safari. -->
   <tr>
-    <td>[使用Contiki](#Using)</td><td>入门配置的指南和技巧</td>
+    <td>[Using Contiki](#Using)</td><td>Guides and tips on getting started, configuration, and tuning</td>
   </tr><tr>
-    <td>[Platforms](#Platforms)</td><td>相关硬件的指南</td>
+    <td>[Platforms](#Platforms)</td><td>Guides to specific hardware</td>
   </tr><tr>
-    <td>[Internals](#Internals)</td><td>Contiki组织结构和子系统的细节</td>
+    <td>[Internals](#Internals)</td><td>Details on Contiki's organization and subsystems</td>
   </tr><tr>
-    <td>[Community](#Community)</td><td>Contiki相关工程和用户开发的附加功能的链接</td>
+    <td>[Community](#Community)</td><td>Links to Contiki-related projects and enhancements developed by users</td>
   </tr><tr>
-    <td>[Help](#wiki-Help)</td><td>邮件列表和问题跟踪的链接</td>
+    <td>[Help](#wiki-Help)</td><td>Links to resources like the mailing list and issue tracker</td>
   </tr>
 </table>
 
-想要分享技巧和工程？添加到wiki吧！你只需要一个免费的GitHub账户就可以了。
+Have a tip or project to share? Add it to the wiki! All you need is a free GitHub account.
 
-想要贡献代码？太好了！请参考[[Code-Contributions]]。
+Have code you'd like to contribute? Great! See [[Code-Contributions]] to submit and include it in the Contiki tree.
 
 ***
 <a name="Using">&nbsp;</a>
-使用Contiki
+Using Contiki
 =============
-关于入门、配置的指导和技巧。
+Guides and tips on getting started, configuration and tuning.
 
-入门
+Getting Started
 ---------------
-* [[Instant contiki的安装脚本]]
-* [[在Ubuntu 13.04下设置contiki工具链]]
-* [[在Linux架构下设置Contiki工具链]]
-* [Iot in 5 days online Book](https://github.com/alignan/IPv6-WSN-book), 完全基于Contiki系统，且带有大量例程
+* [[Instant Contiki install scripts]]
+* [[Setup Contiki Toolchain in Ubuntu 13.04]]
+* [[Setup Contiki Toolchain in Arch Linux]]
+* [Iot in 5 days online Book](https://github.com/alignan/IPv6-WSN-book), Heavily based in Contiki with plenty of examples and how-to's
 
 Building
 --------
@@ -94,7 +94,7 @@ Details on Contiki's organization and subsystems.
 
 * [[Processes]]
 * [[Timers]]
-* [[回调定时器（Callback timer）]]
+* [[Callback timer]]
 * [[Memory allocation]]
 * [[Input and output]]
 * [[Libraries]]
