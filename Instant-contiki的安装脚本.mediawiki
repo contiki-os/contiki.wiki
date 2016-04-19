@@ -36,7 +36,7 @@
   Starting Contiki
   Hello, world
  #Control-C out to exit.
-Looking good? Try something more complicated:
+想要看起来更好？试试下面这些更复杂的东西：
  cd ~/contiki/examples/webserver-ipv6
  make TARGET=minimal-net webserver6.minimal-net UIP_CONF_RPL=0
  sudo ./webserver6.minimal-net
@@ -52,7 +52,7 @@ Looking good? Try something more complicated:
  cd ~/contiki/tools/cooja/
  ant run
 
-'''Installing toolchains on Ubuntu'''
+'''在Ubuntu安装工具链'''
  #6502
  svn checkout svn://svn.cc65.org/cc65/trunk cc65
  cd cc65
