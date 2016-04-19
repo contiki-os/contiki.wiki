@@ -1,27 +1,26 @@
-本页包含Contiki的COOJA网络模拟器信息。读者为了更好地明白这里的内容，应该具备以下Contiki基础知识：怎么使用Contiki编译系统、怎么创建简单的Contiki进程。Contiki从2.0版之后中都包含有COOJA。在Contiki源码树下，COOJA位于：
-* <code>tools/cooja</code> 模拟器代码
-* <code>platform/cooja</code> 包含各种驱动的本地平台
+This page contains information about the COOJA network simulator for Contiki. To get most out of the information contained here, the reader should have basic Contiki knowledge: how to use the Contiki build system and how to create simple Contiki processes. COOJA is included in Contiki since version 2.0. In the Contiki source tree, COOJA resides in
+* <code>tools/cooja</code> Simulator code
+* <code>platform/cooja</code> Native platform with glue drivers for Cooja
 
-=COOJA仿真器=
-本节对COOJA的传感器网络模拟器做了一个顶层概述。这些信息在使用COOJA时不完全需要，但有助于肚子更容易理解模拟器的问题，局限性和特性。
+=The COOJA Simulator=
+The section gives a high-level overview of sensor network simulations in COOJA. This information is not strictly needed for using COOJA, but may help users to more easily understand problems, limitations, and features in the simulator.
 
 ==Contiki level: the Contiki Mote Type==
 
-COOJA中的模拟的Contiki Mote是实际被编译且正在执行的Contiki系统。通过将Contiki编译为本地平台的共享库，然后使用Java本地接口（JNI）将库加载到Java中就实现了这样的功能。不同的Contiki库可以被编译和加载到同一个模拟器中，代表不同种类的传感器节点（异构网络）。
-COOJA只通过很少的功能就能实现控制和分析Contiki系统。例如，模拟器通知Contiki系统去处理事件，或者分析获取到的Contiki系统的完整内存。这些方法使模拟器能完全控制被模拟的系统。不幸的是，使用JNI也有一些恼人的副作用。最大的问题是依赖于外部工具，例如编译器、链接器和运行时参数。COOJA最初被开发用于Cygwin/Windows和Linux平台，后来被移植到MacOS。
+A simulated Contiki Mote in COOJA is an actual compiled and executing Contiki system. The system is controlled and analyzed by COOJA. This is performed by compiling Contiki for the native platform as a shared library, and loading the library into Java using Java Native Interfaces (JNI). Several different Contiki libraries can be compiled and loaded in the same COOJA simulation, representing different kinds of sensor nodes (heterogeneous networks).
+COOJA controls and analyzes a Contiki system via a few functions. For instance, the simulator informs the Contiki system to handle an event, or fetches the entire Contiki system memory for analysis. This approach gives the simulator full control of simulated systems. Unfortunately, using JNI also has some annoying side-effects. The most significant is the dependency on external tools such as compilers and linkers and their run-time arguments. COOJA was originally developed for Cygwin/Windows and Linux platform, but has later been ported to MacOS.
 
-=入门指南=
-COOJA运行时需要Java 1.6或者之后的版本。我们推荐使用Sun的最新版本。此外，编译工具ant被用于编译COOJA。对于Windows用户，我们推荐使用Cygwin，且需要将Cygwin二进制路径（比如c:\cygwin\bin）添加到哦你的PATH环境变量中。
-编译和开始COOJA:
+=Getting started=
+Java version 1.6 or later is required to run COOJA. We recommend using the latest version from Sun. In addition, the build tool ant is also required for building COOJA. For Windows users, we recommend using Cygwin. Add the Cygwin binaries path (for example c:\cygwin\bin) to your PATH environmental variable.
+To compile and start COOJA:
    cd tools/cooja
    ant run
-COOJA编译和仿真开始了。但是，在仿真Contiki系统前，你需要配置你的COOJA，使其符合你的工具链。
+COOJA builds and the simulator is started. However, before you can simulate a Contiki system, you need to configure COOJA to correctly interface your toolchain.
 
-* 打开菜单 ''Settings > External tools paths''
+* Open menu ''Settings > External tools paths''
+This dialog displays your current COOJA configuration: compiler paths and arguments, a bunch of regular expressions used to parse information from these tools, etc. '''These settings are stored in your home directory: .cooja.user.properties''', such as in ''home/myuser'' or ''C:\Documents And Settings\myuser''.
 
-这个对话框显示你当前的COOJA配置：编译器路径和参数，一串用于解析这些工具信息的常规表达式等等。'''这些设置保存在你的home目录：.cooja.user.properties''', 比如位于''home/myuser''或者''C:\Documents And Settings\myuser''。
-
-==配置向导==
+==Configuration Wizard==
 (This wizard replaces the old JNI tests in /tools/cooja/examples/jni_tests.)
 The configuration wizard helps configuring COOJA for using JNI, a challenging task on many systems. The wizard consists of 4 steps and tests compiling, linking, loading libraries, analyzing library memory, and controlling library execution.
 
