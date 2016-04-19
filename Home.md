@@ -94,7 +94,7 @@ Details on Contiki's organization and subsystems.
 
 * [[Processes]]
 * [[Timers]]
-* [[Callback timer]]
+* [[回调定时器（Callback timer）]]
 * [[Memory allocation]]
 * [[Input and output]]
 * [[Libraries]]
