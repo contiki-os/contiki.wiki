@@ -1,6 +1,6 @@
-This shows how to setup the Contiki toolchain in a freshly installed Ubuntu 13.04.
+本文描述如何在一个新安装的Ubuntu 13.04上设置Contiki工具链。
 
-1. Run this command in terminal so that the URLs point to the right repositories (older repos are moved to archive server):
+1. 在终端运行下面的命令，让URLs指向正确的仓库（老的仓库被搬移到架构服务器上了）：
 
 
     ```
@@ -8,25 +8,25 @@ This shows how to setup the Contiki toolchain in a freshly installed Ubuntu 13.0
     sudo apt-get update
     ```
 
-2. Install the following packages:
+2. 安装下面的包：
     ```
     sudo apt-get install build-essential binutils-msp430 gcc-msp430 msp430-libc binutils-avr gcc-avr gdb-avr avr-libc avrdude openjdk-7-jdk openjdk-7-jre ant libncurses5-dev doxygen git
     ```
-    This will allow you to cross-compile for MSP430- and AVR-platforms.
-
-3. Clone the Contiki sources from Github:
+    这样你就能交叉编译MSP430-和AVR-平台了。
+3. 从Github克隆Contiki源码：
     ```
      git clone --recursive git://github.com/contiki-os/contiki.git contiki
     ```
-    And you should be good to go.
+    这样你就能继续下去了。
 
-4. You can test your setup by compiling and running the hello-world-example as follows:
+4. 为了测试你的设置是否正确，你可以以下面的方式编译、运行hello-world例程：
+
     ```
     cd contiki/examples/hello-world
     make TARGET=native hello-world
     ./hello-world.native
     ```
-    The last command should result in an output like this:
+    最后一个命令将产生下面的输出：
     ```
     Contiki-2.6-584-g807293a started
     Rime started with address 2.1
