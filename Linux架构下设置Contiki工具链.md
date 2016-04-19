@@ -12,7 +12,7 @@
     ```
     这样你就能继续下去了.
 
-3. 你可以像下面这边编译、运行hello-world例程，从而测试你的设置是否正确了：
+3. 为了测试你的设置是否正确，你可以以下面的方式编译、运行hello-world例程：
     ```
     cd contiki/examples/hello-world
     make TARGET=native hello-world
