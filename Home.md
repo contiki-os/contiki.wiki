@@ -1,6 +1,6 @@
 <!-- Non-breaking space in anchor tags required by Safari, when link comes from another page. -->
 
-Welcome to the Contiki wiki! The main sections are available from the table below, or from the sidebar at right, which appears on each page. So explore, you won't get lost. :-)
+欢迎来到Contiki维基! The main sections are available from the table below, or from the sidebar at right, which appears on each page. So explore, you won't get lost. :-)
 
 <table
   <!-- Must use this literal link syntax to satisfy Safari. -->
