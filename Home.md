@@ -25,14 +25,14 @@
 <a name="Using">&nbsp;</a>
 Using Contiki
 =============
-Guides and tips on getting started, configuration and tuning.
+关于入门、配置的指导和技巧。
 
 Getting Started
 ---------------
 * [[Instant Contiki install scripts]]
 * [[Setup Contiki Toolchain in Ubuntu 13.04]]
 * [[Setup Contiki Toolchain in Arch Linux]]
-* [Iot in 5 days online Book](https://github.com/alignan/IPv6-WSN-book), Heavily based in Contiki with plenty of examples and how-to's
+* [Iot in 5 days online Book](https://github.com/alignan/IPv6-WSN-book), 完全基于Contiki系统，且带有大量例程
 
 Building
 --------
