@@ -5,7 +5,7 @@
 <table
   <!-- Must use this literal link syntax to satisfy Safari. -->
   <tr>
-    <td>[Using Contiki](#Using)</td><td>关于开始、配置的指南和技巧</td>
+    <td>[Using Contiki](#Using)</td><td>入门配置的指南和技巧</td>
   </tr><tr>
     <td>[Platforms](#Platforms)</td><td>相关硬件的指南</td>
   </tr><tr>
@@ -17,9 +17,9 @@
   </tr>
 </table>
 
-Have a tip or project to share? Add it to the wiki! All you need is a free GitHub account.
+想要分享技巧和工程？添加到wiki吧！你只需要一个免费的GitHub账户就可以了。
 
-Have code you'd like to contribute? Great! See [[Code-Contributions]] to submit and include it in the Contiki tree.
+想要贡献代码？太好了！请参考[[Code-Contributions]]。
 
 ***
 <a name="Using">&nbsp;</a>
