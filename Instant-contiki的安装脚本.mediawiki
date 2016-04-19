@@ -1,10 +1,10 @@
- This can be better formatted later. In the meantime feel free to add install commands and scripts anyhow.
+ 在今后会进行更好的排版，但是在此期间，我们将以自由的方式添加安装命令和脚本。
 
-These scripts can be copied and pasted into user-level command windows. Modifications may be necessary on non-Ubuntu *nix.
+这些脚本可以被拷贝、粘贴到用户命令行窗口。但是如果你在非Ubuntu的*nix系统，需要做一定的修改。
 
-'''Creating an Ubuntu virtual machine'''
- #Get the desired installation disk image from http://www.ubuntu.com/desktop/get-ubuntu/download
- #and VMPlayer from http://downloads.vmware.com/d/info/desktop_downloads/vmware_player/3_0
+'''创建一个Ubuntu虚拟机'''
+ #从http://www.ubuntu.com/desktop/get-ubuntu/download下载一个需要的磁盘镜像
+ #从http://downloads.vmware.com/d/info/desktop_downloads/vmware_player/3_0下载VMplayer
  VMPlayer may be able to read the .iso file directly. If not make a CD from the ubuntu image, or mount it as a virtual CD.
  500MB RAM and 5GB disk is a recommended minimum. 10 GB is needed to install all tools for all platforms.
  More virtual disk allocation will not hurt anything as the physical disk storage will occupy only what is used.
