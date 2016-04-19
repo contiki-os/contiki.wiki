@@ -5,7 +5,7 @@
 <table
   <!-- Must use this literal link syntax to satisfy Safari. -->
   <tr>
-    <td>[Using Contiki](#Using)</td><td>入门配置的指南和技巧</td>
+    <td>[使用Contiki](#Using)</td><td>入门配置的指南和技巧</td>
   </tr><tr>
     <td>[Platforms](#Platforms)</td><td>相关硬件的指南</td>
   </tr><tr>
@@ -23,15 +23,15 @@
 
 ***
 <a name="Using">&nbsp;</a>
-Using Contiki
+使用Contiki
 =============
 关于入门、配置的指导和技巧。
 
-Getting Started
+入门
 ---------------
 * [[Instant Contiki install scripts]]
 * [[Setup Contiki Toolchain in Ubuntu 13.04]]
-* [[Setup Contiki Toolchain in Arch Linux]]
+* [[Linux架构下设置Contiki工具链]]
 * [Iot in 5 days online Book](https://github.com/alignan/IPv6-WSN-book), 完全基于Contiki系统，且带有大量例程
 
 Building
