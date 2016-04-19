@@ -1,19 +1,19 @@
 <!-- Non-breaking space in anchor tags required by Safari, when link comes from another page. -->
 
-欢迎来到Contiki维基! The main sections are available from the table below, or from the sidebar at right, which appears on each page. So explore, you won't get lost. :-)
+欢迎来到Contiki维基！下表列出了主要的章节, 而且每页的右边都有导航栏.所以，开始探索吧，你不会迷失的:-)
 
 <table
   <!-- Must use this literal link syntax to satisfy Safari. -->
   <tr>
-    <td>[Using Contiki](#Using)</td><td>Guides and tips on getting started, configuration, and tuning</td>
+    <td>[Using Contiki](#Using)</td><td>关于开始、配置的指南和技巧</td>
   </tr><tr>
-    <td>[Platforms](#Platforms)</td><td>Guides to specific hardware</td>
+    <td>[Platforms](#Platforms)</td><td>相关硬件的指南</td>
   </tr><tr>
-    <td>[Internals](#Internals)</td><td>Details on Contiki's organization and subsystems</td>
+    <td>[Internals](#Internals)</td><td>Contiki组织结构和子系统的细节</td>
   </tr><tr>
-    <td>[Community](#Community)</td><td>Links to Contiki-related projects and enhancements developed by users</td>
+    <td>[Community](#Community)</td><td>Contiki相关工程和用户开发的附加功能的链接</td>
   </tr><tr>
-    <td>[Help](#wiki-Help)</td><td>Links to resources like the mailing list and issue tracker</td>
+    <td>[Help](#wiki-Help)</td><td>邮件列表和问题跟踪的链接</td>
   </tr>
 </table>
 
