@@ -269,6 +269,13 @@ However, we will insist on the existence of a free alternative for everything.
 After the port has been accepted, things meant to work off the shelf should
 keep working off the shelf as Contiki moves forward.
 
+It is required for platforms to have a maintainer, this should be clearly noted in
+the platform documentation, and stated upon creating a Pull Request for the inclusion
+of the platform.  Platform maintainers will be invited to be a member of Contiki, and
+will be granted merge privileges solely to files related to their platform.  Even if
+platform-related changes can be merged on their own, it is advisable to always create
+a Pull Request to allow at least a two-eye reviews by other members and contributors.
+
 We appreciate that, for many people, contributing to Contiki is a spare time
 activity and our expectations from port maintainers take this into
 consideration. All we ask from maintainers is to comment on and address
