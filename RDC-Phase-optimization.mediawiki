@@ -1,4 +1,4 @@
-The contiki radio duty cycle (RDC) layer interfaces between the network stack and the radio driver. The radio is kept off as much as possible, briefly turning on to check for packets to be received. Typically, that "channel check" is done at 4 or 8 Hz, so as not to compromise response time. However, the power savings for the receiver will be shifted to increased power requirements for the transmitter unless there is a mechanism for the tx to keep track of the rx wake periods. The rx RDC can be turned off by the application, one example being a USB-powered border router which is always listening; but, it should still use the same RDC as all the nodes, for network efficiency (else, it would retransmit many times until the receiver awakens and ACKs the packet).
+The contiki radio duty cycle (RDC) layer interfaces between the network stack and the radio driver. The radio is kept off as much as possible, briefly turning on to check for packets to be received. Typically, that "channel check" is done at 4 or 8 Hz, so as not to compromise response time. However, the power savings for the receiver will be shifted to increased power requirements for the transmitter unless there is a mechanism for the tx to keep track of the rx wake periods. The rx RDC can be turned off by the application, one example being a USB-powered border router which is always listening; but, it still should use the same RDC as all the nodes, for network efficiency (else, it would retransmit many times until the receiver awakens and ACKs the packet).
 
 Conceptually, this is not hard to accomplish; simply give both sides the same channel check interval, and have the tx keep track of the phase of the rx based on the last successful transmission. The next tx then can be delayed until the rx is known to be awake. In practice, different clock rates between the two adds a complication. Unless both are crystal-controlled, the parameters for phase optimization need to be adjusted based on the observed phase drift.
 
@@ -8,7 +8,7 @@ Here is an example of the phase drift between a Raven and Econotag over 100 ping
 
 Here is the plot of phase, modulo 1 second, that shows the Raven clock loses 1/4 second in just about 20 seconds. The Econotag sends up to 32 packets over 2348 ticks; the number of those is shown in red. Blue shows the rtimer count when the ACK is received form the Raven.
 
-1% accuracy is considered pretty good for the internal RC oscillator; but, as can be seen if the Econotag started strobing at the last Raven phase, it would send 3 packets before the Raven awakes. If +/- 1% accuracy is considered, it would have to start 1/80th of a second early, with a 6 packet cost. Since the average number of strobes is only ~17 when no phase optimization is used, that gives only a 50% further reduction in Econotag tx power usage.
+1% accuracy is considered pretty good for the internal RC oscillator; but, as can be seen if the Econotag started strobing at the last Raven phase, it would send 3 packets before the Raven awakens. If +/- 1% accuracy is considered, it would have to start 1/80th of a second early, with a 6 packet cost. Since the average number of strobes is only ~17 when no phase optimization is used, that gives only a 50% further reduction in Econotag tx power usage.
 
 [[files/Raven_channel_check_phase.png]]
 
@@ -19,7 +19,7 @@ The data was obtained using print in contikimac:
            strobes);
   }
   if(!is_broadcast) {
-    printf("%d %d\n", strobes, encounter_time%RTIMER_ARCH_SECOND); &lt;-------------------
+    printf("%d %d\n", strobes, encounter_time%RTIMER_ARCH_SECOND); <-------------------
     if(collisions == 0 && is_receiver_awake == 0) {
       phase_update(&phase_list, packetbuf_addr(PACKETBUF_ADDR_RECEIVER), encounter_time,
                    ret);
