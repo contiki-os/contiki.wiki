@@ -347,7 +347,7 @@ the list of active processes.
 
 === Autostarting Processes ===
 
-Contiki provides a mechanisms whereby processes can be automatically
+Contiki provides a mechanism whereby processes can be automatically
 started either when the system is booted, or when a module that
 contains the processes is loaded. This mechanism is implemented by the
 autostart module. The purpose of the autostart mechanism is to provide
