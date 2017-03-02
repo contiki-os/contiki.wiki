@@ -4,7 +4,7 @@ _TODO: This file needs many more additions. Feel free to add and edit._
 ### Optimised Makefile
 Usually `-Os` is specified as a compiler switch on each module; this tells it to do size optimization, such as discarding unused functions, putting subroutines inline if they are called once, reusing common code such as exit routines, etc. Because of this mixing of routines, the linker is forced to include the entire module if any part of it is called.
 
-This behaviour can be altered by using the `-ffunction-sections` switch to tell the compiler not to mix functions that could be referenced externally, along with the `--gc-sections` switch telling the linker to do garbage collection and discard unreferenced routines. This can save considerable space in modules containing routines that are not used the the current build, but may also result in worse size optimization. Note, the compiler can always optimize functions with the static attribute; when using `--ffunction-sections`, so make sure it is added wherever possible.
+This behaviour can be altered by using the `-ffunction-sections` switch to tell the compiler not to mix functions that could be referenced externally, along with the `--gc-sections` switch telling the linker to do garbage collection and discard unreferenced routines. This can save considerable space in modules containing routines that are not used in the current build, but may also result in worse size optimization. Note, the compiler can always optimize functions with the static attribute; when using `--ffunction-sections`, so make sure it is added wherever possible.
 
 Add the following to your Makefile:
 
