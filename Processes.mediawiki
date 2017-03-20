@@ -206,7 +206,7 @@ and returns.
 
 Unlike asynchronous events, synchronous events are delivered directly
 when they are posted. Synchronous events can only be posted to a
-specific processes.
+specific process.
 
 Because synchronous events are delivered immediately, posting a
 synchronous event is functionally equivalent to a function call: the
