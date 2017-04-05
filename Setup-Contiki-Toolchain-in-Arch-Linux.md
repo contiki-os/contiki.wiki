@@ -7,7 +7,7 @@ one of Contiki's dependencies can be installed from Arch Linux's official reposi
 ## gcc-msp430 a.k.a. mspgcc-ti (aur package)
 In order to use MSP430 based platforms you need to install the gcc-msp430 package **VERSION <= 4.7.x** (version used in this guide: 4.7.2) which is available in *Ubuntu*. Arch has *package mspgcc-ti* from the aur which contains *msp430-elf-gcc*. This package is essentially the GNU toolchain for the Texas Instruments msp430 embedded processors that TI has in its website (you can verify the version by comparing the line:
 `_installer=msp430-gcc-full-linux-installer-x.x.x.xx.run`
-from the PKGBUILD with the version number that Texas Instruments has in its *website* <http://software-dl.ti.com/msp430/msp430_public_sw/mcu/msp430/MSPGCC/latest/index_FDS.html>). Unfortunately, *mspgcc-ti* **doesn't work** with Contiki. However, you can find in **this** repository the mspgcc-4.7.2 precompiled which works.
+from the PKGBUILD with the version number that Texas Instruments has in its *website* <http://software-dl.ti.com/msp430/msp430_public_sw/mcu/msp430/MSPGCC/latest/index_FDS.html>). Unfortunately, *mspgcc-ti* **doesn't work** with Contiki. However, you can find in [**this**](https://github.com/al3xkr/Setup-Contiki-Toolchain-in-Arch-Linux) repository a precompiled version of the mspgcc-4.7.2.
 
 ## Step 1
 Clone the Contiki GitHub repository to a local directory:
@@ -63,7 +63,7 @@ An alternate solution in case you prefer not to copy the contents of `msp430/` w
 Try openning a simulation in *cooja* and see if it runs.
 
 ## TROUBLESHOOTING
-If *cooja* fails to open the simulation and outputs an error in the console complaining about the size of `.text` file or something similar, download the *contiki.zip* file from **this** repository which contains the contiki directory from Instant Contiki 3.0 and test *cooja* in this version which is the same as the one used in this guide. Don't forget to checkout the submodules (`git submodule update --init`).
+If *cooja* fails to open the simulation and outputs an error in the console complaining about the size of `.text` file or something similar, download the *contiki.zip* file from [**this**](https://github.com/al3xkr/Setup-Contiki-Toolchain-in-Arch-Linux) repository which contains the contiki directory from Instant Contiki 3.0 and test *cooja* in this version which is the same as the one used in this guide. Don't forget to checkout the submodules (`git submodule update --init`).
 
 ## Tips and tricks
 Instead of doing `cd /path/to/cooja` and then `ant run` each time you run *cooja*, you could create an *alias* in your `.bashrc` like this: `alias cooja='sh -c "cd /path/to/cooja && ant run"'`.
