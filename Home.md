@@ -2,19 +2,27 @@
 
 Welcome to the Contiki wiki! The main sections are available from the table below, or from the sidebar at right, which appears on each page. So explore, you won't get lost. :-)
 
-<table
-  <!-- Must use this literal link syntax to satisfy Safari. -->
-  <tr>
-    <td>[Using Contiki](#Using)</td><td>Guides and tips on getting started, configuration, and tuning</td>
-  </tr><tr>
-    <td>[Platforms](#Platforms)</td><td>Guides to specific hardware</td>
-  </tr><tr>
-    <td>[Internals](#Internals)</td><td>Details on Contiki's organization and subsystems</td>
-  </tr><tr>
-    <td>[Community](#Community)</td><td>Links to Contiki-related projects and enhancements developed by users</td>
-  </tr><tr>
-    <td>[Help](#wiki-Help)</td><td>Links to resources like the mailing list and issue tracker</td>
-  </tr>
+<table>
+ <tr>
+   <td><a href="#Using">Using Contiki</a></td>
+   <td>Guides and tips on getting started, configuration, and tuning</td>
+ </tr>
+ <tr>
+   <td><a href="#Platforms">Platforms</a></td>
+   <td>Guides to specific hardware</td>
+ </tr>
+ <tr>
+   <td><a href="#wiki-Help">Help</a></td>
+   <td>Details on Contiki's organization and subsystems</td>
+ </tr>
+ <tr>
+   <td><a href="#Community">Community</a></td>
+   <td>Links to resources like the mailing list and issue tracker</td>
+ </tr>
+ </tr>
+ <tr>
+   <td><a href="#Platforms">Platforms</a></td><td>Guides to specific hardware</td>
+ </tr>
 </table>
 
 Have a tip or project to share? Add it to the wiki! All you need is a free GitHub account.
@@ -22,8 +30,8 @@ Have a tip or project to share? Add it to the wiki! All you need is a free GitHu
 Have code you'd like to contribute? Great! See [[Code-Contributions]] to submit and include it in the Contiki tree.
 
 ***
-<a name="Using">&nbsp;</a>
-Using Contiki
+
+<a name="Using">Using Contiki</a>
 =============
 Guides and tips on getting started, configuration and tuning.
 
@@ -57,8 +65,8 @@ Other
 * [[Lost modules]] - Modules that have been removed from Contiki for various reasons.
 
 ***
-<a name="Platforms">&nbsp;</a>
-Platforms
+
+<a name="Platforms">Platforms</a>
 =========
 The repository includes ports for several hardware platforms. Drill down for implementation specifics.
 
@@ -89,8 +97,8 @@ Some routers and gateways run Contiki and others are simply useful for setting u
 Also see links to out of tree implementations in the [Community](#wiki-Community) section below.
 
 ***
-<a name="Internals">&nbsp;</a>
-Internals
+
+<a name="Internals">Internals</a>
 =========
 Details on Contiki's organization and subsystems.
 
@@ -112,8 +120,8 @@ Duty Cycling
 * Information about [[ContikiMAC]]
 
 ***
-<a name="Community">&nbsp;</a>
-Community
+
+<a name="Community">Community</a>
 =========
 Projects and enhancements developed by Contiki users, not in the main Contiki tree.
 
