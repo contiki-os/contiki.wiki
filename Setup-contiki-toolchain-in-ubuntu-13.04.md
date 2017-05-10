@@ -8,7 +8,7 @@ This shows how to setup the Contiki toolchain in a freshly installed Ubuntu 13.0
 
 ;2. Install the following packages:
 
-    sudo apt-get install build-essential binutils-msp430 gcc-msp430 msp430-libc binutils-avr gcc-avr gdb-avr avr-libc avrdude openjdk-7-jdk openjdk-7-jre ant libncurses5-dev doxygen git
+    sudo apt-get install build-essential binutils-msp430 gcc-msp430 msp430-libc binutils-avr gcc-avr gdb-avr avr-libc avrdude binutils-arm-none-eabi gcc-arm-none-eabi gdb-arm-none-eabi openjdk-7-jdk openjdk-7-jre ant libncurses5-dev doxygen srecord git
 
 This will allow you to cross-compile for MSP430- and AVR-platforms.
 
