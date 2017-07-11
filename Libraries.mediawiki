@@ -178,7 +178,7 @@ First-In-First-Out (FIFO) buffer.
 The Contiki ring buffer library implements a ring buffer handling
 mechanism that stores bytes in an array that must have a size that is
 a powers of two, and 256
-bytes or less. The ring buffer will be able to store a maximum of 'size - 1' 
+bytes or less. The ring buffer will be able to store a maximum of <tt>lsize_power_of_two - 1</tt> 
 bytes. The reason for requiring that the size is a power of
 two is that wrapping of the first and last pointer in the ring structure can be
 implemented using bit-wise Boolean operators. Likewise, the reason for
