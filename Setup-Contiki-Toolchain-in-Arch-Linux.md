@@ -42,7 +42,7 @@ pacman -Syy
 Now, install the packages:
 
 ```
-pacman -S libmpc zlib apache-ant jre-openjdk jdk8-openjdk arm-none-eabi-gcc arm-none-eabi-gdb lib32-gcc-libs lib32-glibc lib32-libstdc++5 lib32-zlib lib32-fakeroot
+pacman -S libmpc zlib apache-ant jdk8-openjdk arm-none-eabi-gcc arm-none-eabi-gdb lib32-gcc-libs lib32-glibc lib32-libstdc++5 lib32-zlib lib32-fakeroot
 ```
 
 Finally "install" the mspgcc-4.7.2 package:
