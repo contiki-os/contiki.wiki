@@ -47,7 +47,7 @@ cd contiki/tools/cooja && ant clean && ant jar
 
 
 === Instructions for compiling mspgcc 4.7.0 ===
-
+If you have Mac OSX then you can simply install
 The following simple script performs the building the new compiler and you should use it at your own risk. You should better understand what it does and you should be very patient (~30min), if your system is not the fastest one like mine.
 <pre>
 #! /bin/sh
@@ -151,11 +151,28 @@ make
 make PREFIX=$INSTALL_PREFIX install
 
 # cleanup
-# no need since every thing created in tmp
+# no need since everything created in tmp
 echo Reminder: remove tmp
 </pre>
 
+==== For macOS ====
+If you have Mac OSX then you can simply install homebrew [https://brew.sh], then use the formulae in beshrns/mspgcc [https://github.com/beshrns/homebrew-mspgcc], as following: 
 
+First, install homebrew [https://brew.sh]:
+    $ /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
+
+Then install msp430-gcc tap:
+    $ brew tap beshrns/mspgcc
+    $ brew install msp430-libc
+    (takes about 1 hour)
+
+Since `libc` is the top of the dependency chain, this should suffice to get everything you need.
+
+    $ msp430-gcc --version
+    msp430-gcc (GCC) 4.7.0 20120322 (mspgcc dev 20120911)
+    ...
+
+This was tested with macOS High Sierra, and the updated xcode 9.0.
 
 === Modifications for contiki/platform/wismote/Makefile.wismote ===
 
