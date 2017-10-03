@@ -172,7 +172,7 @@ Since `libc` is the top of the dependency chain, this should suffice to get ever
     msp430-gcc (GCC) 4.7.0 20120322 (mspgcc dev 20120911)
     ...
 
-This was tested with macOS High Sierra, and the updated xcode 9.0.
+This was tested with macOS Sierra and High Sierra, with xcode 9.0.
 
 === Modifications for contiki/platform/wismote/Makefile.wismote ===
 
