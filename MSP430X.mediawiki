@@ -165,6 +165,7 @@ Then install msp430-gcc tap:
     $ brew tap beshrns/mspgcc
     $ brew install msp430-libc
     (takes about 1 hour)
+    $ $(brew --prefix)/Homebrew/Library/Taps/beshrns/homebrew-mspgcc/addlinks.sh
 
 Since `libc` is the top of the dependency chain, this should suffice to get everything you need.
 
