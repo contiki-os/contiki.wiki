@@ -3,7 +3,7 @@ Out of tree development with Git Submodules
 
 The best way to get started with Contiki is to read and modify the
 examples in the `contiki/examples`. However, once you start making
-your own project "from scratch", devloping your own code out-of-tree
+your own project "from scratch", developing your own code out-of-tree
 in your own git repository dedicated to the project becomes
 desirable. 
 
