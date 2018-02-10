@@ -1,4 +1,4 @@
- # Setup Contiki Toolchain in Arch Linux
+# Setup Contiki Toolchain in Arch Linux
 
 ## Getting started
 Setting up the Contiki toolchain in Arch Linux is a *2 step process*. Step 1 is to *clone the Contiki repository* from GitHub <https://github.com/contiki-os/contiki>). Step 2 is to install the packages that are required to run and build Contiki's examples/simulations. The packages that Contiki depends on are 32-bit, although 64-bit processors are backwards compatible with 32-bit, thus running 32-bit software is possible on 64-bit Arch Linux. All except
@@ -9,7 +9,7 @@ In order to use MSP430 based platforms you need to install the gcc-msp430 packag
 `_installer=msp430-gcc-full-linux-installer-x.x.x.xx.run`
 from the PKGBUILD with the version number that Texas Instruments has in its *website* <http://software-dl.ti.com/msp430/msp430_public_sw/mcu/msp430/MSPGCC/latest/index_FDS.html>). Unfortunately, *mspgcc-ti* **doesn't work** with Contiki. However, you can find in [**this**](https://github.com/al3xkr/Setup-Contiki-Toolchain-in-Arch-Linux) repository a precompiled version of the mspgcc-4.7.2.
 
-## Step 1
+### Step 1
 Clone the Contiki GitHub repository to a local directory:
 
 ```sh
@@ -25,7 +25,7 @@ git submodule update --init
 
 The above command will check out the *submodules* that are included in the contiki repository (e.g. mspsim).
 
-## Step 2
+### Step 2
 Install the required packages. First though, the **multilib** repository must be enabled in `/etc/pacman.conf`. To do this uncomment the lines:
 
 ```
