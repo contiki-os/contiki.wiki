@@ -30,3 +30,11 @@ The last command should result in an output like this:
     Rime started with address 2.1
     MAC nullmac RDC nullrdc NETWORK Rime
     Hello, world
+
+NOTE:
+=====
+If you see a compilation error while trying to compile some of the examples that looks like:
+`/usr/lib/gcc/arm-none-eabi/4.9.3/include/stdint.h:9:26 fatal error: stdint.h: No such file or directory`
+ `#include_next <stdint.h>`
+For latest versions of Debian based distros the package `libnewlib-arm-none-eabi` is also necessary.
+`sudo apt-get install libnewlib-arm-none-eabi`
