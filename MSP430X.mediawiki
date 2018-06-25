@@ -175,6 +175,10 @@ Since `libc` is the top of the dependency chain, this should suffice to get ever
 
 This was tested with macOS Sierra and High Sierra, with xcode 9.0.
 
+==== For UBUNTU ====
+See this repository:
+https://github.com/pksec/msp430-gcc-4.7.3
+
 === Modifications for contiki/platform/wismote/Makefile.wismote ===
 
 Please note that the commit [https://github.com/contiki-os/contiki/commit/3d64b80e4044edb899a3de6a6d689e724adf8e44 3d64b80] takes care of the following modifications by introducing a new variable CPU_HAS_MSP430X. You should not apply the patch below if your version of contiki includes content of that commit.
@@ -201,3 +205,4 @@ Please note that the commit [https://github.com/contiki-os/contiki/commit/3d64b8
  
  contiki-$(TARGET).a: ${addprefix $(OBJECTDIR)/,symbols.o}
 </pre>
+
