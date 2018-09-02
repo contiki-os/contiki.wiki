@@ -60,7 +60,7 @@ msp430-gcc --version
 An alternate solution in case you prefer not to copy the contents of `msp430/` would be to create *symbolic links* from `msp430/*` to `/usr/local/`.
 
 ## DONE
-Try openning a simulation in *cooja* and see if it runs.
+Try opening a simulation in *cooja* and see if it runs.
 
 ## TROUBLESHOOTING
 If *cooja* fails to open the simulation and outputs an error in the console complaining about the size of `.text` file or something similar, download the *contiki.zip* file from [**this**](https://github.com/al3xkr/Setup-Contiki-Toolchain-in-Arch-Linux) repository which contains the contiki directory from Instant Contiki 3.0 and test *cooja* in this version which is the same as the one used in this guide. Don't forget to checkout the submodules (`git submodule update --init`).
