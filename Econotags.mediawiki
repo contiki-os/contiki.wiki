@@ -3,7 +3,7 @@ The [http://www.redwirellc.com/store/ Redbee Econotag] is a platform based on th
 
 The MC13224v is an  ARM7 microcontroller with integrated 802.15.4
 radio and Open Source development environment hosted at
-[http://github.com/malvira/libmc1322x/wiki The MC1322X Project]. The Econotag combines
+[http://mc1322x.devl.org The MC1322X Project]. The Econotag combines
 this with an FT2232H to provide access to UART1 and JTAG; using an
 econotag it is possible to load, flash, and debug code on the MC13224v
 "hands-free" using only a USB connection to the computer.
