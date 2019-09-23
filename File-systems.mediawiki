@@ -1,0 +1,424 @@
+<!-- File Systems -->
+Contiki provides a set of file systems for using various kinds of 
+storage devices in resource-constrained systems. All of these file 
+systems implement a subset of the Contiki File System (CFS) interface, 
+and two of them provide the full functionality:  CFS-POSIX and Coffee. 
+CFS-POSIX is used in Contiki platforms that run in native mode. It uses 
+direct calls to the POSIX file API that is provided by the host 
+operating system. Coffee, on the other hand, is primarily aimed at 
+sensor devices that are equipped with flash memories or EEPROM.
+The other file systems&mdash;such as CFS-EEPROM, CFS-RAM, and CFS-XMEM&mdash;are 
+constrained to a single file only. We will describe the details of the 
+programming interface below, as well as explain the  characteristics of 
+Coffee that programmers should take into account.
+
+== The CFS Programming Interface ==
+
+Applications access file systems by using the Contiki File System 
+(CFS) API. Each file system implements basic functions for reading and 
+writing files, and extracting directory contents in a manner similar to 
+the POSIX file API. The API is intentionally simple to keep the 
+implementation size small, but the functionality covers the most common 
+uses of a file system. Below are the available functions, which are declared in <tt>cfs/cfs.h</tt>.
+
+```c
+int cfs_open(const char *name, int flags); // Open a file.
+void cfs_close(int fd); // Close an open file.
+int cfs_read(int fd, void *buf, unsigned int len); // Read data from an open file.
+int cfs_write(int fd, const void *buf, unsigned int len); // Write data to an open file.
+cfs_offset_t cfs_seek(int fd, cfs_offset_t offset, int whence); // Move to a position in an open file.
+int cfs_remove(const char *name); // Remove a file.
+int cfs_opendir(struct cfs_dir *dirp, const char *name); // Open a directory.
+int cfs_readdir(struct cfs_dir *dirp, struct cfs_dirent *dirent); // Read a directory entry.
+void cfs_closedir(struct cfs_dir *dirp); // Close an open directory.
+```
+
+=== Opening and Closing Files ===
+
+Every open file is represented by a unique file descriptor. The file 
+descriptor is of type <tt>int</tt> and is provided as an argument to all
+CFS functions that deal with a file.
+
+Files are opened by calling <tt>cfs_open()</tt> with a filename and a set of 
+flags as arguments. The flags are CFS_READ, CFS_WRITE, and CFS_APPEND.
+Multiple flags can be set by using the logical OR operator. CFS_READ 
+specifies that the file should be opened for reading, whereas CFS_WRITE 
+enables file writing. The CFS_WRITE flag causes different actions 
+depending on whether CFS_APPEND is set. If CFS_WRITE is set, but 
+CFS_APPEND is not set, the file is truncated to a size of 0. If both 
+CFS_WRITE and CFS_APPEND, then the file is preserved and the file 
+offset is set to point at the byte offset immediately after the end of 
+the file. Setting CFS_APPEND implicitly means that CFS_WRITE is set. 
+<tt>cfs_open()</tt> returns -1 if the file could not be opened, or a value 
+above or equal to 0 if the file was opened.
+
+When an open file is no longer needed, the application should close it 
+by using <tt>cfs_close()</tt>. By closing a file, the file system can 
+deallocate its internal resources held for the file, and possibly commit 
+any cached data to permanent storage.
+
+Files can be removed in CFS-POSIX and Coffee by calling <tt>cfs_remove()</tt>,  
+which takes the name of the file as a parameter. <tt>cfs_remove()</tt> returns 
+0 if the file was removed, or -1 if the file could not be removed or is 
+nonexistent.
+
+=== Using Files ===
+
+After opening a file and thereby obtaining a file descriptor for it, the 
+file can be used according to the flags that the were specified to 
+<tt>cfs_open()</tt>. <tt>cfs_read()</tt> fills <tt>buf</tt> with at most <tt>len</tt> 
+bytes, starting from the current position in the file that is stored in 
+the file descriptor. It returns the amount of bytes read, or -1 if 
+an error occurs.
+
+<tt>cfs_write()</tt> writes <tt>len</tt> bytes from the memory buffer <tt>buf</tt> 
+into the file, starting from the current position in the file descriptor. 
+The file must have been opened with the CFS_WRITE flag. It returns the 
+amount of bytes written, or -1 if an error occurred.
+
+Note that neither <tt>cfs_write()</tt> nor <tt>cfs_read()</tt> are guaranteed to 
+write and read the full amount of bytes requested in one call.
+
+<tt>cfs_seek()</tt> moves the current file position to the position determined 
+by the combination of the <tt>offset</tt> and the <tt>whence</tt>. 
+CFS_SEEK_SET tells <tt>cfs_seek()</tt> to compute the offset from the 
+beginning of the file, i.e., as an absolute offset. CFS_SEEK_CUR 
+specifies that the offset should be compute relative to the current 
+position of the file position. Similarly, CFS_SEEK_END computes the 
+offset in relation to the end of the file, and can be used to move 
+beyond the end if the file system implementation allows it. Negative 
+offset values are accepted by both CFS_SEEK_CUR and CFS_SEEK_END, if 
+the program wishes to move the file position backwards from the base 
+that is indicated by the <tt>whence</tt> parameter. <tt>cfs_seek()</tt> returns 
+the new absolute file position upon success, or -1 if the file pointer 
+could not be moved to the requested position.
+
+Note that the length of the file can be retrieved by calling 
+<tt>cfs_seek()</tt> with CFS_SEEK_END as the <tt>whence</tt> value, and 0 as the 
+<tt>offset</tt>. The return value of <tt>cfs_seek()</tt> is the file length, or -1 
+if the operation failed or is not supported. An immediate <tt>cfs_read()</tt> 
+from the position will not return a positive value.
+
+The example below show a simple example of 
+how CFS can be used to write some data to a file and read the 
+written data after moving the file position to the start.
+
+''Write a message to a file, seek to the beginning, and then read back the message. Error checking is omitted for brevity.''
+
+```c
+ int fd;
+ char buf[] = "Hello, World!";
+ 
+ fd = cfs_open("test", CFS_READ | CFS_WRITE);
+ if(fd >= 0) {
+   cfs_write(fd, buf, sizeof(buf));
+   cfs_seek(fd, 0, CFS_SEEK_SET);
+   cfs_read(fd, buf, sizeof(buf));
+   printf("Read message: %s\n", buf);
+   cfs_close(fd);
+ }
+```
+
+=== Listing Directory Contents ===
+
+In the CFS implementations that support multiple files (e.g., CFS-POSIX 
+and Coffee), programs can retrieve directory contents by using a combination 
+of three functions. <tt>cfs_opendir()</tt> opens the directory <tt>name</tt> and 
+fills in an opaque handle pointed to by <tt>dirp</tt>. The contents of this 
+handle is unspecified and is only for use internally by CFS 
+implementations. If <tt>cfs_opendir()</tt> fails to open the directory, for 
+example if the CFS implementation does not support directories, the 
+function returns -1. Upon a successful directory opening, 
+<tt>cfs_opendir()</tt> return 0. A directory that has been opened must be 
+closed after being used by calling <tt>cfs_closedir()</tt> with the <tt>dirp</tt> 
+handle supplied as an argument.
+
+The directory contents can be read, one entry at a time, with the 
+<tt>cfs_readdir()</tt> function. <tt>cfs_readdir()</tt> takes two arguments, the 
+directory handle <tt>dirp</tt> and a <tt>dirent</tt> object. <tt>cfs_readdir()</tt> 
+requires that the <tt>dirent</tt> object is preallocated by the function 
+caller. <tt>dirent</tt> is of type <tt>struct cfs_dirent</tt>, which is 
+defined below.
+
+''The directory entry structure contains the filename and the size of the file.''
+```c
+ struct cfs_dirent {
+   char name[32];
+   cfs_offset_t size;
+ };
+```
+
+If a directory entry can be retrieved by <tt>cfs_readdir()</tt>, it 
+writes the directory entry into the space pointed to by <tt>dirent</tt> 
+and returns 0. If no more entries were found, <tt>cfs_readdir()</tt> returns 
+-1. The example below shows how the directory 
+contents can be printed to standard output.
+
+''Print the name and the size of each file in the root directory.'' 
+
+```c
+ struct cfs_dir dir;
+ struct cfs_dirent dirent;
+ 
+ if(cfs_opendir(&dir, "/") == 0) {
+   while(cfs_readdir(&dir, &dirent) != -1) {
+     printf("File: %s (%ld bytes)\n",
+            dirent.name, (long)dirent.size);
+   }
+   cfs_closedir(&dir);
+ }
+```
+
+== Coffee ==
+
+Coffee is a minimalistic, yet fully functional 
+file system that operates with the peculiar characteristics of flash 
+memories and EEPROM. One of the design principles of Coffee is that its 
+implementation size must be very small in order to be enabled by default 
+in sensor devices running Contiki. To fulfill this goal, Coffee is 
+designed to make the file structure simple by using extents, leading to 
+a significantly reduced need for storing metadata in RAM. 
+
+Flash memory make file modifications more complicated to handle than 
+magnetic disks do. The common trait of flash memories is that bits can 
+be toggled from 1 to 0, but not toggled back from 0 to 1 without
+doing an expensive erase operation on a large number of bits. To 
+accommodate file modifications, Coffee introduces a file structure 
+called a micro log. When file data is first about to be overwritten, 
+Coffee creates a new invisible file that is linked to the original file. 
+The invisible file is a small log structure within a regular file, 
+belonging to the original file and containing the most recently written 
+data in the logical file. Although this concept is similar to log 
+structuring, a popular technique in flash file 
+systems, Coffee's micro logs differs from log structuring because it 
+requires very little metadata in RAM, and allows optimization on a 
+per-file basis. When the micro log eventually fills up, Coffee 
+transparently merges the content of the original file and the micro log 
+into a new file, and deletes the two former files.
+
+=== CFS Interface Extensions ===
+
+Coffee extends the CFS API with three functions that are shown in the table below. These functions are declared in <tt>cfs/cfs-coffee.h</tt>.
+
+; <code>int cfs_coffee_format(void)</code>
+: Format the storage area assigned to Coffee.  Used to create the initial empty filesystem.
+; <code>int cfs_coffee_reserve(const char *name, cfs_offset_t size)</code>
+: Reserve space for a file.
+; <code>int cfs_coffee_configure_log(const char *file, unsigned log_size, unsigned log_entry_size)</code>
+: Configure a micro log file.
+
+<tt>cfs_coffee_format()</tt> must be called before using Coffee for the first 
+time on a storage device. When the storage device is a flash memory, 
+this operation is likely to run for several seconds because all sectors 
+must be erased. The function returns 0 if it is successful, or -1 if it 
+fails. The most plausible reason for failing is that Coffee is 
+configured incorrectly.
+
+<tt>cfs_coffee_reserve()</tt> preallocates an extent of the specified size. 
+This function is not necessary for using Coffee, but it optimizes Coffee's 
+handling of the file if the file size is known beforehand. If 
+<tt>cfs_coffee_reserve()</tt> is not called before opening a file for the 
+first time with CFS_WRITE set, Coffee creates an extent with a default 
+size that is device dependent. The function returns 0 if it successfully 
+allocated an extent, or -1 if it failed to do so.
+
+The function to use for tuning a micro log is called 
+<tt>cfs_coffee_configure_log()</tt>. The first parameter should be the name of
+the file whose log should be tuned. The last two parameters determine how large 
+the log should be (<tt>log_size</tt>), and how large each log entry should 
+be (<tt>log_entry_size</tt>.) Finding the optimal values is a question of 
+examing the I/O access pattern of the calling application before 
+deploying it. If this function is not called, Coffee uses a 
+default micro log size, as well as a default log entry size which is 
+likely to match the page size of the storage device. Like 
+<tt>cfs_coffee_reserve()</tt>, <tt>cfs_coffee_configure_log()</tt> must be called 
+only before the file has been created.
+
+=== Files ===
+
+As we mentioned, Coffee files have the physical layout of an extent, 
+possibly coupled with a micro log. Each ordinary file consists of a 
+header and a data area, whereas each micro log file substitutes a log 
+index table and a log entry table with the data area. Micro logs are 
+handled transparently by Coffee so that programs are presented with the 
+logical contents of a file directly through the <tt>cfs_write()</tt> and 
+<tt>cfs_read()</tt> functions. All types of files in Coffee have a preset 
+maximum size that is defined in a number of platform-defined pages.
+
+[[files/coffee-structure.png]]
+File descriptors contain temporary information that is relevant to their holders only. The file descriptors have a N:1 relation with file structures, which contain cached metadata for specific files.
+
+When first opening a file after the system start, Coffee has to scan
+the storage device sequentially to find the right extent. Thus there
+is a slight warm-up delay for Coffee, but subsequent file openings
+will use a small internal cache of <tt>struct file</tt> objects, as
+shown in the figure to the right. File descriptors that point to the
+same file share a common <tt>struct file</tt> object, thereby ensuring
+consistency when the same file has been opened by multiple programs.
+
+Another characteristic of Coffee that occurs when opening a file for the 
+first time is that its end of file position must be found. Coffee does 
+not store this data in the header, since the end of file position is 
+often highly volatile, and flash devices do not allow repeated 
+modifications in the same flash memory address. Coffee uses a brute 
+force scan backwards from the end of the extent to find the first 
+non-null byte. This induces a semantic consequence on files in which 
+the last written byte was a 0: it will not be accounted for when 
+reopening the file after a system start. Coffee will cache the end of 
+file position in the <tt>struct file</tt> object though, which removes the 
+problem in files that are cached and reopened. In order to avoid this 
+problem, we recommend that the program ensures that the last written 
+byte is always non-null, or that the program appends the null values if 
+it can determine that they are missing.
+
+=== Garbage Collection ===
+
+Removing a file from a Coffee file system is a two-step process with the 
+first step being initiated by the external user, and the second step 
+being initiated automatically by Coffee. The first step is the ordinary 
+call to <tt>cfs_remove()</tt> with the filename supplied as an argument. In 
+most Coffee ports, this does not remove the file extent physically from 
+the storage device&mdash;it just marks it as obsolete and thereby eligible 
+for garbage collection. An obsolete file is invisible to external users, 
+but occupies the same space as the file did when it was allocated.
+
+Coffee initiates the garbage collection step when a new file 
+reservation request cannot be granted. The garbage collector operates 
+sequentially over the storage device, which is divided into an array of 
+sectors. For each sector it checks if the sector contains at least one 
+obsolete page and no active pages. If the check succeeds, Coffee erases 
+the sector. There is a possibility that obsolete pages spans more 
+sectors than the one being erased, but in that case Coffee splits the 
+remaining pages into isolated pages that belong to no file. The isolated 
+pages are treated in the same way as obsolete pages when they are 
+processed by the garbage collector.
+
+=== The Root Directory ===
+
+Coffee has a flat directory structure that is obtained implicitly by 
+scanning for the ordinary file extents. When calling <tt>cfs_opendir()</tt> on 
+Coffee's only directory, also known as the root directory, Coffee accepts 
+either "/" or "." as the directory name. In each iteration with 
+<tt>cfs_readdir()</tt>, Coffee uses a quick skip algorithm that is able to 
+jump over large spaces of free memory. The iterative process may take a 
+longer time, however, if there are many small files&mdash;either allocated or 
+marked as obsolete&mdash;in the file system.
+
+=== Porting Coffee ===
+
+The Coffee implementation in <tt>core/cfs/cfs-coffee.c</tt> is purely 
+implementation-independent. It relies on a set of macro definitions to 
+point to the platform-dependent configuration values and I/O functions.
+Each platform using Coffee has a <tt>cfs-coffee-arch.h</tt> that defines 
+the Coffee platform-specific macros, which are described below.
+
+Porting Coffee is usually a simple task of mapping these configuration 
+parameters to the storage device parameters, and to define 
+COFFEE_WRITE, COFFEE_READ, and COFFEE_ERASE to point to the device 
+drivers I/O functions. In cases where the API's do not match, for example 
+when the device drivers provides only page-based I/O, a small emulation 
+layer for random I/O is needed.
+
+COFFEE_PAGE_SIZE denotes the logical page size. The data type to 
+use for pages <tt>coffee_page_t</tt> must also be specified in 
+<tt>cfs-coffee-arch.h</tt>. This data type must be able to hold 
+COFFEE_SIZE/COFFEE_PAGE_SIZE pages. Coffee 
+further requires that <tt>sizeof(COFFEE_PAGE_SIZE)</tt> >=
+<tt>sizeof(cfs_offset_t)</tt>. The type of COFFEE_PAGE_SIZE can be 
+controlled either by a type cast, or by a value suffix denoting the 
+wanted type.
+
+The parameters must not always match those of the device driver. For 
+example, COFFEE_SECTOR_SIZE and COFFEE_PAGE_SIZE could be tuned for 
+other values, as long as the I/O functions are aware of this. In one 
+end of the spectrum, we have large storage devices, such as those SD 
+cards, which may require a large logical COFFEE_SECTOR_SIZE is order 
+to avoid slow sequential scans over the memory space. In the other end, 
+we have small EEPROM devices that do not use the notion of pages. In 
+this case we recommend that programmers define some small logical sector 
+size and page size (i.e., larger than the Coffee header size) in order 
+to obtain a reasonable performance from Coffee.
+
+''Platform-defined macros used in Coffee.''
+; <code>COFFEE_WRITE(buf, size, offset)</code>
+: A platform-defined write function. 
+
+; <code>COFFEE_READ(buf, size, offset)</code>
+: A platform-defined read function.  Note that Coffee considers 0x00 to be the erased value of a byte rather than 0xFF (which is the erased value in an actual flash).  Because of this, you may need your read function to invert the bits of data read from flash, and your write function invert them before writing to flash.  
+
+; <code>COFFEE_ERASE(sector)</code> 
+: A platform-defined erase function. 
+
+; <code>COFFEE_SECTOR_SIZE</code> 
+: The logical sector size or the sector size of the flash memory.
+
+; <code>COFFEE_PAGE_SIZE</code> 
+: The logical page size.
+
+; <code>COFFEE_START</code> 
+: The start address/offset of the file system.  Should be the start of a segment.
+
+; <code>COFFEE_SIZE</code> 
+: The total size in bytes of the file system. 
+
+; <code>COFFEE_NAME_LENGTH</code> 
+: The maximum filename length. 
+
+; <code>COFFEE_MAX_OPEN_FILES</code> 
+: The amount of file cache entries. 
+
+; <code>COFFEE_FD_SET_SIZE</code> 
+: The amount of file descriptor entries. 
+
+; <code>COFFEE_LOG_TABLE_LIMIT</code> 
+: The maximum amount of log table entries read in one batch. 
+
+; <code>COFFEE_DYN_SIZE</code> 
+: The default reserved file size. 
+
+; <code>COFFEE_LOG_SIZE</code> 
+: The default micro log size. 
+
+; <code>COFFEE_MICRO_LOGS</code> 
+: Specify whether Coffee will use micro logs. 
+
+COFFEE_START is useful if some part in the beginning of the storage 
+device should be used for other purposes. COFFEE_SIZE specifies how 
+many bytes&mdash;starting from COFFEE_START&mdash;that should be used by Coffee.
+
+The COFFEE_MAX_OPEN_FILES and COFFEE_FD_SET_SIZE should be set to 
+values that accommodate the largest expected working sets of the used 
+platform. These parameters define the amount of entries in the arrays 
+<tt>struct file</tt> and <tt>struct file_descriptor</tt>, respectively. Hence, 
+these variables affect amount of static memory used by Coffee. Another 
+parameter that affects Coffee's RAM footprint is 
+COFFEE_LOG_TABLE_LIMIT, which is used for reading batches 
+of log table entries. Coffee can push up to 
+COFFEE_LOG_TABLE_LIMIT * 2 bytes onto the stack during micro 
+log operations.
+
+COFFEE_DYN_SIZE and COFFEE_LOG_SIZE determine the default size that 
+Coffee allocates for ordinary files and micro logs. It is up to the 
+port developer to define suitable values for the size of the storage 
+device. This step may require fine-tuning in order to find the right 
+balance between performance and low space overhead.
+
+Lastly, if the COFFEE_MICRO_LOG parameter is set to 1, Coffee is 
+compiled with all micro-log-related functions included. Otherwise if 
+the value is set to 0, Coffee assumes that the storage device can handle 
+in-place modifications, and does therefore exclude micro logs and 
+ignores the parameters regarding micro logs. Alternatively, if a user 
+knows that no written data in any file will be overwritten, the micro 
+log functionality can be switched off for the purpose of reducing 
+Coffee's code size considerably.
+
+== Conclusions ==
+
+We described various ways to use the Contiki File System interface, 
+and the Coffee file system which is a complete implementation of this 
+interface. Using storage is not limited to files, however. Building 
+storage abstractions can be a daunting task when faced with the limited 
+resources in many kinds of embedded systems, and the peculiar I/O 
+characteristics of flash memory. By abstracting away flash memory 
+semantics&mdash;and by having a small code and RAM footprint&mdash;Coffee 
+provides a base for building such abstractions.
